@@ -1,0 +1,15 @@
+id: castle_expansion
+enabled: true
+category: island
+name: {hr: "Kraljevska obnova", en: "Royal restoration"}
+description:
+  hr: "Predaj materijal za obnovu"
+  en: "Deliver restoration material"
+icon: STONE_BRICKS
+scope: ISLAND
+repeat: ONCE
+requires: [stone_mason]
+objectives:
+  - {type: DELIVER_STOCK, material: COBBLESTONE, amount: 32}
+  - {type: DELIVER_STOCK, material: OAK_PLANKS, amount: 16}
+rewards: {coins: 500}

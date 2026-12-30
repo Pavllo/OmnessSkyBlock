@@ -1,0 +1,14 @@
+id: first_order
+enabled: true
+category: garden
+name: {hr: "Prvi kruh", en: "First bread"}
+description:
+  hr: "Predaj Mari prvu narudžbu"
+  en: "Deliver the first order to Mara"
+icon: BREAD
+scope: ISLAND
+repeat: ONCE
+requires: []
+objectives:
+  - {type: ORDER_COMPLETE, order: first_wheat, amount: 1}
+rewards: {stock: {OAK_PLANKS: 8}}

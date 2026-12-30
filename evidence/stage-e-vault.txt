@@ -1,0 +1,14 @@
+OK  ECO-01 island
+OK  ECO-01 paid once, also on a double click :: OmnessSkyBlock | Uplaćeno +250 novčića
+OK  ECO-01 refused payment changes nothing :: OmnessSkyBlock | Uplata je odbijena, ništa nije naplaćeno
+OK  ECO-01 unclear result is kept for a check and not repeated :: OmnessSkyBlock | Ishod uplate nije jasan, provjerit će ga administrator :: | ISLAND default: PLACED | 0 % | island:6df844e0-0660-4340-9ffa-9cc844e79a6b
+| VAULT 95826e08-9f79-33a9-8aa8-8356e91fbb97: UNCLEAR | 0 % | vault:66488c34-7ff1-4582-8eb6-be4a11d1f417
+OmnessSkyBlock | Posao je ponovno pokrenut: vault:66488c34-7ff1-4582-8eb6-be4a11d1f417
+OK  ECO-01 administrator settles it once :: 320
+OmnessSkyBlock | Taj posao ne postoji ili je dovršen
+OK  ECO-01 second settlement has no effect :: 320
+OK  ECO-01 button disappears with the provider, bank still works :: # Blagajna i zalihe (27)
+OK  ECO-01 works again after the provider returns :: OmnessSkyBlock | Uplaćeno +5 novčića
+OK  MSG-01 text style in every opened window :: 10 windows 
+
+9/9 passed

@@ -1,0 +1,14 @@
+id: night_watch
+enabled: true
+category: adventure
+name: {hr: "Noćna straža", en: "Night watch"}
+description:
+  hr: "Pobijedi zombije na otoku"
+  en: "Defeat zombies on your island"
+icon: IRON_SWORD
+scope: ISLAND
+repeat: WEEKLY
+requires: []
+objectives:
+  - {type: KILL, entity: ZOMBIE, amount: 15}
+rewards: {coins: 600}

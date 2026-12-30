@@ -1,0 +1,84 @@
+
+Dobro došli
+| Odaberi otok: /is
+
+Ana joined the game
+# Odaberi otok (27)
+11 stone_bricks: Dvorac OmnessEmpire | Travnati otok | Informacije | | Građevine: dvorac i kula | | Priroda: hrast i jezerce | Klikni za odabir
+12 sandstone: Pješčana oaza | Otok od pješčenjaka | Informacije | | Priroda: palma, trska i kaktus | | Voda: oaza | Klikni za odabir
+13 packed_ice: Ledeni otok | Snježni otok | Informacije | | Priroda: smreka i snijeg | | Ukras: šiljci od plavog leda | Klikni za odabir
+14 deepslate: Bedrock | Otok od škriljevca | Informacije | | Kamen: tuf i ametist | | Građevina: drvena dizalica | Klikni za odabir
+15 crimson_nylium: Nether | Otok od nyliuma | Informacije | | Kamen: bazalt | | Priroda: grimizna gljiva | Klikni za odabir
+22 writable_book: Hrvatski / English | Promjena jezika | Klikni za promjenu
+OK  RUN-01 new player sees the choice of five islands
+# Potvrda (27)
+11 red_concrete: Odustani | Bez promjene
+13 stone_bricks: Dvorac OmnessEmpire | Travnati otok | Informacije | | Građevine: dvorac i kula | | Priroda: hrast i jezerce | Početna škrinja | | Kanta lave: 1 | | Kanta vode: 2 | | Mladica hrasta: 2 | | Zemlja: 8 | | Hrastov trupac: 4 | | Kruh: 8 | | Baklja: 8 | | Drveni kramp: 1 | Potvrdi zelenim gumbom
+15 lime_concrete: Potvrdi | Vrijedi odmah
+OK  SCHEM-02 island is announced :: 2547 ms
+OK  Y20 player stands at Y=20 on arrival :: 0.5,20,2.5
+OK  Y20 client sees Y=20 :: (0.5, 20, 2.5)
+OK  SCHEM-02 ground below is solid :: gravel
+OK  WORLD client knows the world is flat :: {"serverBrand":"Paper","levelType":"flat","hardcore":false,"gameMode":"survival","dimension":"overworld","minY":-64,"height":384,"maxPlayers":20,"enableRespawnScreen":true,"serverViewDistance":6}
+OK  Y20 no bedrock block around the island :: 2607 blocks, 0 bedrock, 0 outside the radius
+# OmnessEmpire (45)
+4 grass_block: Ana | Tvoj otok | Statistika | | Uloga: Vlasnik | | Članovi: 1 | | Blagajna: 0 novčića | | Površina: 65 × 65
+11 purple_banner: Dom | Povratak na otok | Klikni za povratak
+13 player_head: Tim | Članovi i pozivnice | Klikni za otvaranje
+15 wheat: Vrt | Farme i kućica | Statistika | | Dostupno: 0 XP | Klikni za otvaranje
+20 book: Misije | Ciljevi i nagrade | Statistika | | Nagrade čekaju: 0 | Klikni za otvaranje
+22 anvil: Nadogradnje | Poboljšanja otoka | Klikni za otvaranje
+24 chest: Blagajna i zalihe | Novac i predmeti | Statistika | | U sandučiću: 0 | Klikni za otvaranje
+29 ender_pearl: Posjeti | Otoci drugih timova | Klikni za otvaranje
+31 gold_block: Rang-lista | Najvrjedniji otoci | Klikni za otvaranje
+33 comparator: Postavke | Prava, dom i jezik | Klikni za otvaranje
+40 barrier: Zatvori
+44 book: Pomoć
+OK  GUI-01 main menu
+# OmnessEmpire (45)
+4 grass_block: Ana | Your island | Statistics | | Role: Owner | | Members: 1 | | Bank: 0 coins | | Area: 65 × 65
+11 purple_banner: Home | Back to the island | Click to return
+13 player_head: Team | Members and invitations | Click to open
+15 wheat: Garden | Farms and cottage | Statistics | | Available: 0 XP | Click to open
+20 book: Missions | Goals and rewards | Statistics | | Rewards ready: 0 | Click to open
+22 anvil: Upgrades | Island improvements | Click to open
+24 chest: Bank and stock | Money and items | Statistics | | In the mailbox: 0 | Click to open
+29 ender_pearl: Visits | Islands of other teams | Click to open
+31 gold_block: Ranking | Most valuable islands | Click to open
+33 comparator: Settings | Rights, home and language | Click to open
+40 barrier: Close
+44 book: Help
+OK  GUI-01 English main menu
+OmnessSkyBlock | Dom je postavljen ovdje
+Otok
+| Vlasnik: Ana
+| ID: 990c93d0-c991-4263-8977-c30ad70ae632
+| Članovi: 1
+| Stanje: READY
+| Vrt: NONE
+| Svijet: omness_islands
+| Položaj: 0 20 0
+| Površina: 65 × 65
+| Novčići: 0
+| Rezervirano: 0
+| Ukupno XP: 0
+| Dostupno XP: 0
+| Bodovi: 0
+| Spawneri: 0
+
+Dobro došli
+| Odaberi otok: /is
+
+Ana joined the game
+OmnessSkyBlock | Otok nastaje, pričekaj trenutak
+
+Otok je spreman
+| Izbornik: /is
+
+OmnessSkyBlock | Language: English
+OmnessSkyBlock | Jezik: hrvatski
+OmnessSkyBlock | Dom je postavljen ovdje
+Dobro došli kući
+OK  MSG-01 text style in every opened window :: 2 windows 
+
+10/10 passed

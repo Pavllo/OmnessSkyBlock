@@ -1,0 +1,46 @@
+name: OmnessSkyBlock
+version: '${version}'
+main: net.omnessempire.skyblock.OmnessSkyBlock
+api-version: '1.21.11'
+description: Otoci i zajednički vrt za OmnessEmpire.
+softdepend: [Vault]
+commands:
+  island:
+    description: Otok, tim, misije i postavke.
+    aliases: [is]
+    permission: omnessskyblock.use
+  garden:
+    description: Zajednički vrt tima.
+    permission: omnessskyblock.garden
+  tc:
+    description: Poruka ili prebacivanje timskog razgovora.
+    permission: omnessskyblock.use
+  omnitool:
+    description: Radionica OmniToola.
+    aliases: [ot]
+    permission: omnessskyblock.garden
+  osb:
+    description: Administracija OmnessSkyBlocka.
+permissions:
+  omnessskyblock.use: {description: Osnovne naredbe otoka., default: true}
+  omnessskyblock.garden: {description: Vrt i OmniTool., default: true}
+  omnessskyblock.bypass: {description: Privremeno zaobilaženje zaštite otoka uz zapis., default: op}
+  omnessskyblock.admin.*:
+    description: Sve administratorske radnje.
+    default: op
+    children:
+      omnessskyblock.admin.validate: true
+      omnessskyblock.admin.reload: true
+      omnessskyblock.admin.inspect: true
+      omnessskyblock.admin.jobs: true
+      omnessskyblock.admin.retry: true
+      omnessskyblock.admin.repair: true
+      omnessskyblock.admin.stock: true
+      omnessskyblock.admin.coins: true
+      omnessskyblock.admin.farming-xp: true
+      omnessskyblock.admin.mission: true
+      omnessskyblock.admin.schematic: true
+      omnessskyblock.admin.backup: true
+      omnessskyblock.admin.migrate: true
+      omnessskyblock.admin.audit: true
+      omnessskyblock.admin.bypass: true

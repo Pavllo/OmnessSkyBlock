@@ -1,0 +1,114 @@
+# Veličina, mjesto (od nule) i ikona svakog gumba. Tekstovi su u poruke.yml pod menu.<izbornik>.<gumb>.
+nav27: {size: 27, items: {back: {slot: 18, icon: ARROW}, previous: {slot: 19, icon: SPECTRAL_ARROW}, close: {slot: 22, icon: BARRIER}, next: {slot: 25, icon: SPECTRAL_ARROW}, help: {slot: 26, icon: BOOK}}}
+nav45: {size: 45, items: {back: {slot: 36, icon: ARROW}, previous: {slot: 38, icon: SPECTRAL_ARROW}, close: {slot: 40, icon: BARRIER}, next: {slot: 42, icon: SPECTRAL_ARROW}, help: {slot: 44, icon: BOOK}}}
+nav54: {size: 54, items: {back: {slot: 45, icon: ARROW}, previous: {slot: 46, icon: SPECTRAL_ARROW}, close: {slot: 49, icon: BARRIER}, next: {slot: 52, icon: SPECTRAL_ARROW}, help: {slot: 53, icon: BOOK}}}
+confirm: {size: 27, items: {decline: {slot: 11, icon: RED_CONCRETE}, summary: {slot: 13, icon: PAPER}, accept: {slot: 15, icon: LIME_CONCRETE}}}
+select:
+  size: 27
+  items:
+    default: {slot: 11, icon: STONE_BRICKS}
+    sand: {slot: 12, icon: SANDSTONE}
+    ice: {slot: 13, icon: PACKED_ICE}
+    bedrock: {slot: 14, icon: DEEPSLATE}
+    nether: {slot: 15, icon: CRIMSON_NYLIUM}
+    language: {slot: 22, icon: WRITABLE_BOOK}
+main:
+  size: 45
+  items:
+    summary: {slot: 4, icon: GRASS_BLOCK}
+    home: {slot: 11, icon: PURPLE_BANNER}
+    team: {slot: 13, icon: PLAYER_HEAD}
+    garden: {slot: 15, icon: WHEAT}
+    missions: {slot: 20, icon: BOOK}
+    upgrades: {slot: 22, icon: ANVIL}
+    bank: {slot: 24, icon: CHEST}
+    visits: {slot: 29, icon: ENDER_PEARL}
+    rank: {slot: 31, icon: GOLD_BLOCK}
+    settings: {slot: 33, icon: COMPARATOR}
+guide: {size: 27, items: {chest: {slot: 10, icon: CHEST}, generator: {slot: 12, icon: COBBLESTONE}, friend: {slot: 14, icon: PLAYER_HEAD}, harvest: {slot: 16, icon: WHEAT}}}
+settings:
+  size: 27
+  items:
+    permissions: {slot: 10, icon: WRITTEN_BOOK}
+    lock: {slot: 11, icon: IRON_DOOR}
+    sethome: {slot: 12, icon: PURPLE_BANNER}
+    language: {slot: 13, icon: WRITABLE_BOOK}
+    chat: {slot: 14, icon: OAK_SIGN}
+    guide: {slot: 15, icon: BOOK}
+    danger: {slot: 16, icon: REDSTONE_BLOCK}
+    leave: {slot: 16, icon: OAK_DOOR}
+danger: {size: 27, items: {reset: {slot: 11, icon: STRUCTURE_VOID}, disband: {slot: 15, icon: REDSTONE_BLOCK}}}
+team: {size: 54, items: {invite: {slot: 38, icon: PAPER}, chat: {slot: 40, icon: OAK_SIGN}, bans: {slot: 42, icon: IRON_BARS}}}
+member:
+  size: 27
+  items:
+    head: {slot: 10, icon: PLAYER_HEAD}
+    promote: {slot: 12, icon: LIME_DYE}
+    demote: {slot: 12, icon: GRAY_DYE}
+    kick: {slot: 13, icon: IRON_BOOTS}
+    transfer: {slot: 14, icon: GOLDEN_HELMET}
+    tool: {slot: 16, icon: DIAMOND_HOE}
+permissions: {size: 54, items: {role: {slot: 40, icon: NAME_TAG}}}
+bans: {size: 54, items: {add: {slot: 50, icon: IRON_BARS}}}
+visits: {size: 54, items: {lock: {slot: 38, icon: IRON_DOOR}, warps: {slot: 42, icon: ENDER_EYE}}}
+warps: {size: 54, items: {add-public: {slot: 47, icon: ENDER_EYE}, add-private: {slot: 51, icon: ENDER_PEARL}}}
+rank: {size: 54, items: {own: {slot: 30, icon: GRASS_BLOCK}, about: {slot: 32, icon: BOOK}}}
+missions: {size: 45, items: {repeating: {slot: 31, icon: CLOCK}}}
+mission-list: {size: 54, items: {}}
+mission: {size: 27, items: {deliver: {slot: 11, icon: CHEST}, about: {slot: 13, icon: BOOK}, claim: {slot: 15, icon: EMERALD}, track: {slot: 16, icon: COMPASS}}}
+upgrades: {size: 27, items: {radius: {slot: 10, icon: MAP}, team-size: {slot: 12, icon: PLAYER_HEAD}, spawners: {slot: 14, icon: SPAWNER}, generator: {slot: 16, icon: COBBLESTONE}}}
+garden-upgrades: {size: 27, items: {granary: {slot: 11, icon: BARREL}, sales: {slot: 13, icon: GOLD_INGOT}, workshop: {slot: 15, icon: SMITHING_TABLE}}}
+bank:
+  size: 27
+  items:
+    balance: {slot: 10, icon: GOLD_INGOT}
+    history: {slot: 11, icon: BOOK}
+    stock: {slot: 12, icon: CHEST}
+    deposit: {slot: 13, icon: HOPPER}
+    mail: {slot: 14, icon: BARREL}
+    vault: {slot: 16, icon: GOLD_BLOCK}
+history: {size: 54, items: {}}
+stock: {size: 54, items: {deposit: {slot: 50, icon: HOPPER}}}
+deposit: {size: 54, items: {empty: {slot: 22, icon: PAPER}}}
+stock-item: {size: 54, items: {about: {slot: 4, icon: PAPER}, deposit: {slot: 11, icon: HOPPER}, withdraw: {slot: 20, icon: CHEST}, sell: {slot: 29, icon: GOLD_NUGGET}}}
+mailbox: {size: 54, items: {}}
+garden:
+  size: 54
+  items:
+    xp: {slot: 4, icon: EXPERIENCE_BOTTLE}
+    hub: {slot: 22, icon: OAK_DOOR}
+    tool: {slot: 40, icon: DIAMOND_HOE}
+    back: {slot: 45, icon: ARROW}
+    orders: {slot: 46, icon: WRITABLE_BOOK}
+    stock: {slot: 47, icon: CHEST}
+    licenses: {slot: 48, icon: FILLED_MAP}
+    close: {slot: 49, icon: BARRIER}
+    upgrades: {slot: 50, icon: ANVIL}
+    skins: {slot: 51, icon: PURPLE_BANNER}
+    help: {slot: 52, icon: BOOK}
+    island: {slot: 53, icon: GRASS_BLOCK}
+plot:
+  size: 27
+  items:
+    visit: {slot: 11, icon: ENDER_PEARL}
+    about: {slot: 13, icon: GRASS_BLOCK}
+    unlock: {slot: 15, icon: OAK_FENCE_GATE}
+    build: {slot: 15, icon: BRICKS}
+    replace: {slot: 15, icon: IRON_SHOVEL}
+    restore: {slot: 16, icon: WHEAT_SEEDS}
+crops: {size: 54, items: {}}
+licenses: {size: 54, items: {}}
+orders: {size: 45, items: {stock: {slot: 31, icon: CHEST}}}
+xp: {size: 27, items: {level: {slot: 10, icon: EXPERIENCE_BOTTLE}, daily: {slot: 11, icon: CLOCK}, history: {slot: 13, icon: BOOK}, upgrades: {slot: 15, icon: ANVIL}, tool: {slot: 16, icon: DIAMOND_HOE}}}
+skins: {size: 27, items: {classic: {slot: 10, icon: OXIDIZED_COPPER}, harvest: {slot: 12, icon: HAY_BLOCK}, alpine: {slot: 14, icon: SNOW_BLOCK}, imperial: {slot: 16, icon: PURPLE_CONCRETE}}}
+tool:
+  size: 45
+  items:
+    take: {slot: 4, icon: DIAMOND_HOE}
+    tool: {slot: 4, icon: DIAMOND_HOE}
+    coverage: {slot: 11, icon: RAIL}
+    bounty: {slot: 13, icon: EMERALD}
+    insight: {slot: 15, icon: EXPERIENCE_BOTTLE}
+    mode: {slot: 20, icon: LEVER}
+    stats: {slot: 22, icon: PAPER}
+    return: {slot: 24, icon: ENDER_CHEST}

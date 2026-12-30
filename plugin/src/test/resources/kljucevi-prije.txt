@@ -1,0 +1,876 @@
+hr admin.audit minutes:number player:player text:plain
+hr admin.backup-done path:plain
+hr admin.backup-start
+hr admin.bypass-off
+hr admin.bypass-on minutes:number
+hr admin.commands text:plain
+hr admin.empty
+hr admin.given amount:gain id:plain player:player unit:item
+hr admin.inspect garden:plain id:plain members:number player:player status:plain
+hr admin.inspect-money available:number coins:number reserved:number spawners:number total:number worth:number
+hr admin.inspect-place size:number size:number world:plain x:number y:number z:number
+hr admin.inspect-plot plot:id status:plain text:plain
+hr admin.invalid count:number
+hr admin.job id:plain percent:number status:plain text:plain
+hr admin.kept
+hr admin.line text:plain
+hr admin.migration-checked text:plain
+hr admin.migration-done count:number tables:number text:plain
+hr admin.migration-failed text:plain
+hr admin.migration-start
+hr admin.mission-added id:item text:plain
+hr admin.mission-file text:plain
+hr admin.mission-removed id:item
+hr admin.overview state:item storage:plain version:plain
+hr admin.overview-counts failures:number islands:number jobs:number milliseconds:number
+hr admin.reloaded missions:number
+hr admin.repair-started text:plain
+hr admin.repaired text:plain
+hr admin.retried id:plain
+hr admin.schematics done:number total:number
+hr admin.taken amount:cost id:plain player:player unit:item
+hr admin.valid crops:number missions:number orders:number
+hr ask.amount cancel:action seconds:number
+hr ask.cancelled
+hr ask.expired
+hr ask.player cancel:action seconds:number
+hr ask.warp cancel:action seconds:number
+hr built coins:cost crop:item material:item money:currency plot:id stock:cost
+hr cooldown seconds:number
+hr cost amount:cost unit:item
+hr earned
+hr gain amount:gain unit:item
+hr garden.arrived
+hr garden.building
+hr garden.built crop:item plot:id
+hr garden.closed-part
+hr garden.complete
+hr garden.failed
+hr garden.farm-failed crop:item plot:id
+hr garden.farm-started crop:item plot:id
+hr garden.licensed crop:item
+hr garden.open command:action
+hr garden.order-done order:item
+hr garden.plot-free plot:id
+hr garden.progress percent:number
+hr garden.skin-changed skin:item
+hr goal.craft done:number target:item total:number
+hr goal.deliver-stock done:number target:item total:number
+hr goal.fish done:number target:item total:number
+hr goal.harvest done:number target:item total:number
+hr goal.kill done:number target:item total:number
+hr goal.mine-generated done:number target:item total:number
+hr goal.order-complete done:number target:item total:number
+hr goal.unlock-plot done:number total:number
+hr goal.upgrade done:number target:item total:number
+hr guide.garden1
+hr guide.garden2
+hr guide.garden3
+hr guide.garden4
+hr guide.generator1
+hr guide.generator2
+hr guide.generator3
+hr guide.generator4
+hr harvest amount:gain product:item
+hr harvest-part amount:gain product:item
+hr harvest-start
+hr harvest-xp amount:gain xp:currency
+hr help command:action
+hr help-text.general command:action
+hr island.code code:number command:action seconds:number
+hr island.creating
+hr island.delete-cancelled
+hr island.deleting command:action seconds:number
+hr island.expelled
+hr island.expelled-other player:player
+hr island.home
+hr island.home-set
+hr island.info island:item members:number player:player size:number size:number worth:number
+hr island.info-own available:number coins:number money:currency xp:currency
+hr island.locked
+hr island.ready command:action
+hr island.recount
+hr island.rescued
+hr island.unlocked
+hr island.visiting island:item
+hr island.warp-deleted warp:item
+hr island.warp-set warp:item
+hr language language:item
+hr locked plot:id
+hr mail-waiting command:action
+hr members.banned player:player
+hr members.chat-public
+hr members.chat-team
+hr members.declined
+hr members.invitation command:action player:player seconds:number
+hr members.invited player:player seconds:number
+hr members.joined player:player
+hr members.kicked player:player
+hr members.kicked-you
+hr members.left
+hr members.left-other player:player
+hr members.role player:player role:item
+hr members.transfer-offer command:action player:player seconds:number
+hr members.transfer-sent player:player seconds:number
+hr members.transferred player:player
+hr members.unbanned player:player
+hr menu.arrow
+hr menu.bank.balance coins:number money:currency reserved:number
+hr menu.bank.deposit
+hr menu.bank.history
+hr menu.bank.mail count:number
+hr menu.bank.stock kinds:number
+hr menu.bank.title
+hr menu.bank.vault
+hr menu.bans.add
+hr menu.bans.card player:player
+hr menu.bans.title
+hr menu.build-price
+hr menu.build-question crop:item plot:id
+hr menu.chest
+hr menu.comma
+hr menu.confirm.accept
+hr menu.confirm.decline
+hr menu.confirm.title
+hr menu.crop-card crop:item
+hr menu.crop-lost crop:item
+hr menu.crops.title plot:id
+hr menu.danger.disband
+hr menu.danger.reset
+hr menu.danger.title
+hr menu.deliver-question
+hr menu.deposit.card amount:number item:item
+hr menu.deposit.empty
+hr menu.deposit.title
+hr menu.free
+hr menu.garden-upgrades.granary
+hr menu.garden-upgrades.sales
+hr menu.garden-upgrades.title
+hr menu.garden-upgrades.workshop
+hr menu.garden.back
+hr menu.garden.close
+hr menu.garden.help
+hr menu.garden.hub
+hr menu.garden.island
+hr menu.garden.licenses
+hr menu.garden.orders
+hr menu.garden.skins
+hr menu.garden.stock
+hr menu.garden.title
+hr menu.garden.tool
+hr menu.garden.upgrades
+hr menu.garden.xp available:number level:number missing:number next:number total:number
+hr menu.guide.chest
+hr menu.guide.friend
+hr menu.guide.generator
+hr menu.guide.harvest
+hr menu.guide.title
+hr menu.history.in amount:gain hours:number minutes:number player:player reason:item unit:currency
+hr menu.history.out amount:cost hours:number minutes:number player:player reason:item unit:currency
+hr menu.history.title
+hr menu.kick-question player:player
+hr menu.leave-question
+hr menu.level level:number max:number
+hr menu.license-question crop:item
+hr menu.licensed
+hr menu.licenses.title
+hr menu.mailbox.card amount:number item:item owner:item
+hr menu.mailbox.title
+hr menu.main.bank mail:number
+hr menu.main.garden xp:number
+hr menu.main.home
+hr menu.main.missions ready:number
+hr menu.main.rank
+hr menu.main.settings
+hr menu.main.summary coins:number island:item members:number money:currency role:item size:number size:number
+hr menu.main.team
+hr menu.main.title
+hr menu.main.upgrades
+hr menu.main.visits
+hr menu.maximum
+hr menu.member.demote
+hr menu.member.kick
+hr menu.member.promote
+hr menu.member.title
+hr menu.member.tool
+hr menu.member.transfer
+hr menu.mission-list.card description:plain mission:item repeat:item
+hr menu.mission-list.title
+hr menu.mission.about description:plain mission:item repeat:item
+hr menu.mission.claim
+hr menu.mission.deliver
+hr menu.mission.title
+hr menu.mission.track state:item
+hr menu.missions.category category:item count:number ready:number
+hr menu.missions.repeating
+hr menu.missions.title
+hr menu.nav.back
+hr menu.nav.close
+hr menu.nav.help
+hr menu.nav.next page:number pages:number
+hr menu.nav.previous page:number pages:number
+hr menu.not-adjacent
+hr menu.online
+hr menu.order-question order:item
+hr menu.order-ready
+hr menu.order-wait minutes:number seconds:number
+hr menu.orders.card order:item
+hr menu.orders.stock
+hr menu.orders.title
+hr menu.permissions.card permission:item state:item
+hr menu.permissions.role role:item
+hr menu.permissions.title role:item
+hr menu.plot-card.active crop:item plot:id
+hr menu.plot-card.building crop:item percent:number plot:id
+hr menu.plot-card.empty plot:id
+hr menu.plot-card.locked plot:id
+hr menu.plot-card.recovery plot:id
+hr menu.plot.build
+hr menu.plot.replace
+hr menu.plot.restore
+hr menu.plot.title plot:id
+hr menu.plot.unlock
+hr menu.plot.visit
+hr menu.price
+hr menu.rank.about
+hr menu.rank.card island:item place:number worth:number
+hr menu.rank.own place:number worth:number
+hr menu.rank.title
+hr menu.replace-question crop:item plot:id
+hr menu.requires mission:item
+hr menu.restore-question crop:item
+hr menu.reward
+hr menu.seen days:number hours:number
+hr menu.select.bedrock
+hr menu.select.default
+hr menu.select.ice
+hr menu.select.language
+hr menu.select.nether
+hr menu.select.sand
+hr menu.select.title
+hr menu.sell-question amount:number coins:number item:item money:currency
+hr menu.sells amount:number unit:currency
+hr menu.settings.chat state:item
+hr menu.settings.danger
+hr menu.settings.guide
+hr menu.settings.language
+hr menu.settings.leave
+hr menu.settings.lock state:item
+hr menu.settings.permissions
+hr menu.settings.sethome
+hr menu.settings.title
+hr menu.skin-missing quantity:number skin:item
+hr menu.skin-owned
+hr menu.skin-question skin:item
+hr menu.skin-used
+hr menu.skins.alpine
+hr menu.skins.classic
+hr menu.skins.harvest
+hr menu.skins.imperial
+hr menu.skins.title
+hr menu.status.active
+hr menu.status.claimed
+hr menu.status.locked
+hr menu.status.ready
+hr menu.status.waiting minutes:number
+hr menu.stock-item.deposit amount:number
+hr menu.stock-item.deposit-all
+hr menu.stock-item.sell amount:number
+hr menu.stock-item.sell-all
+hr menu.stock-item.title
+hr menu.stock-item.withdraw amount:number
+hr menu.stock-item.withdraw-all
+hr menu.stock.card amount:number capacity:number item:item reserved:number
+hr menu.stock.deposit
+hr menu.stock.title
+hr menu.team.bans count:number
+hr menu.team.chat
+hr menu.team.invite
+hr menu.team.member harvests:number player:player role:item
+hr menu.team.title limit:number members:number
+hr menu.tool-harvests done:number total:number
+hr menu.tool-question level:number player:player upgrade:item
+hr menu.tool-return-question
+hr menu.tool.bounty
+hr menu.tool.coverage
+hr menu.tool.insight
+hr menu.tool.mode mode:item
+hr menu.tool.return
+hr menu.tool.stats harvests:number
+hr menu.tool.take
+hr menu.tool.title
+hr menu.tool.tool player:player
+hr menu.unlicensed
+hr menu.unlock-question plot:id
+hr menu.upgrades.generator
+hr menu.upgrades.radius
+hr menu.upgrades.spawners
+hr menu.upgrades.team-size
+hr menu.upgrades.title
+hr menu.value-bounty value:number
+hr menu.value-coverage value:number
+hr menu.value-generator value:number
+hr menu.value-granary value:number
+hr menu.value-insight value:number
+hr menu.value-radius value:number value:number
+hr menu.value-sales value:number
+hr menu.value-spawners value:number
+hr menu.value-team-size value:number
+hr menu.value-workshop value:number
+hr menu.vault-question amount:number
+hr menu.visits.card island:item player:player warps:number
+hr menu.visits.lock state:item
+hr menu.visits.title
+hr menu.visits.warps count:number
+hr menu.warps.add-private
+hr menu.warps.add-public
+hr menu.warps.card state:item warp:item
+hr menu.warps.title
+hr menu.weight block:item percent:number
+hr menu.xp.daily cap:number earned:number reward:number units:number
+hr menu.xp.history
+hr menu.xp.level available:number level:number missing:number next:number total:number
+hr menu.xp.title
+hr menu.xp.tool
+hr menu.xp.upgrades
+hr missing quantity:number unit:item
+hr mission-ready command:action mission:item
+hr mission.claimed mission:item
+hr mission.delivered mission:item
+hr not-ripe crop:item
+hr npc.builder name:player
+hr npc.cottage name:player
+hr npc.orders name:player
+hr npc.progress name:player
+hr order coins:gain money:currency product:item quantity:cost xp:currency xpAmount:gain
+hr paid amount:cost unit:currency
+hr plot plot:id price:cost xp:currency
+hr price amount:number unit:item
+hr progress done:number mission:item total:number
+hr protected
+hr refund amount:gain unit:item
+hr refund-in amount:gain unit:item
+hr reject.already-claimed
+hr reject.already-has-island
+hr reject.already-licensed
+hr reject.already-member
+hr reject.already-unlocked plot:id
+hr reject.backup-running
+hr reject.bad-name
+hr reject.bad-number
+hr reject.banned
+hr reject.banned-here
+hr reject.build-failed
+hr reject.changed
+hr reject.chat-off
+hr reject.code-wrong
+hr reject.crop-off
+hr reject.empty-message
+hr reject.feature-off
+hr reject.file-exists
+hr reject.garden-building
+hr reject.internal
+hr reject.inventory-full
+hr reject.invite-invalid
+hr reject.island-busy
+hr reject.island-locked
+hr reject.island-unknown
+hr reject.job-unknown
+hr reject.jobs-running
+hr reject.maintenance
+hr reject.max-level
+hr reject.mission-gone
+hr reject.mission-not-open
+hr reject.no-island
+hr reject.no-license crop:item
+hr reject.no-permission
+hr reject.not-adjacent plot:id
+hr reject.not-here
+hr reject.not-member
+hr reject.not-sellable
+hr reject.not-stock
+hr reject.nothing-to-cancel
+hr reject.order-gone
+hr reject.owner-cannot-leave
+hr reject.player-offline
+hr reject.player-unknown
+hr reject.players-only
+hr reject.plot-busy plot:id
+hr reject.plot-hub
+hr reject.queue-full
+hr reject.recreate minutes:number
+hr reject.same-storage
+hr reject.skin-locked quantity:number
+hr reject.skin-same
+hr reject.spawner-limit limit:number
+hr reject.stock-full
+hr reject.storage
+hr reject.team-full
+hr reject.template-broken
+hr reject.unknown-command command:action
+hr reject.unknown-upgrade
+hr reject.unsafe
+hr reject.usage command:action
+hr reject.vault-missing
+hr reject.vault-refused
+hr reject.vault-unclear
+hr reject.warp-unknown
+hr reject.warps-full
+hr spent
+hr stock.deposited amount:gain item:item
+hr stock.received amount:gain item:item
+hr stock.sold
+hr stop
+hr switch mode:item size:number size:number tool:item
+hr team message:plain sender:player
+hr tool.approved level:number player:player upgrade:item
+hr tool.issued
+hr tool.lore harvests:number mode:item
+hr tool.name
+hr tool.request command:action player:player upgrade:item
+hr tool.request-nobody
+hr tool.request-sent
+hr tool.switch-row mode:item size:number tool:item
+hr tool.waiting command:action
+hr upgrade level:number money:currency price:cost upgrade:item xp:currency xpCost:cost
+hr upgraded level:number upgrade:item
+hr welcome command:action
+hr xp amount:gain available:number xp:currency xp:currency
+en admin.audit minutes:number player:player text:plain
+en admin.backup-done path:plain
+en admin.backup-start
+en admin.bypass-off
+en admin.bypass-on minutes:number
+en admin.commands text:plain
+en admin.empty
+en admin.given amount:gain id:plain player:player unit:item
+en admin.inspect garden:plain id:plain members:number player:player status:plain
+en admin.inspect-money available:number coins:number reserved:number spawners:number total:number worth:number
+en admin.inspect-place size:number size:number world:plain x:number y:number z:number
+en admin.inspect-plot plot:id status:plain text:plain
+en admin.invalid count:number
+en admin.job id:plain percent:number status:plain text:plain
+en admin.kept
+en admin.line text:plain
+en admin.migration-checked text:plain
+en admin.migration-done count:number tables:number text:plain
+en admin.migration-failed text:plain
+en admin.migration-start
+en admin.mission-added id:item text:plain
+en admin.mission-file text:plain
+en admin.mission-removed id:item
+en admin.overview state:item storage:plain version:plain
+en admin.overview-counts failures:number islands:number jobs:number milliseconds:number
+en admin.reloaded missions:number
+en admin.repair-started text:plain
+en admin.repaired text:plain
+en admin.retried id:plain
+en admin.schematics done:number total:number
+en admin.taken amount:cost id:plain player:player unit:item
+en admin.valid crops:number missions:number orders:number
+en ask.amount cancel:action seconds:number
+en ask.cancelled
+en ask.expired
+en ask.player cancel:action seconds:number
+en ask.warp cancel:action seconds:number
+en built coins:cost crop:item material:item money:currency plot:id stock:cost
+en cooldown seconds:number
+en cost amount:cost unit:item
+en earned
+en gain amount:gain unit:item
+en garden.arrived
+en garden.building
+en garden.built crop:item plot:id
+en garden.closed-part
+en garden.complete
+en garden.failed
+en garden.farm-failed crop:item plot:id
+en garden.farm-started crop:item plot:id
+en garden.licensed crop:item
+en garden.open command:action
+en garden.order-done order:item
+en garden.plot-free plot:id
+en garden.progress percent:number
+en garden.skin-changed skin:item
+en goal.craft done:number target:item total:number
+en goal.deliver-stock done:number target:item total:number
+en goal.fish done:number target:item total:number
+en goal.harvest done:number target:item total:number
+en goal.kill done:number target:item total:number
+en goal.mine-generated done:number target:item total:number
+en goal.order-complete done:number target:item total:number
+en goal.unlock-plot done:number total:number
+en goal.upgrade done:number target:item total:number
+en guide.garden1
+en guide.garden2
+en guide.garden3
+en guide.garden4
+en guide.generator1
+en guide.generator2
+en guide.generator3
+en guide.generator4
+en harvest amount:gain product:item
+en harvest-part amount:gain product:item
+en harvest-start
+en harvest-xp amount:gain xp:currency
+en help command:action
+en help-text.general command:action
+en island.code code:number command:action seconds:number
+en island.creating
+en island.delete-cancelled
+en island.deleting command:action seconds:number
+en island.expelled
+en island.expelled-other player:player
+en island.home
+en island.home-set
+en island.info island:item members:number player:player size:number size:number worth:number
+en island.info-own available:number coins:number money:currency xp:currency
+en island.locked
+en island.ready command:action
+en island.recount
+en island.rescued
+en island.unlocked
+en island.visiting island:item
+en island.warp-deleted warp:item
+en island.warp-set warp:item
+en language language:item
+en locked plot:id
+en mail-waiting command:action
+en members.banned player:player
+en members.chat-public
+en members.chat-team
+en members.declined
+en members.invitation command:action player:player seconds:number
+en members.invited player:player seconds:number
+en members.joined player:player
+en members.kicked player:player
+en members.kicked-you
+en members.left
+en members.left-other player:player
+en members.role player:player role:item
+en members.transfer-offer command:action player:player seconds:number
+en members.transfer-sent player:player seconds:number
+en members.transferred player:player
+en members.unbanned player:player
+en menu.arrow
+en menu.bank.balance coins:number money:currency reserved:number
+en menu.bank.deposit
+en menu.bank.history
+en menu.bank.mail count:number
+en menu.bank.stock kinds:number
+en menu.bank.title
+en menu.bank.vault
+en menu.bans.add
+en menu.bans.card player:player
+en menu.bans.title
+en menu.build-price
+en menu.build-question crop:item plot:id
+en menu.chest
+en menu.comma
+en menu.confirm.accept
+en menu.confirm.decline
+en menu.confirm.title
+en menu.crop-card crop:item
+en menu.crop-lost crop:item
+en menu.crops.title plot:id
+en menu.danger.disband
+en menu.danger.reset
+en menu.danger.title
+en menu.deliver-question
+en menu.deposit.card amount:number item:item
+en menu.deposit.empty
+en menu.deposit.title
+en menu.free
+en menu.garden-upgrades.granary
+en menu.garden-upgrades.sales
+en menu.garden-upgrades.title
+en menu.garden-upgrades.workshop
+en menu.garden.back
+en menu.garden.close
+en menu.garden.help
+en menu.garden.hub
+en menu.garden.island
+en menu.garden.licenses
+en menu.garden.orders
+en menu.garden.skins
+en menu.garden.stock
+en menu.garden.title
+en menu.garden.tool
+en menu.garden.upgrades
+en menu.garden.xp available:number level:number missing:number next:number total:number
+en menu.guide.chest
+en menu.guide.friend
+en menu.guide.generator
+en menu.guide.harvest
+en menu.guide.title
+en menu.history.in amount:gain hours:number minutes:number player:player reason:item unit:currency
+en menu.history.out amount:cost hours:number minutes:number player:player reason:item unit:currency
+en menu.history.title
+en menu.kick-question player:player
+en menu.leave-question
+en menu.level level:number max:number
+en menu.license-question crop:item
+en menu.licensed
+en menu.licenses.title
+en menu.mailbox.card amount:number item:item owner:item
+en menu.mailbox.title
+en menu.main.bank mail:number
+en menu.main.garden xp:number
+en menu.main.home
+en menu.main.missions ready:number
+en menu.main.rank
+en menu.main.settings
+en menu.main.summary coins:number island:item members:number money:currency role:item size:number size:number
+en menu.main.team
+en menu.main.title
+en menu.main.upgrades
+en menu.main.visits
+en menu.maximum
+en menu.member.demote
+en menu.member.kick
+en menu.member.promote
+en menu.member.title
+en menu.member.tool
+en menu.member.transfer
+en menu.mission-list.card description:plain mission:item repeat:item
+en menu.mission-list.title
+en menu.mission.about description:plain mission:item repeat:item
+en menu.mission.claim
+en menu.mission.deliver
+en menu.mission.title
+en menu.mission.track state:item
+en menu.missions.category category:item count:number ready:number
+en menu.missions.repeating
+en menu.missions.title
+en menu.nav.back
+en menu.nav.close
+en menu.nav.help
+en menu.nav.next page:number pages:number
+en menu.nav.previous page:number pages:number
+en menu.not-adjacent
+en menu.online
+en menu.order-question order:item
+en menu.order-ready
+en menu.order-wait minutes:number seconds:number
+en menu.orders.card order:item
+en menu.orders.stock
+en menu.orders.title
+en menu.permissions.card permission:item state:item
+en menu.permissions.role role:item
+en menu.permissions.title role:item
+en menu.plot-card.active crop:item plot:id
+en menu.plot-card.building crop:item percent:number plot:id
+en menu.plot-card.empty plot:id
+en menu.plot-card.locked plot:id
+en menu.plot-card.recovery plot:id
+en menu.plot.build
+en menu.plot.replace
+en menu.plot.restore
+en menu.plot.title plot:id
+en menu.plot.unlock
+en menu.plot.visit
+en menu.price
+en menu.rank.about
+en menu.rank.card island:item place:number worth:number
+en menu.rank.own place:number worth:number
+en menu.rank.title
+en menu.replace-question crop:item plot:id
+en menu.requires mission:item
+en menu.restore-question crop:item
+en menu.reward
+en menu.seen days:number hours:number
+en menu.select.bedrock
+en menu.select.default
+en menu.select.ice
+en menu.select.language
+en menu.select.nether
+en menu.select.sand
+en menu.select.title
+en menu.sell-question amount:number coins:number item:item money:currency
+en menu.sells amount:number unit:currency
+en menu.settings.chat state:item
+en menu.settings.danger
+en menu.settings.guide
+en menu.settings.language
+en menu.settings.leave
+en menu.settings.lock state:item
+en menu.settings.permissions
+en menu.settings.sethome
+en menu.settings.title
+en menu.skin-missing quantity:number skin:item
+en menu.skin-owned
+en menu.skin-question skin:item
+en menu.skin-used
+en menu.skins.alpine
+en menu.skins.classic
+en menu.skins.harvest
+en menu.skins.imperial
+en menu.skins.title
+en menu.status.active
+en menu.status.claimed
+en menu.status.locked
+en menu.status.ready
+en menu.status.waiting minutes:number
+en menu.stock-item.deposit amount:number
+en menu.stock-item.deposit-all
+en menu.stock-item.sell amount:number
+en menu.stock-item.sell-all
+en menu.stock-item.title
+en menu.stock-item.withdraw amount:number
+en menu.stock-item.withdraw-all
+en menu.stock.card amount:number capacity:number item:item reserved:number
+en menu.stock.deposit
+en menu.stock.title
+en menu.team.bans count:number
+en menu.team.chat
+en menu.team.invite
+en menu.team.member harvests:number player:player role:item
+en menu.team.title limit:number members:number
+en menu.tool-harvests done:number total:number
+en menu.tool-question level:number player:player upgrade:item
+en menu.tool-return-question
+en menu.tool.bounty
+en menu.tool.coverage
+en menu.tool.insight
+en menu.tool.mode mode:item
+en menu.tool.return
+en menu.tool.stats harvests:number
+en menu.tool.take
+en menu.tool.title
+en menu.tool.tool player:player
+en menu.unlicensed
+en menu.unlock-question plot:id
+en menu.upgrades.generator
+en menu.upgrades.radius
+en menu.upgrades.spawners
+en menu.upgrades.team-size
+en menu.upgrades.title
+en menu.value-bounty value:number
+en menu.value-coverage value:number
+en menu.value-generator value:number
+en menu.value-granary value:number
+en menu.value-insight value:number
+en menu.value-radius value:number value:number
+en menu.value-sales value:number
+en menu.value-spawners value:number
+en menu.value-team-size value:number
+en menu.value-workshop value:number
+en menu.vault-question amount:number
+en menu.visits.card island:item player:player warps:number
+en menu.visits.lock state:item
+en menu.visits.title
+en menu.visits.warps count:number
+en menu.warps.add-private
+en menu.warps.add-public
+en menu.warps.card state:item warp:item
+en menu.warps.title
+en menu.weight block:item percent:number
+en menu.xp.daily cap:number earned:number reward:number units:number
+en menu.xp.history
+en menu.xp.level available:number level:number missing:number next:number total:number
+en menu.xp.title
+en menu.xp.tool
+en menu.xp.upgrades
+en missing quantity:number unit:item
+en mission-ready command:action mission:item
+en mission.claimed mission:item
+en mission.delivered mission:item
+en not-ripe crop:item
+en npc.builder name:player
+en npc.cottage name:player
+en npc.orders name:player
+en npc.progress name:player
+en order coins:gain money:currency product:item quantity:cost xp:currency xpAmount:gain
+en paid amount:cost unit:currency
+en plot plot:id price:cost xp:currency
+en price amount:number unit:item
+en progress done:number mission:item total:number
+en protected
+en refund amount:gain unit:item
+en refund-in amount:gain unit:item
+en reject.already-claimed
+en reject.already-has-island
+en reject.already-licensed
+en reject.already-member
+en reject.already-unlocked plot:id
+en reject.backup-running
+en reject.bad-name
+en reject.bad-number
+en reject.banned
+en reject.banned-here
+en reject.build-failed
+en reject.changed
+en reject.chat-off
+en reject.code-wrong
+en reject.crop-off
+en reject.empty-message
+en reject.feature-off
+en reject.file-exists
+en reject.garden-building
+en reject.internal
+en reject.inventory-full
+en reject.invite-invalid
+en reject.island-busy
+en reject.island-locked
+en reject.island-unknown
+en reject.job-unknown
+en reject.jobs-running
+en reject.maintenance
+en reject.max-level
+en reject.mission-gone
+en reject.mission-not-open
+en reject.no-island
+en reject.no-license crop:item
+en reject.no-permission
+en reject.not-adjacent plot:id
+en reject.not-here
+en reject.not-member
+en reject.not-sellable
+en reject.not-stock
+en reject.nothing-to-cancel
+en reject.order-gone
+en reject.owner-cannot-leave
+en reject.player-offline
+en reject.player-unknown
+en reject.players-only
+en reject.plot-busy plot:id
+en reject.plot-hub
+en reject.queue-full
+en reject.recreate minutes:number
+en reject.same-storage
+en reject.skin-locked quantity:number
+en reject.skin-same
+en reject.spawner-limit limit:number
+en reject.stock-full
+en reject.storage
+en reject.team-full
+en reject.template-broken
+en reject.unknown-command command:action
+en reject.unknown-upgrade
+en reject.unsafe
+en reject.usage command:action
+en reject.vault-missing
+en reject.vault-refused
+en reject.vault-unclear
+en reject.warp-unknown
+en reject.warps-full
+en spent
+en stock.deposited amount:gain item:item
+en stock.received amount:gain item:item
+en stock.sold
+en stop
+en switch mode:item size:number size:number tool:item
+en team message:plain sender:player
+en tool.approved level:number player:player upgrade:item
+en tool.issued
+en tool.lore harvests:number mode:item
+en tool.name
+en tool.request command:action player:player upgrade:item
+en tool.request-nobody
+en tool.request-sent
+en tool.switch-row mode:item size:number tool:item
+en tool.waiting command:action
+en upgrade level:number money:currency price:cost upgrade:item xp:currency xpCost:cost
+en upgraded level:number upgrade:item
+en welcome command:action
+en xp amount:gain available:number xp:currency xp:currency

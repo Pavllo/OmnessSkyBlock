@@ -1,0 +1,14 @@
+id: new_land
+enabled: true
+category: garden
+name: {hr: "Nova zemlja", en: "New land"}
+description:
+  hr: "Otključaj novu parcelu"
+  en: "Unlock a new plot"
+icon: OAK_FENCE_GATE
+scope: ISLAND
+repeat: ONCE
+requires: [first_order]
+objectives:
+  - {type: UNLOCK_PLOT, amount: 1}
+rewards: {coins: 200, farming-xp: 20}

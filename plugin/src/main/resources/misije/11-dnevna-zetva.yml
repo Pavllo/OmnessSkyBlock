@@ -1,0 +1,14 @@
+id: daily_harvest
+enabled: true
+category: garden
+name: {hr: "Dnevna žetva", en: "Daily harvest"}
+description:
+  hr: "Uberi bilo koje usjeve"
+  en: "Harvest any crops"
+icon: HAY_BLOCK
+scope: ISLAND
+repeat: DAILY
+requires: []
+objectives:
+  - {type: HARVEST, crop: "*", amount: 256, mature: true}
+rewards: {farming-xp: 30, coins: 200}

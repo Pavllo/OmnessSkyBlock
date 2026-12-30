@@ -1,0 +1,29 @@
+# Uključuje se preko features.omnitool u config.yml.
+item: DIAMOND_HOE
+unbreakable: true
+owner-bound: true
+starting-mode: SINGLE
+allowed-area: OWN_GARDEN
+min-ticks-per-swing: 2
+actionbar-interval-ticks: 20
+max-targets-per-swing: 9
+upgrades:
+  coverage:
+    enabled: true
+    modes: [SINGLE, ROW_3, SQUARE_3]
+    steps:
+      - {personal-harvests: 256, coins: 750, farming-xp: 40}
+      - {personal-harvests: 2048, coins: 3500, farming-xp: 180}
+  bounty:
+    enabled: true
+    extra-one-chance-percent: [0, 5, 10, 15]
+    steps:
+      - {personal-harvests: 512, coins: 1000, farming-xp: 60}
+      - {personal-harvests: 2048, coins: 2500, farming-xp: 120}
+      - {personal-harvests: 8192, coins: 6000, farming-xp: 240}
+  insight:
+    enabled: true
+    bonus-xp-per-64: [0, 1, 2]
+    steps:
+      - {personal-harvests: 1024, coins: 1500, farming-xp: 75}
+      - {personal-harvests: 4096, coins: 4000, farming-xp: 160}

@@ -1,0 +1,442 @@
+OK  SCHEM-03 island
+OK  TOOL-04 Vesna holds an OmniTool
+OK  TOOL-04 Branko holds an OmniTool
+OK  TOOL-04 Ivana holds an OmniTool
+OK  TOOL-04 Goran holds an OmniTool
+OK  PLAY-02 garden complete
+Dodano igraču
+| Igrač: Vesna
+| Iznos: +12.000 hrastovih dasaka
+| Zapis: admin:cc7c5a37-0e49-4263-b01e-ed0850f34d53
+Dodano igraču
+| Igrač: Vesna
+| Iznos: +12.000 kaldrme
+| Zapis: admin:80d39678-1c0f-46a2-b2c2-77fb9c9e9396
+OK  SCHEM-03 potato built on A1 :: 27.4 s after the first of 7 orders
+OK  SCHEM-03 pumpkin built on C1 :: 27.4 s after the first of 7 orders
+OK  SCHEM-03 bamboo built on A2 :: 27.4 s after the first of 7 orders
+OK  SCHEM-03 sugar_cane built on C2 :: 33.0 s after the first of 7 orders
+OK  SCHEM-03 melon built on B3 :: 40.9 s after the first of 7 orders
+OK  SCHEM-03 kelp built on A3 :: 48.2 s after the first of 7 orders
+OK  SCHEM-03 cocoa built on C3 :: 55.4 s after the first of 7 orders
+mspt: Server tick times (avg/min/max) from last 5s, 10s, 1m:
+◴ 0.8/0.3/2.2, 0.8/0.3/2.2, 0.9/0.3/12.3
+OK  SCHEM-03 sugar_cane: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 bamboo: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 pumpkin: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 potato: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 melon: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 kelp: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 cocoa: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 bamboo: grows :: 388 ripe
+OK  TOOL-01 bamboo: one left click with the OmniTool harvests and replants :: (44, 4, 28) Ubrano +5 bambus
+OK  SCHEM-03 sugar_cane: grows :: 96 ripe
+OK  SCHEM-03 bamboo: soil, water and supports unchanged after growth :: 0 different 
+OK  TOOL-01 sugar_cane: one left click with the OmniTool harvests and replants :: (36, 2, 24) Ubrano +1 šećerna trska
+OK  SCHEM-03 sugar_cane: soil, water and supports unchanged after growth :: 0 different 
+OK  SCHEM-03 potato: grows :: 85 ripe
+OK  TOOL-01 potato: one left click with the OmniTool harvests and replants :: (52, 1, 24) Ubrano +2 krumpir
+OK  SCHEM-03 kelp: grows :: 11489 ripe
+OK  SCHEM-03 potato: soil, water and supports unchanged after growth :: 0 different 
+OK  TOOL-01 kelp: one left click with the OmniTool harvests and replants :: (79, 1, 79) Ubrano +2 alga
+OK  SCHEM-03 kelp: soil, water and supports unchanged after growth :: 0 different 
+OK  SCHEM-03 cocoa: grows :: 3043 ripe
+OK  SCHEM-03 pumpkin: grows :: 64 ripe
+OK  SCHEM-03 melon: grows :: 63 ripe
+OK  TOOL-01 pumpkin: one left click with the OmniTool harvests and replants :: (85, 1, 37) Ubrano +1 bundeva
+OK  TOOL-01 melon: one left click with the OmniTool harvests and replants :: (93, 1, 23) Ubrano +4 kriška lubenice
+OK  TOOL-01 cocoa: one left click with the OmniTool harvests and replants :: (57, 2, 86) Ubrano +3 zrno kakaa
+OK  SCHEM-03 pumpkin: soil, water and supports unchanged after growth :: 0 different 
+OK  SCHEM-03 melon: soil, water and supports unchanged after growth :: 0 different 
+OK  SCHEM-03 cocoa: soil, water and supports unchanged after growth :: 0 different 
+OK  SCHEM-03 beetroot built on A1 :: 19.7 s after the first of 7 orders
+OK  SCHEM-03 red_mushroom built on C1 :: 19.7 s after the first of 7 orders
+OK  SCHEM-03 carrot built on A2 :: 24.8 s after the first of 7 orders
+OK  SCHEM-03 sweet_berries built on C2 :: 32.7 s after the first of 7 orders
+OK  SCHEM-03 nether_wart built on B3 :: 40.3 s after the first of 7 orders
+OK  SCHEM-03 cactus built on A3 :: 47.4 s after the first of 7 orders
+OK  SCHEM-03 torchflower built on C3 :: 54.7 s after the first of 7 orders
+mspt: Server tick times (avg/min/max) from last 5s, 10s, 1m:
+◴ 0.7/0.3/1.7, 0.8/0.3/9.8, 1.3/0.2/11.3
+OK  SCHEM-03 red_mushroom: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 carrot: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 sweet_berries: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 beetroot: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 cactus: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 nether_wart: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 torchflower: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 beetroot: grows :: 110 ripe
+OK  SCHEM-03 sweet_berries: grows :: 430 ripe
+OK  SCHEM-03 red_mushroom: grows :: 1756 ripe
+OK  TOOL-01 beetroot: one left click with the OmniTool harvests and replants :: (16, 1, 29) Ubrano +1 cikla
+OK  TOOL-01 red_mushroom: one left click with the OmniTool harvests and replants :: (78, 1, 30) Ubrano +1 crvena gljiva
+OK  SCHEM-03 beetroot: soil, water and supports unchanged after growth :: 0 different 
+OK  SCHEM-03 red_mushroom: soil, water and supports unchanged after growth :: 0 different 
+OK  TOOL-01 sweet_berries: one left click with the OmniTool harvests and replants :: (75, 1, 40) Ubrano +2 slatka bobica
+OK  SCHEM-03 sweet_berries: soil, water and supports unchanged after growth :: 0 different 
+OK  SCHEM-03 carrot: grows :: 62 ripe
+OK  SCHEM-03 nether_wart: grows :: 1610 ripe
+OK  SCHEM-03 cactus: grows :: 1007 ripe
+OK  SCHEM-03 torchflower: grows :: 4864 ripe
+OK  TOOL-01 carrot: one left click with the OmniTool harvests and replants :: (66, 1, 20) Ubrano +2 mrkva
+OK  TOOL-01 nether_wart: one left click with the OmniTool harvests and replants :: (61, 1, 30) Ubrano +3 netherska bradavica
+OK  TOOL-01 cactus: one left click with the OmniTool harvests and replants :: (45, 2, 29) Ubrano +1 kaktus
+OK  SCHEM-03 carrot: soil, water and supports unchanged after growth :: 0 different 
+OK  SCHEM-03 nether_wart: soil, water and supports unchanged after growth :: 0 different 
+OK  SCHEM-03 cactus: soil, water and supports unchanged after growth :: 0 different 
+OK  TOOL-01 torchflower: one left click with the OmniTool harvests and replants :: (65, 1, 29) Ubrano +1 bakljocvijet
+OK  SCHEM-03 torchflower: soil, water and supports unchanged after growth :: 0 different 
+OK  SCHEM-03 brown_mushroom built on A1 :: 14.1 s after the first of 5 orders
+OK  SCHEM-03 pitcher_plant built on C1 :: 16.8 s after the first of 5 orders
+OK  SCHEM-03 glow_berries built on A2 :: 24.6 s after the first of 5 orders
+OK  SCHEM-03 chorus built on C2 :: 32.4 s after the first of 5 orders
+OK  SCHEM-03 sea_pickle built on B3 :: 40.1 s after the first of 5 orders
+mspt: Server tick times (avg/min/max) from last 5s, 10s, 1m:
+◴ 1.0/0.4/3.4, 0.9/0.4/3.7, 2.3/0.3/18.3
+OK  SCHEM-03 glow_berries: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 chorus: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 brown_mushroom: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 pitcher_plant: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 sea_pickle: world equals the file :: 130000 blocks, 0 different 
+OK  SCHEM-03 brown_mushroom: grows :: 1406 ripe
+OK  SCHEM-03 chorus: grows :: 610 ripe
+OK  SCHEM-03 glow_berries: grows :: 3066 ripe
+OK  SCHEM-03 pitcher_plant: grows :: 176 ripe
+OK  TOOL-01 brown_mushroom: one left click with the OmniTool harvests and replants :: (46, 1, 42) Ubrano +1 smeđa gljiva
+OK  TOOL-01 glow_berries: one left click with the OmniTool harvests and replants :: (45, 2, 59) Ubrano +2 svjetleća bobica
+OK  TOOL-01 pitcher_plant: one left click with the OmniTool harvests and replants :: (52, 1, 31) Ubrano +1 vrčasta biljka
+OK  SCHEM-03 brown_mushroom: soil, water and supports unchanged after growth :: 0 different 
+OK  SCHEM-03 glow_berries: soil, water and supports unchanged after growth :: 0 different 
+OK  SCHEM-03 pitcher_plant: soil, water and supports unchanged after growth :: 0 different 
+OK  TOOL-01 chorus: one left click with the OmniTool harvests and replants :: (42, 4, 17) Ubrano +4 chorus plod
+OK  SCHEM-03 chorus: soil, water and supports unchanged after growth :: 0 different 
+OK  SCHEM-03 sea_pickle: grows :: 130 ripe
+OK  TOOL-01 sea_pickle: one left click with the OmniTool harvests and replants :: (28, 1, 28) Ubrano +3 morski krastavac
+OK  SCHEM-03 sea_pickle: soil, water and supports unchanged after growth :: 0 different 
+OK  TOOL-01 no dropped items in the garden :: Test failed
+--- chat
+
+Dobro došli
+| Odaberi otok: /is
+
+Vesna joined the game
+Branko joined the game
+Ivana joined the game
+Goran joined the game
+OmnessSkyBlock | Otok nastaje, pričekaj trenutak
+
+Otok je spreman
+| Izbornik: /is
+
+OmnessSkyBlock | Pozivnica za Branko vrijedi 120 s
+OmnessSkyBlock | Branko je sada u timu
+OmnessSkyBlock | Pozivnica za Ivana vrijedi 120 s
+OmnessSkyBlock | Ivana je sada u timu
+OmnessSkyBlock | Pozivnica za Goran vrijedi 120 s
+OmnessSkyBlock | Goran je sada u timu
+OmnessSkyBlock | Vrt se priprema, ulaziš čim prva pšenica bude gotova
+OmnessSkyBlock | OmniTool je u inventaru, prijašnja kopija više ne vrijedi
+
+Vrt je otvoren
+| Povratak: /garden
+
+OmnessSkyBlock | Cijeli vrt je dovršen, sve parcele su dostupne
+OmnessSkyBlock | Dobiveno +90.000 Farming XP | Dostupno 90.000 Farming XP
+OmnessSkyBlock | Parcela A1 otključana: −60 Farming XP
+
+Licenca kupljena
+| Usjev: Krumpir
+| Vrijedi: na svim parcelama
+| Plaćeno: −40 Farming XP
+
+OmnessSkyBlock | Gradi se Krumpir na parceli A1
+OmnessSkyBlock | Parcela C1 otključana: −120 Farming XP
+
+Licenca kupljena
+| Usjev: Bundeva
+| Vrijedi: na svim parcelama
+| Plaćeno: −90 Farming XP
+
+OmnessSkyBlock | Gradi se Bundeva na parceli C1
+OmnessSkyBlock | Parcela A2 otključana: −200 Farming XP
+
+Licenca kupljena
+| Usjev: Bambus
+| Vrijedi: na svim parcelama
+| Plaćeno: −100 Farming XP
+
+
+Farma izgrađena
+| Usjev: Krumpir
+| Parcela: A1
+| Plaćeno: −350 novčića
+| Plaćeno: −16 hrastovih dasaka
+
+OmnessSkyBlock | Gradi se Bambus na parceli A2
+OmnessSkyBlock | Parcela C2 otključana: −320 Farming XP
+
+Licenca kupljena
+| Usjev: Šećerna trska
+| Vrijedi: na svim parcelama
+| Plaćeno: −100 Farming XP
+
+OmnessSkyBlock | Gradi se Šećerna trska na parceli C2
+OmnessSkyBlock | Parcela B3 otključana: −480 Farming XP
+
+Farma izgrađena
+| Usjev: Bundeva
+| Parcela: C1
+| Plaćeno: −650 novčića
+| Plaćeno: −24 hrastove daske
+| Plaćeno: −16 kaldrme
+
+
+Licenca kupljena
+| Usjev: Lubenica
+| Vrijedi: na svim parcelama
+| Plaćeno: −90 Farming XP
+
+OmnessSkyBlock | Gradi se Lubenica na parceli B3
+OmnessSkyBlock | Parcela A3 otključana: −700 Farming XP
+
+Licenca kupljena
+| Usjev: Alge
+| Vrijedi: na svim parcelama
+| Plaćeno: −170 Farming XP
+
+OmnessSkyBlock | Gradi se Alge na parceli A3
+
+Misija dovršena
+| Misija: Osam farmi
+| Preuzmi nagradu: /is missions
+
+OmnessSkyBlock | Parcela C3 otključana: −950 Farming XP
+
+Farma izgrađena
+| Usjev: Bambus
+| Parcela: A2
+| Plaćeno: −800 novčića
+| Plaćeno: −16 hrastovih dasaka
+| Plaćeno: −40 kaldrme
+
+
+Licenca kupljena
+| Usjev: Kakao
+| Vrijedi: na svim parcelama
+| Plaćeno: −140 Farming XP
+
+OmnessSkyBlock | Gradi se Kakao na parceli C3
+
+Farma izgrađena
+| Usjev: Šećerna trska
+| Parcela: C2
+| Plaćeno: −750 novčića
+| Plaćeno: −24 hrastove daske
+| Plaćeno: −24 kaldrme
+
+
+Farma izgrađena
+| Usjev: Lubenica
+| Parcela: B3
+| Plaćeno: −650 novčića
+| Plaćeno: −24 hrastove daske
+| Plaćeno: −16 kaldrme
+
+
+Farma izgrađena
+| Usjev: Alge
+| Parcela: A3
+| Plaćeno: −1.500 novčića
+| Plaćeno: −32 hrastove daske
+| Plaćeno: −64 kaldrme
+
+
+Farma izgrađena
+| Usjev: Kakao
+| Parcela: C3
+| Plaćeno: −1.100 novčića
+| Plaćeno: −32 hrastove daske
+| Plaćeno: −24 kaldrme
+
+
+Licenca kupljena
+| Usjev: Cikla
+| Vrijedi: na svim parcelama
+| Plaćeno: −50 Farming XP
+
+OmnessSkyBlock | Gradi se Cikla na parceli A1
+
+Licenca kupljena
+| Usjev: Crvena gljiva
+| Vrijedi: na svim parcelama
+| Plaćeno: −130 Farming XP
+
+OmnessSkyBlock | Gradi se Crvena gljiva na parceli C1
+
+Licenca kupljena
+| Usjev: Mrkva
+| Vrijedi: na svim parcelama
+| Plaćeno: −40 Farming XP
+
+OmnessSkyBlock | Gradi se Mrkva na parceli A2
+
+Farma izgrađena
+| Usjev: Cikla
+| Parcela: A1
+| Plaćeno: −400 novčića
+| Plaćeno: −16 hrastovih dasaka
+| Plaćeno: −8 kaldrme
+
+
+Licenca kupljena
+| Usjev: Slatke bobice
+| Vrijedi: na svim parcelama
+| Plaćeno: −120 Farming XP
+
+OmnessSkyBlock | Gradi se Slatke bobice na parceli C2
+
+Licenca kupljena
+| Usjev: Nether bradavica
+| Vrijedi: na svim parcelama
+| Plaćeno: −160 Farming XP
+
+OmnessSkyBlock | Gradi se Nether bradavica na parceli B3
+
+Licenca kupljena
+| Usjev: Kaktus
+| Vrijedi: na svim parcelama
+| Plaćeno: −110 Farming XP
+
+OmnessSkyBlock | Gradi se Kaktus na parceli A3
+
+Farma izgrađena
+| Usjev: Crvena gljiva
+| Parcela: C1
+| Plaćeno: −950 novčića
+| Plaćeno: −32 hrastove daske
+| Plaćeno: −16 kaldrme
+
+
+Licenca kupljena
+| Usjev: Bakljasti cvijet
+| Vrijedi: na svim parcelama
+| Plaćeno: −200 Farming XP
+
+OmnessSkyBlock | Gradi se Bakljasti cvijet na parceli C3
+
+Farma izgrađena
+| Usjev: Mrkva
+| Parcela: A2
+| Plaćeno: −350 novčića
+| Plaćeno: −16 hrastovih dasaka
+
+
+Farma izgrađena
+| Usjev: Slatke bobice
+| Parcela: C2
+| Plaćeno: −900 novčića
+| Plaćeno: −32 hrastove daske
+| Plaćeno: −24 kaldrme
+
+
+Farma izgrađena
+| Usjev: Nether bradavica
+| Parcela: B3
+| Plaćeno: −1.350 novčića
+| Plaćeno: −32 hrastove daske
+| Plaćeno: −48 kaldrme
+
+
+Farma izgrađena
+| Usjev: Kaktus
+| Parcela: A3
+| Plaćeno: −850 novčića
+| Plaćeno: −24 hrastove daske
+| Plaćeno: −32 kaldrme
+
+
+Farma izgrađena
+| Usjev: Bakljasti cvijet
+| Parcela: C3
+| Plaćeno: −1.900 novčića
+| Plaćeno: −48 hrastovih dasaka
+| Plaćeno: −64 kaldrme
+
+
+Licenca kupljena
+| Usjev: Smeđa gljiva
+| Vrijedi: na svim parcelama
+| Plaćeno: −130 Farming XP
+
+OmnessSkyBlock | Gradi se Smeđa gljiva na parceli A1
+
+Licenca kupljena
+| Usjev: Vrčonoša
+| Vrijedi: na svim parcelama
+| Plaćeno: −220 Farming XP
+
+OmnessSkyBlock | Gradi se Vrčonoša na parceli C1
+
+Licenca kupljena
+| Usjev: Svjetleće bobice
+| Vrijedi: na svim parcelama
+| Plaćeno: −180 Farming XP
+
+OmnessSkyBlock | Gradi se Svjetleće bobice na parceli A2
+
+Farma izgrađena
+| Usjev: Smeđa gljiva
+| Parcela: A1
+| Plaćeno: −950 novčića
+| Plaćeno: −32 hrastove daske
+| Plaćeno: −16 kaldrme
+
+
+Licenca kupljena
+| Usjev: Chorus
+| Vrijedi: na svim parcelama
+| Plaćeno: −250 Farming XP
+
+OmnessSkyBlock | Gradi se Chorus na parceli C2
+
+Licenca kupljena
+| Usjev: Morski krastavac
+| Vrijedi: na svim parcelama
+| Plaćeno: −250 Farming XP
+
+OmnessSkyBlock | Gradi se Morski krastavac na parceli B3
+
+Farma izgrađena
+| Usjev: Vrčonoša
+| Parcela: C1
+| Plaćeno: −2.000 novčića
+| Plaćeno: −48 hrastovih dasaka
+| Plaćeno: −72 kaldrme
+
+
+Farma izgrađena
+| Usjev: Svjetleće bobice
+| Parcela: A2
+| Plaćeno: −1.600 novčića
+| Plaćeno: −48 hrastovih dasaka
+| Plaćeno: −48 kaldrme
+
+
+Farma izgrađena
+| Usjev: Chorus
+| Parcela: C2
+| Plaćeno: −2.400 novčića
+| Plaćeno: −64 hrastove daske
+| Plaćeno: −96 kaldrme
+
+
+Farma izgrađena
+| Usjev: Morski krastavac
+| Parcela: B3
+| Plaćeno: −2.400 novčića
+| Plaćeno: −64 hrastove daske
+| Plaćeno: −96 kaldrme
+
+OK  MSG-01 text style in every opened window :: 92 windows 
+
+103/103 passed
