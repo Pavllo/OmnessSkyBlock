@@ -1,0 +1,70 @@
+OK  GUI-01 island
+OK  PLAY-02 garden
+OK  RUN-02 team-chat: on, off, on :: off:  OmnessSkyBlock | Timski razgovor je isključen, poruka nije poslana | on:  OmnessSkyBlock | Tim | Vlasnik Vesna: bok
+OK  RUN-02 visits: on, off, on :: off:  OmnessSkyBlock | Ova mogućnost je isključena | on: Posjeti 
+OK  RUN-02 ranking: on, off, on :: off:  OmnessSkyBlock | Ova mogućnost je isključena | on: Rang-lista 
+OK  RUN-02 mission-system: on, off, on :: off:  OmnessSkyBlock | Ova mogućnost je isključena | on: Misije 
+OK  RUN-02 island-upgrades: on, off, on :: off:  OmnessSkyBlock | Ova mogućnost je isključena | on: Nadogradnje otoka 
+OK  RUN-02 omnitool: on, off, on :: off:  OmnessSkyBlock | Ova mogućnost je isključena | on: Radionica 
+OK  RUN-02 cottage-skins: on, off, on :: off:  OmnessSkyBlock | Ova mogućnost je isključena | on: Izgled kućice 
+OK  RUN-02 garden-orders: on, off, on :: off:  OmnessSkyBlock | Ova mogućnost je isključena | on: Narudžbe 
+OK  RUN-02 garden-upgrades: on, off, on :: off:  OmnessSkyBlock | Ova mogućnost je isključena | on: Nadogradnje vrta 
+OK  RUN-02 garden: on, off, on :: off:  OmnessSkyBlock | Ova mogućnost je isključena | on: Karta vrta 
+OK  RUN-02 teams: on, off, on :: off:  OmnessSkyBlock | Ova mogućnost je isključena | on:  OmnessSkyBlock | Pozivnica za Stranac vrijedi 120 s
+OK  RUN-02 warps: on, off, on :: off:  OmnessSkyBlock | Ova mogućnost je isključena | on:  OmnessSkyBlock | Warp jedan je postavljen ovdje
+OK  RUN-02 garden-npcs: reload off and on :: Test failed then Test passed. Count: 4
+OK  RUN-02 garden-farming-xp: reload off and on :: no XP in the menu
+OK  RUN-02 coins: reload off and on :: 
+OK  RUN-02 resource-costs: reload off and on :: 
+OK  RUN-02 garden-selling: reload off and on :: 
+OK  RUN-02 garden-auto-replant: reload off and on :: 
+OK  RUN-02 border-display: reload off and on :: 
+OK  RUN-02 ore-generator: reload off and on :: 
+OK  RUN-02 spawner-limit: reload off and on :: 
+OK  RUN-02 sounds: reload off and on :: 
+OK  RUN-02 particles: reload off and on :: 
+OK  RUN-02 void-rescue: reload off and on :: 
+OK  RUN-02 garden-harvest-xp: reload off and on :: 
+OK  RUN-02 balances unchanged by the switches :: 0,0,0,0 -> 0,0,0,0
+--- chat
+
+Dobro došli
+| Odaberi otok: /is
+
+Vesna joined the game
+Branko joined the game
+Stranac joined the game
+OmnessSkyBlock | Otok nastaje, pričekaj trenutak
+
+Otok je spreman
+| Izbornik: /is
+
+OmnessSkyBlock | Pozivnica za Branko vrijedi 120 s
+OmnessSkyBlock | Branko je sada u timu
+OmnessSkyBlock | Vrt se priprema, ulaziš čim prva pšenica bude gotova
+
+Vrt je otvoren
+| Povratak: /garden
+
+OmnessSkyBlock | Cijeli vrt je dovršen, sve parcele su dostupne
+OmnessSkyBlock | Tim | Vlasnik Vesna: bok
+OmnessSkyBlock | Timski razgovor je isključen, poruka nije poslana
+OmnessSkyBlock | Tim | Vlasnik Vesna: bok
+OmnessSkyBlock | Ova mogućnost je isključena
+OmnessSkyBlock | Ova mogućnost je isključena
+OmnessSkyBlock | Ova mogućnost je isključena
+OmnessSkyBlock | Ova mogućnost je isključena
+OmnessSkyBlock | Ova mogućnost je isključena
+OmnessSkyBlock | Ova mogućnost je isključena
+OmnessSkyBlock | Ova mogućnost je isključena
+OmnessSkyBlock | Ova mogućnost je isključena
+OmnessSkyBlock | Ova mogućnost je isključena
+OmnessSkyBlock | Pozivnica za Stranac vrijedi 120 s
+OmnessSkyBlock | Ova mogućnost je isključena
+OmnessSkyBlock | Pozivnica za Stranac vrijedi 120 s
+OmnessSkyBlock | Warp jedan je postavljen ovdje
+OmnessSkyBlock | Ova mogućnost je isključena
+OmnessSkyBlock | Warp jedan je postavljen ovdje
+OK  MSG-01 text style in every opened window :: 2 windows 
+
+29/29 passed

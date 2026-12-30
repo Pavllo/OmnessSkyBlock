@@ -1,0 +1,173 @@
+# Svi iznosi su po otoku. Novac je u cijelim novčićima, sell po predmetu.
+# Predložak je farms/<id>.schem. Dobivaš ga s pluginom.
+# Za prvu pšenicu na B1 i njezinu sigurnu obnovu vrijede posebna pravila.
+plots:
+  protected-hub: B2
+  starter: B1
+  starter-crop: wheat
+  outer-margin: 6
+  unlock-farming-xp: [60, 120, 200, 320, 480, 700, 950]
+  edge-adjacency: true
+  size: 100
+  path-width: 4
+crops:
+  wheat:
+    enabled: true
+    name: {hr: "Pšenica", en: "Wheat"}
+    family: rows
+    product: WHEAT
+    license-farming-xp: 0
+    build: {coins: 200, materials: {OAK_PLANKS: 8}}
+    sell: 3
+  potato:
+    enabled: true
+    name: {hr: "Krumpir", en: "Potato"}
+    family: rows
+    product: POTATO
+    license-farming-xp: 40
+    build: {coins: 350, materials: {OAK_PLANKS: 16}}
+    sell: 2
+  carrot:
+    enabled: true
+    name: {hr: "Mrkva", en: "Carrot"}
+    family: rows
+    product: CARROT
+    license-farming-xp: 40
+    build: {coins: 350, materials: {OAK_PLANKS: 16}}
+    sell: 2
+  beetroot:
+    enabled: true
+    name: {hr: "Cikla", en: "Beetroot"}
+    family: rows
+    product: BEETROOT
+    license-farming-xp: 50
+    build: {coins: 400, materials: {OAK_PLANKS: 16, COBBLESTONE: 8}}
+    sell: 4
+  melon:
+    enabled: true
+    name: {hr: "Lubenica", en: "Melon"}
+    family: fruit
+    product: MELON_SLICE
+    license-farming-xp: 90
+    build: {coins: 650, materials: {OAK_PLANKS: 24, COBBLESTONE: 16}}
+    sell: 1
+  pumpkin:
+    enabled: true
+    name: {hr: "Bundeva", en: "Pumpkin"}
+    family: fruit
+    product: PUMPKIN
+    license-farming-xp: 90
+    build: {coins: 650, materials: {OAK_PLANKS: 24, COBBLESTONE: 16}}
+    sell: 5
+  sugar_cane:
+    enabled: true
+    name: {hr: "Šećerna trska", en: "Sugar cane"}
+    family: canals
+    product: SUGAR_CANE
+    license-farming-xp: 100
+    build: {coins: 750, materials: {OAK_PLANKS: 24, COBBLESTONE: 24}}
+    sell: 3
+  cactus:
+    enabled: true
+    name: {hr: "Kaktus", en: "Cactus"}
+    family: columns
+    product: CACTUS
+    license-farming-xp: 110
+    build: {coins: 850, materials: {OAK_PLANKS: 24, COBBLESTONE: 32}}
+    sell: 4
+  cocoa:
+    enabled: true
+    name: {hr: "Kakao", en: "Cocoa"}
+    family: logs
+    product: COCOA_BEANS
+    license-farming-xp: 140
+    build: {coins: 1100, materials: {OAK_PLANKS: 32, COBBLESTONE: 24}}
+    sell: 4
+  nether_wart:
+    enabled: true
+    name: {hr: "Nether bradavica", en: "Nether wart"}
+    family: soul
+    product: NETHER_WART
+    license-farming-xp: 160
+    build: {coins: 1350, materials: {OAK_PLANKS: 32, COBBLESTONE: 48}}
+    sell: 5
+  red_mushroom:
+    enabled: true
+    name: {hr: "Crvena gljiva", en: "Red mushroom"}
+    family: shed
+    product: RED_MUSHROOM
+    license-farming-xp: 130
+    build: {coins: 950, materials: {OAK_PLANKS: 32, COBBLESTONE: 16}}
+    sell: 6
+  brown_mushroom:
+    enabled: true
+    name: {hr: "Smeđa gljiva", en: "Brown mushroom"}
+    family: shed
+    product: BROWN_MUSHROOM
+    license-farming-xp: 130
+    build: {coins: 950, materials: {OAK_PLANKS: 32, COBBLESTONE: 16}}
+    sell: 6
+  bamboo:
+    enabled: true
+    name: {hr: "Bambus", en: "Bamboo"}
+    family: grove
+    product: BAMBOO
+    license-farming-xp: 100
+    build: {coins: 800, materials: {OAK_PLANKS: 16, COBBLESTONE: 40}}
+    sell: 1
+  sweet_berries:
+    enabled: true
+    name: {hr: "Slatke bobice", en: "Sweet berries"}
+    family: bush
+    product: SWEET_BERRIES
+    license-farming-xp: 120
+    build: {coins: 900, materials: {OAK_PLANKS: 32, COBBLESTONE: 24}}
+    sell: 3
+  kelp:
+    enabled: true
+    name: {hr: "Alge", en: "Kelp"}
+    family: water
+    product: KELP
+    license-farming-xp: 170
+    build: {coins: 1500, materials: {OAK_PLANKS: 32, COBBLESTONE: 64}}
+    sell: 3
+  glow_berries:
+    enabled: true
+    name: {hr: "Svjetleće bobice", en: "Glow berries"}
+    family: vines
+    product: GLOW_BERRIES
+    license-farming-xp: 180
+    build: {coins: 1600, materials: {OAK_PLANKS: 48, COBBLESTONE: 48}}
+    sell: 7
+  torchflower:
+    enabled: true
+    name: {hr: "Bakljasti cvijet", en: "Torchflower"}
+    family: flower
+    product: TORCHFLOWER
+    license-farming-xp: 200
+    build: {coins: 1900, materials: {OAK_PLANKS: 48, COBBLESTONE: 64}}
+    sell: 8
+  pitcher_plant:
+    enabled: true
+    name: {hr: "Vrčonoša", en: "Pitcher plant"}
+    family: tall_flower
+    product: PITCHER_PLANT
+    license-farming-xp: 220
+    build: {coins: 2000, materials: {OAK_PLANKS: 48, COBBLESTONE: 72}}
+    sell: 9
+  chorus:
+    enabled: true
+    name: {hr: "Chorus", en: "Chorus"}
+    family: chorus
+    product: CHORUS_FRUIT
+    license-farming-xp: 250
+    build: {coins: 2400, materials: {OAK_PLANKS: 64, COBBLESTONE: 96}}
+    sell: 10
+  sea_pickle:
+    enabled: true
+    name: {hr: "Morski krastavac", en: "Sea pickle"}
+    family: reef
+    product: SEA_PICKLE
+    license-farming-xp: 250
+    build: {coins: 2400, materials: {OAK_PLANKS: 64, COBBLESTONE: 96}}
+    sell: 10

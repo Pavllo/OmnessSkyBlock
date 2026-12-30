@@ -1,0 +1,14 @@
+id: potato_crew
+enabled: true
+category: garden
+name: {hr: "Zlatni gomolji", en: "Golden tubers"}
+description:
+  hr: "Uberi zreli krumpir"
+  en: "Harvest ripe potatoes"
+icon: POTATO
+scope: ISLAND
+repeat: DAILY
+requires: []
+objectives:
+  - {type: HARVEST, crop: potato, amount: 48, area: GARDEN, mature: true}
+rewards: {farming-xp: 25, coins: 120}

@@ -1,0 +1,18 @@
+# Kopiraj datoteku pod novim imenom, promijeni id i prilagodi cilj i nagradu.
+# Stabilni id čuva napredak neovisno o naslovu ili prijevodu.
+id: stone_mason
+enabled: true
+category: island
+name: {hr: "Temelji carstva", en: "Foundations of the Empire"}
+description:
+  hr: "Iskopaj kaldrmu iz generatora"
+  en: "Mine cobblestone from a generator"
+icon: COBBLESTONE
+scope: ISLAND
+repeat: ONCE
+requires: []
+objectives:
+  - {type: MINE_GENERATED, material: COBBLESTONE, amount: 64, area: ISLAND}
+rewards:
+  coins: 250
+  stock: {OAK_PLANKS: 8}

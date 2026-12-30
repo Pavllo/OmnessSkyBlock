@@ -1,0 +1,91 @@
+# Polazište za implementaciju. Dodatne postavke dokumentiraj u isporučenom pluginu.
+schema-version: 1
+server-name: OmnessEmpire
+language: {default: hr, fallback: en, allow-player-choice: true}
+storage:
+  type: sqlite
+  sqlite: {file: data/omness.db}
+  mysql:
+    host: localhost
+    port: 3306
+    database: omness
+    user-env: OMNESS_DB_USER
+    password-env: OMNESS_DB_PASSWORD
+    tls: true
+worlds:
+  islands: omness_islands
+  garden: omness_garden
+  nether: {enabled: false, name: omness_nether}
+  end: {enabled: false, name: omness_end}
+  spacing: 512
+  # Visina tla vrta. Vrijedi i za platforme u Netheru i Endu.
+  ground-y: 100
+  # Visina na kojoj igrač stoji kad dođe na otok. Tlo otoka je jedan blok niže.
+  island-spawn-y: 20
+  start-radius: 32
+  max-radius: 192
+templates: {default: true, sand: true, ice: true, bedrock: true, nether: true}
+features:
+  teams: true
+  team-chat: true
+  visits: true
+  warps: true
+  ranking: true
+  mission-system: true
+  island-upgrades: true
+  border-display: true
+  ore-generator: true
+  spawner-limit: true
+  garden: true
+  omnitool: true
+  garden-npcs: true
+  cottage-skins: true
+  garden-harvest-xp: true
+  garden-orders: true
+  garden-farming-xp: true
+  garden-upgrades: true
+  garden-auto-replant: true
+  # Ručna sadnja praznih ćelija aktivne farme desnim klikom.
+  garden-manual-sowing: true
+  garden-selling: true
+  resource-costs: true
+  coins: true
+  vault-bridge: false
+  sounds: true
+  particles: true
+  void-rescue: true
+  # Kanta na opsidijan nastao iz izvora lave vraća lavu, jednom u pet minuta.
+  generator-rescue: true
+  reset: false
+upgrades:
+  radius: {enabled: true, values: [32, 48, 80, 128, 192], coins: [1000, 4000, 12000, 30000]}
+  team-size: {enabled: true, values: [4, 6, 8, 12], coins: [1500, 5000, 15000]}
+  spawners: {enabled: true, values: [2, 4, 8, 16], coins: [3000, 9000, 24000]}
+  generator:
+    enabled: true
+    coins: [2000, 8000, 20000]
+    weights:
+      - {COBBLESTONE: 100}
+      - {COBBLESTONE: 90, COAL_ORE: 10}
+      - {COBBLESTONE: 80, COAL_ORE: 12, IRON_ORE: 8}
+      - {COBBLESTONE: 74, COAL_ORE: 12, IRON_ORE: 10, GOLD_ORE: 4}
+jobs:
+  max-active: 2
+  global-max-blocks-per-tick: 2000
+  global-budget-ms: 2
+  max-pending: 64
+  timeout-seconds: 180
+  chunk-requests-in-flight: 8
+daily-timezone: Europe/Zagreb
+starter:
+  # Sadržaj početne škrinje, jednom po otoku.
+  items: {LAVA_BUCKET: 1, WATER_BUCKET: 2, OAK_SAPLING: 2, DIRT: 8, OAK_LOG: 4, BREAD: 8, TORCH: 8, WOODEN_PICKAXE: 1}
+  # Koliko sati nakon stvaranja vlasnik mora čekati prije novog otoka.
+  recreate-cooldown-hours: 24
+  # Odgoda brisanja nakon potvrde kodom. Do tada vrijedi /is cancel.
+  delete-delay-seconds: 60
+growth:
+  # Prosječno vrijeme obnove usjeva koji u igri nemaju prirodan ponovni urod.
+  managed-regrow-seconds: 300
+  # Samo svijet vrta. 3 je brzina obične igre.
+  garden-random-tick-speed: 3

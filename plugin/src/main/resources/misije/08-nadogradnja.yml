@@ -1,0 +1,14 @@
+id: first_upgrade
+enabled: true
+category: island
+name: {hr: "Temelj rasta", en: "Room to grow"}
+description:
+  hr: "Kupi jednu nadogradnju"
+  en: "Buy one upgrade"
+icon: ANVIL
+scope: ISLAND
+repeat: ONCE
+requires: [stone_mason]
+objectives:
+  - {type: UPGRADE, amount: 1}
+rewards: {coins: 400}

@@ -1,0 +1,14 @@
+id: personal_gardener
+enabled: true
+category: personal
+name: {hr: "Vrijedne ruke", en: "Busy hands"}
+description:
+  hr: "Osobna berba za sandučić"
+  en: "Personal harvest for the mailbox"
+icon: GOLDEN_CARROT
+scope: PLAYER
+repeat: ONCE
+requires: []
+objectives:
+  - {type: HARVEST, crop: "*", amount: 128, mature: true}
+rewards: {items: {GOLDEN_CARROT: 8}}

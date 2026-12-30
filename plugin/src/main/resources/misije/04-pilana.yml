@@ -1,0 +1,14 @@
+id: carpenter
+enabled: true
+category: island
+name: {hr: "Dvorski stolar", en: "Court carpenter"}
+description:
+  hr: "Izradi hrastove daske"
+  en: "Craft oak planks"
+icon: OAK_PLANKS
+scope: ISLAND
+repeat: ONCE
+requires: []
+objectives:
+  - {type: CRAFT, material: OAK_PLANKS, amount: 32}
+rewards: {coins: 150}

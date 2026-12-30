@@ -1,0 +1,14 @@
+id: fisher
+enabled: true
+category: adventure
+name: {hr: "Tihi ribnjak", en: "Quiet pond"}
+description:
+  hr: "Pecaj na svom otoku"
+  en: "Fish on your island"
+icon: FISHING_ROD
+scope: ISLAND
+repeat: DAILY
+requires: []
+objectives:
+  - {type: FISH, amount: 10}
+rewards: {coins: 180}

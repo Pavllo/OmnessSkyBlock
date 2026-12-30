@@ -1,0 +1,31 @@
+# Sve vrijednosti pripadaju otoku, čak i kad igra samo jedan član.
+xp:
+  level-thresholds: [0, 100, 300, 650, 1100, 1800, 2800, 4200, 6000, 8500]
+  harvest: {units: 64, reward: 4, daily-cap: 200}
+  currency-label: "Farming XP"
+  allow-transfer: false
+npcs:
+  mara: {enabled: true, role: ORDERS, x: -14, z: 8}
+  vid: {enabled: true, role: PROGRESS, x: 14, z: 8}
+  luka: {enabled: true, role: BUILDER, x: -12, z: 19}
+  iva: {enabled: true, role: COTTAGE, x: 12, z: 19}
+cottage:
+  switch-cooldown-seconds: 60
+  styles:
+    classic: {enabled: true, min-total-xp: 0}
+    harvest: {enabled: true, min-total-xp: 300}
+    alpine: {enabled: true, min-total-xp: 1100}
+    imperial: {enabled: true, min-total-xp: 4200}
+upgrades:
+  granary:
+    enabled: true
+    capacity-per-product: [16384, 32768, 65536, 131072]
+    farming-xp: [80, 200, 500]
+  sales:
+    enabled: true
+    bonus-percent: [0, 5, 10, 15]
+    farming-xp: [150, 400, 900]
+  workshop:
+    enabled: true
+    construction-discount-percent: [0, 5, 10, 15]
+    farming-xp: [120, 300, 700]

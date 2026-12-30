@@ -1,0 +1,6 @@
+name: Vault
+version: "test"
+main: test.TestEconomy
+api-version: "1.21"
+commands:
+  testeco: {}

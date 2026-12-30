@@ -1,0 +1,594 @@
+{
+  "format": "Sponge Schematic 3",
+  "dataVersion": 4671,
+  "minecraft": "1.21.11",
+  "templates": [
+    {
+      "path": "schematics/islands/default.schem",
+      "kind": "island",
+      "id": "default",
+      "revision": 1,
+      "seed": 101,
+      "size": [23, 32, 22],
+      "offset": [-11, -14, -11],
+      "blocks": 2607,
+      "blockEntities": 2,
+      "materials": ["andesite", "bookshelf", "cave_vines", "cave_vines_plant", "chest", "clay", "cobblestone", "cornflower", "cracked_stone_bricks", "crafting_table", "dark_oak_door", "dirt", "grass_block", "gravel", "iron_bars", "iron_chain", "lantern", "mossy_cobblestone", "mossy_stone_bricks", "oak_fence", "oak_leaves", "oak_log", "oxeye_daisy", "polished_andesite", "poppy", "potted_cornflower", "potted_oxeye_daisy", "potted_red_tulip", "purple_banner", "purple_wall_banner", "short_grass", "stone", "stone_brick_slab", "stone_brick_stairs", "stone_brick_wall", "stone_bricks", "water", "waxed_oxidized_cut_copper", "waxed_oxidized_cut_copper_stairs"],
+      "sha256": "f79316e03f7b32adda908f9c1897f246d13168ea9c0ded0906d4b69ecaf34609",
+      "anchors": {
+        "chest": [5, 1, 0],
+        "generatorPad": [3, 1, 3, 7, 1, 5],
+        "spawn": [0.5, 1, 2.5],
+        "spawnYaw": 180
+      }
+    }, 
+    {
+      "path": "schematics/islands/sand.schem",
+      "kind": "island",
+      "id": "sand",
+      "revision": 1,
+      "seed": 202,
+      "size": [19, 24, 17],
+      "offset": [-9, -13, -8],
+      "blocks": 1422,
+      "blockEntities": 0,
+      "materials": ["cactus", "chest", "chiseled_sandstone", "clay", "coarse_dirt", "cut_sandstone", "dead_bush", "flowering_azalea_leaves", "jungle_leaves", "jungle_log", "jungle_wood", "lantern", "oak_fence", "orange_terracotta", "red_sandstone", "sand", "sandstone", "smooth_sandstone", "smooth_sandstone_slab", "sugar_cane", "water"],
+      "sha256": "765cdac779f5cfd9568c52a80fcb6d84acc1b9ca5bc32dbc69affd07bd9ef1a0",
+      "anchors": {
+        "chest": [-3, 1, -2],
+        "generatorPad": [3, 1, 3, 7, 1, 5],
+        "spawn": [0.5, 1, 2.5],
+        "spawnYaw": 180
+      }
+    }, 
+    {
+      "path": "schematics/islands/ice.schem",
+      "kind": "island",
+      "id": "ice",
+      "revision": 1,
+      "seed": 303,
+      "size": [19, 30, 17],
+      "offset": [-9, -17, -8],
+      "blocks": 1862,
+      "blockEntities": 0,
+      "materials": ["blue_ice", "chest", "coarse_dirt", "diorite", "dirt", "grass_block", "lantern", "packed_ice", "short_grass", "snow", "snow_block", "spruce_fence", "spruce_leaves", "spruce_log", "stone", "sweet_berry_bush"],
+      "sha256": "e0228a8ce8f964122a80f2a841acea8fce4800746a4c52dfadf361866325ac07",
+      "anchors": {
+        "chest": [-3, 1, 0],
+        "generatorPad": [3, 1, 3, 7, 1, 5],
+        "spawn": [0.5, 1, 2.5],
+        "spawnYaw": 180
+      }
+    }, 
+    {
+      "path": "schematics/islands/bedrock.schem",
+      "kind": "island",
+      "id": "bedrock",
+      "revision": 2,
+      "seed": 404,
+      "size": [19, 25, 17],
+      "offset": [-9, -15, -8],
+      "blocks": 1568,
+      "blockEntities": 0,
+      "materials": ["amethyst_block", "amethyst_cluster", "chest", "cobbled_deepslate", "cobblestone", "deepslate", "deepslate_coal_ore", "grass_block", "iron_chain", "lantern", "mossy_cobblestone", "oak_fence", "oak_leaves", "oak_log", "oak_wood", "pointed_dripstone", "polished_tuff", "short_grass", "spruce_log", "spruce_planks", "spruce_stairs", "sweet_berry_bush", "tuff", "tuff_bricks"],
+      "sha256": "78804e5871d0f485879245ed6cfc54c28e20ec9e9ae393af632b93c93b751847",
+      "anchors": {
+        "chest": [-3, 1, 0],
+        "generatorPad": [3, 1, 3, 7, 1, 5],
+        "spawn": [0.5, 1, 2.5],
+        "spawnYaw": 180
+      }
+    }, 
+    {
+      "path": "schematics/islands/nether.schem",
+      "kind": "island",
+      "id": "nether",
+      "revision": 1,
+      "seed": 505,
+      "size": [19, 32, 17],
+      "offset": [-9, -16, -8],
+      "blocks": 1754,
+      "blockEntities": 0,
+      "materials": ["basalt", "blackstone", "chest", "crimson_fence", "crimson_fungus", "crimson_nylium", "crimson_roots", "crimson_stem", "gilded_blackstone", "grass_block", "lantern", "nether_wart_block", "netherrack", "polished_basalt", "polished_blackstone", "polished_blackstone_bricks", "shroomlight", "warped_roots", "weeping_vines", "weeping_vines_plant"],
+      "sha256": "a131a18ce73f8efbcbdd9f9ba19a0afdf838b42c63dd6cbe532c729cd58c02d0",
+      "anchors": {
+        "chest": [-3, 1, 0],
+        "generatorPad": [3, 1, 3, 7, 1, 5],
+        "spawn": [0.5, 1, 2.5],
+        "spawnYaw": 180
+      }
+    }, 
+    {
+      "path": "schematics/garden/base.schem",
+      "kind": "garden",
+      "id": "base",
+      "revision": 1,
+      "seed": 606,
+      "size": [320, 76, 320],
+      "offset": [-160, -62, -160],
+      "blocks": 690597,
+      "blockEntities": 22,
+      "materials": ["allium", "andesite", "azure_bluet", "barrel", "bricks", "cave_vines", "cave_vines_plant", "cherry_leaves", "cherry_log", "chiseled_stone_bricks", "coarse_dirt", "cobblestone", "composter", "cornflower", "cut_sandstone", "cut_sandstone_slab", "dandelion", "dark_oak_fence", "dark_oak_fence_gate", "dark_oak_log", "dark_oak_planks", "dirt", "flowering_azalea_leaves", "grass_block", "hay_block", "lantern", "light_blue_wool", "mossy_cobblestone", "oak_leaves", "oak_log", "oak_planks", "oak_sign", "oak_stairs", "oxeye_daisy", "pink_tulip", "polished_andesite", "poppy", "potted_oak_sapling", "potted_pink_tulip", "purple_wall_banner", "purple_wool", "red_tulip", "red_wool", "sandstone", "sea_lantern", "short_grass", "smooth_sandstone", "spruce_fence", "spruce_log", "spruce_planks", "stone", "stone_brick_wall", "stone_bricks", "tuff", "water", "waxed_cut_copper_slab", "waxed_oxidized_cut_copper_slab", "waxed_oxidized_cut_copper_stairs", "white_wool", "yellow_wool"],
+      "sha256": "a2896c8470acb48a804846c3607cd882579389eb68a075b81ac5e0521ca6aca4",
+      "anchors": {
+        "arrival": [0.5, 1, 14.5],
+        "arrivalYaw": 180,
+        "npc.iva": [12, 1, 19],
+        "npc.luka": [-12, 1, 19],
+        "npc.mara": [-14, 1, 8],
+        "npc.vid": [14, 1, 8]
+      }
+    }, 
+    {
+      "path": "schematics/garden/cottages/classic.schem",
+      "kind": "cottage",
+      "id": "classic",
+      "revision": 1,
+      "seed": 732,
+      "size": [19, 17, 17],
+      "offset": [-9, 1, -8],
+      "blocks": 731,
+      "blockEntities": 1,
+      "materials": ["azalea_leaves", "bookshelf", "bricks", "composter", "crafting_table", "dark_oak_log", "dark_oak_planks", "dark_oak_slab", "flowering_azalea_leaves", "furnace", "lantern", "lectern", "lime_carpet", "loom", "potted_azure_bluet", "potted_fern", "purple_wall_banner", "spruce_door", "spruce_fence", "spruce_stairs", "stone_bricks", "waxed_oxidized_cut_copper", "waxed_oxidized_cut_copper_stairs", "white_bed", "white_carpet", "white_terracotta", "yellow_stained_glass_pane"],
+      "sha256": "5f3f07add3a50aaed9f90a814064284986515367ef8854ef2f0516e6387deb03",
+      "anchors": {
+        "clear": [-9, 1, -8, 9, 17, 8],
+        "door": [0, 1, 5]
+      }
+    }, 
+    {
+      "path": "schematics/garden/cottages/harvest.schem",
+      "kind": "cottage",
+      "id": "harvest",
+      "revision": 1,
+      "seed": 733,
+      "size": [19, 17, 17],
+      "offset": [-9, 1, -8],
+      "blocks": 840,
+      "blockEntities": 0,
+      "materials": ["azalea_leaves", "barrel", "bookshelf", "carved_pumpkin", "composter", "crafting_table", "dark_oak_log", "dark_oak_planks", "dark_oak_slab", "flowering_azalea_leaves", "furnace", "hay_block", "lantern", "lectern", "loom", "oak_fence", "oak_stairs", "potted_azure_bluet", "potted_fern", "pumpkin", "red_wool", "spruce_door", "stone_bricks", "white_carpet", "white_terracotta", "white_wool", "yellow_bed", "yellow_carpet", "yellow_stained_glass_pane"],
+      "sha256": "5636e963676ec35335001fc358d58c9e8016242c114a8f0b5f8ef241c087821e",
+      "anchors": {
+        "clear": [-9, 1, -8, 9, 17, 8],
+        "door": [0, 1, 5]
+      }
+    }, 
+    {
+      "path": "schematics/garden/cottages/alpine.schem",
+      "kind": "cottage",
+      "id": "alpine",
+      "revision": 1,
+      "seed": 677,
+      "size": [19, 17, 17],
+      "offset": [-9, 1, -8],
+      "blocks": 989,
+      "blockEntities": 0,
+      "materials": ["azalea_leaves", "bookshelf", "bricks", "composter", "crafting_table", "dark_oak_log", "dark_oak_planks", "dark_oak_slab", "flowering_azalea_leaves", "furnace", "lantern", "lectern", "light_blue_bed", "light_blue_carpet", "light_blue_terracotta", "loom", "potted_azure_bluet", "potted_fern", "snow", "snow_block", "spruce_door", "spruce_fence", "spruce_leaves", "spruce_planks", "spruce_stairs", "stone_bricks", "white_carpet", "yellow_stained_glass_pane"],
+      "sha256": "28957df5b307b2d3be26d7c199044e154043f2b3d888a63ea06bcad123ea6555",
+      "anchors": {
+        "clear": [-9, 1, -8, 9, 17, 8],
+        "door": [0, 1, 5]
+      }
+    }, 
+    {
+      "path": "schematics/garden/cottages/imperial.schem",
+      "kind": "cottage",
+      "id": "imperial",
+      "revision": 1,
+      "seed": 695,
+      "size": [19, 17, 17],
+      "offset": [-9, 1, -8],
+      "blocks": 1150,
+      "blockEntities": 3,
+      "materials": ["azalea_leaves", "bookshelf", "chiseled_stone_bricks", "composter", "crafting_table", "dark_oak_fence", "dark_oak_log", "dark_oak_planks", "dark_oak_slab", "dark_oak_stairs", "flowering_azalea_leaves", "gold_block", "lantern", "lectern", "lightning_rod", "loom", "polished_andesite", "potted_allium", "potted_azure_bluet", "potted_fern", "purple_bed", "purple_carpet", "purple_concrete", "purple_stained_glass", "purple_wall_banner", "spruce_door", "stone_bricks", "white_carpet", "white_terracotta", "yellow_stained_glass_pane"],
+      "sha256": "0b2379409873aae91769e3b6bf4ce604c9fca27ca0f15805b25883b4d8738b34",
+      "anchors": {
+        "clear": [-9, 1, -8, 9, 17, 8],
+        "door": [0, 1, 5]
+      }
+    }, 
+    {
+      "path": "schematics/farms/wheat.schem",
+      "kind": "farm",
+      "id": "wheat",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 3, 100],
+      "offset": [0, 0, 0],
+      "blocks": 18908,
+      "blockEntities": 0,
+      "materials": ["farmland", "lantern", "smooth_sandstone_slab", "water", "wheat"],
+      "sha256": "c35ffb0c78cb2d6497216dadfdceb0f02234038819dd03f5a758e50d76e4d0b9",
+      "anchors": {
+        "clearHeight": 2,
+        "plants": 8800,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/potato.schem",
+      "kind": "farm",
+      "id": "potato",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 3, 100],
+      "offset": [0, 0, 0],
+      "blocks": 18908,
+      "blockEntities": 0,
+      "materials": ["farmland", "lantern", "potatoes", "smooth_sandstone_slab", "water"],
+      "sha256": "3e31210cf38857a37f07c2ccc2761c70cabab235c0b5306e48cc5ecc08442532",
+      "anchors": {
+        "clearHeight": 2,
+        "plants": 8800,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/carrot.schem",
+      "kind": "farm",
+      "id": "carrot",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 3, 100],
+      "offset": [0, 0, 0],
+      "blocks": 18908,
+      "blockEntities": 0,
+      "materials": ["carrots", "farmland", "lantern", "smooth_sandstone_slab", "water"],
+      "sha256": "05c76117037a204011bb7c96980e19a4a5d52fbc245e4d0afd0925da4c65e612",
+      "anchors": {
+        "clearHeight": 2,
+        "plants": 8800,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/beetroot.schem",
+      "kind": "farm",
+      "id": "beetroot",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 3, 100],
+      "offset": [0, 0, 0],
+      "blocks": 18908,
+      "blockEntities": 0,
+      "materials": ["beetroots", "farmland", "lantern", "smooth_sandstone_slab", "water"],
+      "sha256": "9c6e6a92670684b648b170cb63b257cc4a13a01ad950b4bf5f83c243aed1b280",
+      "anchors": {
+        "clearHeight": 2,
+        "plants": 8800,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/melon.schem",
+      "kind": "farm",
+      "id": "melon",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 3, 100],
+      "offset": [0, 0, 0],
+      "blocks": 14060,
+      "blockEntities": 0,
+      "materials": ["dirt", "farmland", "lantern", "melon_stem", "oak_fence", "smooth_sandstone", "water"],
+      "sha256": "59cb3a4187393f70dfe9aa0ee3ce79f6f4f8409ac2387255bf302d3a6a827a04",
+      "anchors": {
+        "clearHeight": 2,
+        "plants": 4000,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/pumpkin.schem",
+      "kind": "farm",
+      "id": "pumpkin",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 3, 100],
+      "offset": [0, 0, 0],
+      "blocks": 14060,
+      "blockEntities": 0,
+      "materials": ["dirt", "farmland", "lantern", "oak_fence", "pumpkin_stem", "smooth_sandstone", "water"],
+      "sha256": "afbb2763dbb22455661a24f14036444df2fd5fdea8d5073beb71bf6f2a26a276",
+      "anchors": {
+        "clearHeight": 2,
+        "plants": 4000,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/sugar_cane.schem",
+      "kind": "farm",
+      "id": "sugar_cane",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 5, 100],
+      "offset": [0, 0, 0],
+      "blocks": 15030,
+      "blockEntities": 0,
+      "materials": ["lantern", "sand", "sandstone_wall", "smooth_sandstone", "sugar_cane", "water"],
+      "sha256": "41cf856075880f4d4927460212a16b38af71bbf3d7ea34974986f23c385126e2",
+      "anchors": {
+        "clearHeight": 4,
+        "plants": 5000,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/cactus.schem",
+      "kind": "farm",
+      "id": "cactus",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 5, 100],
+      "offset": [0, 0, 0],
+      "blocks": 11990,
+      "blockEntities": 0,
+      "materials": ["cactus", "lantern", "sand", "sandstone_wall", "smooth_sandstone"],
+      "sha256": "b379816ccfcf890b6a3aab8aaa83e221c2472d33bd7e54e9ede8bd23ba7200ad",
+      "anchors": {
+        "clearHeight": 4,
+        "plants": 1960,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/cocoa.schem",
+      "kind": "farm",
+      "id": "cocoa",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 7, 100],
+      "offset": [0, 0, 0],
+      "blocks": 18900,
+      "blockEntities": 0,
+      "materials": ["cocoa", "jungle_leaves", "jungle_log", "lantern", "podzol"],
+      "sha256": "1d616fa33f146324e267f9f3c4a36e9a4398139f7b87d3830381f74d156ef530",
+      "anchors": {
+        "clearHeight": 6,
+        "plants": 3200,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/nether_wart.schem",
+      "kind": "farm",
+      "id": "nether_wart",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 3, 100],
+      "offset": [0, 0, 0],
+      "blocks": 19050,
+      "blockEntities": 0,
+      "materials": ["dirt_path", "lantern", "nether_brick_fence", "nether_wart", "soul_sand"],
+      "sha256": "10967b976ad5b5ff2e9321fcec345316bf967dfa3fd652649c1382fcfb8e06d8",
+      "anchors": {
+        "clearHeight": 2,
+        "plants": 9000,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/red_mushroom.schem",
+      "kind": "farm",
+      "id": "red_mushroom",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 10, 100],
+      "offset": [0, 0, 0],
+      "blocks": 18370,
+      "blockEntities": 0,
+      "materials": ["dirt_path", "lantern", "mycelium", "shroomlight", "spruce_log", "spruce_planks", "spruce_slab"],
+      "sha256": "bc33fec8c4c03353e9da11411e7b266eaccc48e32807ac1c45f1e97a7425372e",
+      "anchors": {
+        "clearHeight": 9,
+        "plants": 1960,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/brown_mushroom.schem",
+      "kind": "farm",
+      "id": "brown_mushroom",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 10, 100],
+      "offset": [0, 0, 0],
+      "blocks": 18370,
+      "blockEntities": 0,
+      "materials": ["dark_oak_log", "dark_oak_planks", "dark_oak_slab", "dirt_path", "lantern", "mycelium", "shroomlight"],
+      "sha256": "a83a399d681822ee9546c0af7b1b892c89141bfc4418bc86d68b5b9ea68c9bec",
+      "anchors": {
+        "clearHeight": 9,
+        "plants": 1960,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/bamboo.schem",
+      "kind": "farm",
+      "id": "bamboo",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 9, 100],
+      "offset": [0, 0, 0],
+      "blocks": 12080,
+      "blockEntities": 0,
+      "materials": ["bamboo", "dirt_path", "grass_block", "lantern", "podzol", "stone_brick_wall"],
+      "sha256": "3df4df45189f06f0b6f2d9e34843d0e372128c8b2946d708ecda645528ae6741",
+      "anchors": {
+        "clearHeight": 8,
+        "plants": 2000,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/sweet_berries.schem",
+      "kind": "farm",
+      "id": "sweet_berries",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 4, 100],
+      "offset": [0, 0, 0],
+      "blocks": 16576,
+      "blockEntities": 0,
+      "materials": ["coarse_dirt", "grass_block", "lantern", "spruce_fence", "sweet_berry_bush"],
+      "sha256": "4fa28107fd03dfd6a308cd184f9a25268f373489732f1c08cf102e26794a151a",
+      "anchors": {
+        "clearHeight": 3,
+        "plants": 6528,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/kelp.schem",
+      "kind": "farm",
+      "id": "kelp",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 5, 100],
+      "offset": [0, 0, 0],
+      "blocks": 39996,
+      "blockEntities": 0,
+      "materials": ["kelp", "light_blue_stained_glass", "prismarine_brick_stairs", "prismarine_bricks", "sand", "sea_lantern", "water"],
+      "sha256": "9fe2612b0b7fece1c6b26c6574880b72fafbe1c4297c09b695902256625fc7d5",
+      "anchors": {
+        "clearHeight": 4,
+        "plants": 4302,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/glow_berries.schem",
+      "kind": "farm",
+      "id": "glow_berries",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 6, 100],
+      "offset": [0, 0, 0],
+      "blocks": 17850,
+      "blockEntities": 0,
+      "materials": ["cave_vines", "cave_vines_plant", "dirt_path", "grass_block", "lantern", "moss_block", "spruce_log", "stone_bricks"],
+      "sha256": "32f42f54fa04b6c6f3d35765a37f540015ed92a292c3e8b1ea96cc2c65be0ddd",
+      "anchors": {
+        "clearHeight": 5,
+        "plants": 2250,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/torchflower.schem",
+      "kind": "farm",
+      "id": "torchflower",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 3, 100],
+      "offset": [0, 0, 0],
+      "blocks": 18908,
+      "blockEntities": 0,
+      "materials": ["farmland", "lantern", "smooth_sandstone_slab", "torchflower_crop", "water"],
+      "sha256": "bfa44a1797491d6a40d3005c2eaace37473196d02f18021c01e541d386c5b071",
+      "anchors": {
+        "clearHeight": 2,
+        "plants": 8800,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/pitcher_plant.schem",
+      "kind": "farm",
+      "id": "pitcher_plant",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 3, 100],
+      "offset": [0, 0, 0],
+      "blocks": 18908,
+      "blockEntities": 0,
+      "materials": ["farmland", "lantern", "pitcher_crop", "smooth_sandstone_slab", "water"],
+      "sha256": "0d314af88c001add0a2a200900bb622c26be4c12d0f76e1828084d5cb839566d",
+      "anchors": {
+        "clearHeight": 2,
+        "plants": 8800,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/chorus.schem",
+      "kind": "farm",
+      "id": "chorus",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 6, 100],
+      "offset": [0, 0, 0],
+      "blocks": 10416,
+      "blockEntities": 0,
+      "materials": ["chorus_flower", "end_rod", "end_stone", "purpur_block"],
+      "sha256": "97594c61d02a497920611ae8551faa7560a73a3695d124d7627c1cd6d8368b07",
+      "anchors": {
+        "clearHeight": 5,
+        "plants": 400,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "schematics/farms/sea_pickle.schem",
+      "kind": "farm",
+      "id": "sea_pickle",
+      "revision": 1,
+      "seed": 0,
+      "size": [100, 4, 100],
+      "offset": [0, 0, 0],
+      "blocks": 30012,
+      "blockEntities": 0,
+      "materials": ["brain_coral_block", "bubble_coral_block", "fire_coral_block", "horn_coral_block", "light_blue_stained_glass", "prismarine_brick_stairs", "prismarine_bricks", "sea_lantern", "sea_pickle", "tube_coral_block", "water"],
+      "sha256": "1b4ad25ca1dd708360049aebb8905c86993fd738ccfa24326f63d00903ab1fc9",
+      "anchors": {
+        "clearHeight": 3,
+        "plants": 4311,
+        "rowAxis": "z"
+      }
+    }, 
+    {
+      "path": "previews/garden-start.schem",
+      "kind": "preview",
+      "id": "garden-start",
+      "revision": 1,
+      "seed": 606,
+      "size": [320, 80, 320],
+      "offset": [-160, -62, -160],
+      "blocks": 699193,
+      "blockEntities": 23,
+      "materials": ["allium", "andesite", "azalea_leaves", "azure_bluet", "barrel", "bookshelf", "bricks", "cave_vines", "cave_vines_plant", "cherry_leaves", "cherry_log", "chiseled_stone_bricks", "coarse_dirt", "cobblestone", "composter", "cornflower", "crafting_table", "cut_sandstone", "cut_sandstone_slab", "dandelion", "dark_oak_fence", "dark_oak_fence_gate", "dark_oak_log", "dark_oak_planks", "dark_oak_slab", "dirt", "farmland", "flowering_azalea_leaves", "furnace", "grass_block", "hay_block", "lantern", "lectern", "light_blue_wool", "lime_carpet", "loom", "mossy_cobblestone", "oak_leaves", "oak_log", "oak_planks", "oak_sign", "oak_stairs", "oxeye_daisy", "pink_tulip", "polished_andesite", "poppy", "potted_azure_bluet", "potted_fern", "potted_oak_sapling", "potted_pink_tulip", "purple_wall_banner", "purple_wool", "red_tulip", "red_wool", "sandstone", "sea_lantern", "short_grass", "smooth_sandstone", "smooth_sandstone_slab", "spruce_door", "spruce_fence", "spruce_log", "spruce_planks", "spruce_stairs", "stone", "stone_brick_wall", "stone_bricks", "tuff", "water", "waxed_cut_copper_slab", "waxed_oxidized_cut_copper", "waxed_oxidized_cut_copper_slab", "waxed_oxidized_cut_copper_stairs", "wheat", "white_bed", "white_carpet", "white_terracotta", "white_wool", "yellow_stained_glass_pane", "yellow_wool"],
+      "sha256": "9ee6f1b2ab9b34898b310f0ee34389dd993a54b560c4b9fe231eb0ee7cea438d",
+      "anchors": {
+        "farms": {
+          "B1": "wheat"
+        }
+      }
+    }, 
+    {
+      "path": "previews/garden-developed.schem",
+      "kind": "preview",
+      "id": "garden-developed",
+      "revision": 1,
+      "seed": 606,
+      "size": [320, 80, 320],
+      "offset": [-160, -62, -160],
+      "blocks": 758317,
+      "blockEntities": 23,
+      "materials": ["allium", "andesite", "attached_melon_stem", "attached_pumpkin_stem", "azalea_leaves", "azure_bluet", "barrel", "beetroots", "bookshelf", "bricks", "carrots", "cave_vines", "cave_vines_plant", "cherry_leaves", "cherry_log", "chiseled_stone_bricks", "coarse_dirt", "cobblestone", "cocoa", "composter", "cornflower", "crafting_table", "cut_sandstone", "cut_sandstone_slab", "dandelion", "dark_oak_fence", "dark_oak_fence_gate", "dark_oak_log", "dark_oak_planks", "dark_oak_slab", "dirt", "farmland", "flowering_azalea_leaves", "furnace", "grass_block", "hay_block", "jungle_leaves", "jungle_log", "lantern", "lectern", "light_blue_wool", "lime_carpet", "loom", "melon", "mossy_cobblestone", "oak_fence", "oak_leaves", "oak_log", "oak_planks", "oak_sign", "oak_stairs", "oxeye_daisy", "pink_tulip", "podzol", "polished_andesite", "poppy", "potatoes", "potted_azure_bluet", "potted_fern", "potted_oak_sapling", "potted_pink_tulip", "pumpkin", "purple_wall_banner", "purple_wool", "red_tulip", "red_wool", "sand", "sandstone", "sandstone_wall", "sea_lantern", "short_grass", "smooth_sandstone", "smooth_sandstone_slab", "spruce_door", "spruce_fence", "spruce_log", "spruce_planks", "spruce_stairs", "stone", "stone_brick_wall", "stone_bricks", "sugar_cane", "tuff", "water", "waxed_cut_copper_slab", "waxed_oxidized_cut_copper", "waxed_oxidized_cut_copper_slab", "waxed_oxidized_cut_copper_stairs", "wheat", "white_bed", "white_carpet", "white_terracotta", "white_wool", "yellow_stained_glass_pane", "yellow_wool"],
+      "sha256": "215be2d552628bfc234a596c481d4d2cbb5d11728ee641fdf74030b1f9831648",
+      "anchors": {
+        "farms": {
+          "A1": "carrot",
+          "A2": "sugar_cane",
+          "A3": "beetroot",
+          "B1": "wheat",
+          "B3": "potato",
+          "C1": "pumpkin",
+          "C2": "cocoa",
+          "C3": "melon"
+        }
+      }
+    }
+  ]
+}

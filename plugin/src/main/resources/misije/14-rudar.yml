@@ -1,0 +1,14 @@
+id: ore_seeker
+enabled: true
+category: island
+name: {hr: "Sjaj u kamenu", en: "Glint in the stone"}
+description:
+  hr: "Iskopaj ugljen iz generatora"
+  en: "Mine coal from the generator"
+icon: COAL_ORE
+scope: ISLAND
+repeat: ONCE
+requires: [first_upgrade]
+objectives:
+  - {type: MINE_GENERATED, material: COAL_ORE, amount: 16}
+rewards: {coins: 700}

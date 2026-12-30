@@ -1,0 +1,14 @@
+id: great_empire
+enabled: true
+category: garden
+name: {hr: "Osam farmi", en: "Eight farms"}
+description:
+  hr: "Otključaj sve parcele"
+  en: "Unlock all plots"
+icon: FILLED_MAP
+scope: ISLAND
+repeat: ONCE
+requires: []
+objectives:
+  - {type: UNLOCK_PLOT, amount: 7}
+rewards: {coins: 5000, farming-xp: 300}

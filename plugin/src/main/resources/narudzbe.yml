@@ -1,0 +1,28 @@
+# Sve narudžbe troše zalihe navedene u needs. Prva narudžba nije misija.
+orders:
+  first_wheat:
+    enabled: true
+    name: {hr: "Kruh za dvor", en: "Bread for the court"}
+    repeat: ONCE
+    needs: {WHEAT: 32}
+    rewards: {farming-xp: 100, coins: 500}
+  miller:
+    enabled: true
+    name: {hr: "Mlinareva narudžba", en: "The miller's order"}
+    repeat: COOLDOWN
+    cooldown-seconds: 120
+    needs: {WHEAT: 64}
+    rewards: {farming-xp: 12, coins: 220}
+  cellar:
+    enabled: true
+    name: {hr: "Zimska zaliha", en: "Winter stores"}
+    repeat: COOLDOWN
+    cooldown-seconds: 180
+    needs: {POTATO: 96}
+    rewards: {farming-xp: 18, coins: 250}
+  harvest_fair:
+    enabled: true
+    name: {hr: "Sajam plodova", en: "Harvest fair"}
+    repeat: DAILY
+    needs: {MELON_SLICE: 128, PUMPKIN: 24}
+    rewards: {farming-xp: 70, coins: 650}

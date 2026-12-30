@@ -1,0 +1,26 @@
+const { sleep, check, cmd, join, show, slotOf, pos, block, note, finish, logText } = require('./lib')
+;(async () => {
+  const a = await join('Ana')
+  note(a.chatLog.join('\n'))
+  let w = await a.win('/is'); note(show(w))
+  check('RUN-01', 'new player sees the choice of five islands', w && [11, 12, 13, 14, 15].every(i => w.slots[i]))
+  const t0 = Date.now()
+  w = await a.press(slotOf(w, /Dvorac/)); note(show(w)); await a.press(slotOf(w, /^Potvrdi/), 0, 0, 0)
+  check('SCHEM-02', 'island is announced', await a.heard(/Otok je spreman/, 30000), (Date.now() - t0) + ' ms')
+  await sleep(1500)
+  const p = await pos('Ana'); check('Y20', 'player stands at Y=20 on arrival', p && p[1] === 20, p)
+  check('Y20', 'client sees Y=20', Math.abs(a.entity.position.y - 20) < 0.01, a.entity.position)
+  check('SCHEM-02', 'ground below is solid', a.blockAt(a.entity.position.offset(0, -1, 0)).boundingBox === 'block', a.blockAt(a.entity.position.offset(0, -1, 0)).name)
+  check('WORLD', 'client knows the world is flat', a.game.levelType === 'flat' || a._client.__flat, JSON.stringify(a.game))
+  let bed = 0, solid = 0, far = 0
+  for (let x = -40; x <= 40; x++) for (let z = -40; z <= 40; z++) for (let y = -64; y < 80; y++) { const b = a.blockAt(new (require('vec3'))(x, y, z)); if (b && b.type) { solid++; if (b.name === 'bedrock') bed++; if (Math.abs(x) > 32 || Math.abs(z) > 32) far++ } }
+  check('Y20', 'no bedrock block around the island', bed === 0, `${solid} blocks, ${bed} bedrock, ${far} outside the radius`)
+  w = await a.win('/is'); note(show(w)); check('GUI-01', 'main menu', w && slotOf(w, /Vrt/) === 15)
+  const e = await a.win('/is lang en'); await sleep(300); a.closeWindow(a.currentWindow || { id: 0 }); w = await a.win('/is'); note(show(w)); check('GUI-01', 'English main menu', slotOf(w, /Garden/) === 15)
+  await a.say('/is lang hr')
+  // Protected spot
+  note(await a.say('/is sethome'))
+  note(await cmd('osb inspect Ana'))
+  note(a.chatLog.slice(-12).join('\n')); note(a.bar.join('\n'))
+  a.quit(); finish('stage-a')
+})().catch(e => { note('CRASH ' + e.stack); finish('stage-a') })
