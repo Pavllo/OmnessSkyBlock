@@ -13,6 +13,6 @@ case $1 in
   rm -f $OSB_RUN/plugins/test-economy.jar; fresh 2; t rec rec ;;
  three) export OSB_RUN=run/three OSB_PORT=25601
   fresh 3; sed -i '' 's/managed-regrow-seconds: [0-9]*/managed-regrow-seconds: 20/' $OSB_RUN/plugins/OmnessSkyBlock/config.yml; print 'osb reload' > $OSB_RUN/in.fifo; sleep 2; t d d
-  fresh 3; t g g ;;
+  fresh 3; t g g; fresh 3; t e e ;;
 esac
 print "chain $1 done"

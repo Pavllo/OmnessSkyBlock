@@ -1,0 +1,25 @@
+Prvi dio: otoci, vrtovi i pojedinačna farma. Dio sa sedam farmi je u perf-farms.txt.
+Apple M5 · 17179869184 · 26.6 · server heap 2 GB · view 6, simulation 5
+idle, nobody online :: tps 5s,10s,1m,5m,15m: *20.0, *20.0, *20.0, *20.0, *20.0 | mspt min/med/95%/max 10s; 1m: 0.2/0.4/1.8/10.5;  0.2/0.4/4.1/28.7 | rss 1772 MB
+OK  PERF-01 round 1: single island, new chunks :: 3158 ms with menus
+OK  PERF-01 round 1: three islands at once :: 2821, 2821, 3427 ms
+after islands :: tps 5s,10s,1m,5m,15m: 19.99, *20.0, 19.95, 19.99, 20.0 | mspt min/med/95%/max 10s; 1m: 1.5/5.7/17.8/52.5;  0.1/0.8/11.1/52.5 | rss 1952 MB
+OK  PERF-01 round 1: arrival in a new garden :: 23710 ms
+OK  PERF-01 round 1: whole garden :: 57377 ms
+garden built :: tps 5s,10s,1m,5m,15m: *20.0, *20.0, *20.0, 19.99, 20.0 | mspt min/med/95%/max 10s; 1m: 0.5/3.7/7.7/15.2;  0.5/3.4/7.1/60.2 | rss 1971 MB
+OK  PERF-01 round 2: single island, new chunks :: 2840 ms with menus
+OK  PERF-01 round 2: three islands at once :: 2826, 2826, 3441 ms
+after islands :: tps 5s,10s,1m,5m,15m: 19.96, 19.98, 20.0, 19.99, 20.0 | mspt min/med/95%/max 10s; 1m: 1.2/3.1/7.5/21.0;  0.5/3.3/7.0/60.2 | rss 2102 MB
+OK  PERF-01 round 2: arrival in a new garden :: 24409 ms
+OK  PERF-01 round 2: whole garden :: 62345 ms
+garden built :: tps 5s,10s,1m,5m,15m: *20.0, *20.0, *20.0, 19.99, 20.0 | mspt min/med/95%/max 10s; 1m: 0.5/4.3/7.5/11.9;  0.5/3.8/7.2/18.4 | rss 2106 MB
+OK  PERF-01 round 3: single island, new chunks :: 2818 ms with menus
+OK  PERF-01 round 3: three islands at once :: 2828, 2828, 3439 ms
+after islands :: tps 5s,10s,1m,5m,15m: 19.99, 20.0, *20.0, 19.99, 20.0 | mspt min/med/95%/max 10s; 1m: 0.7/3.0/7.6/16.0;  0.5/3.6/6.8/16.4 | rss 2191 MB
+OK  PERF-01 round 3: arrival in a new garden :: 25536 ms
+OK  PERF-01 round 3: whole garden :: 64328 ms
+garden built :: tps 5s,10s,1m,5m,15m: *20.0, *20.0, *20.0, 19.99, 20.0 | mspt min/med/95%/max 10s; 1m: 0.8/4.4/7.6/16.1;  0.6/4.1/7.3/16.7 | rss 2191 MB
+OK  PERF-02 single farm 100 x 100, run 1 :: 7477 ms
+OK  PERF-02 single farm 100 x 100, run 2 :: 7466 ms
+OK  PERF-02 single farm 100 x 100, run 3 :: 7470 ms
+single farms :: tps 5s,10s,1m,5m,15m: 20.0, *20.0, *20.0, 19.99, 20.0 | mspt min/med/95%/max 10s; 1m: 0.4/1.0/2.6/7.4;  0.3/2.2/6.2/24.3 | rss 2192 MB

@@ -1,7 +1,7 @@
 OK  MIG-01 island
 Otok
 | Vlasnik: Vesna
-| ID: 2d30d20b-f8f4-4626-b1df-fd21963dd073
+| ID: a3c0cb84-e40f-42dd-8cf8-5a6389b62dba
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -26,36 +26,10 @@ Migracija dovršena
 | Tablice: 23
 | Postavi: storage.type: mysql
 | Zatim: ponovno pokreni server
-[PaperVersionFetcher] Error while parsing version list
-java.net.SocketTimeoutException: Read timed out
-	at java.base/sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:278) ~[?:?]
-	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:304) ~[?:?]
-	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346) ~[?:?]
-	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796) ~[?:?]
-	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099) ~[?:?]
-	at java.base/sun.security.ssl.SSLSocketInputRecord.read(SSLSocketInputRecord.java:489) ~[?:?]
-	at java.base/sun.security.ssl.SSLSocketInputRecord.readHeader(SSLSocketInputRecord.java:483) ~[?:?]
-	at java.base/sun.security.ssl.SSLSocketInputRecord.decode(SSLSocketInputRecord.java:160) ~[?:?]
-	at java.base/sun.security.ssl.SSLTransport.decode(SSLTransport.java:111) ~[?:?]
-	at java.base/sun.security.ssl.SSLSocketImpl.decode(SSLSocketImpl.java:1505) ~[?:?]
-	at java.base/sun.security.ssl.SSLSocketImpl.readHandshakeRecord(SSLSocketImpl.java:1420) ~[?:?]
-	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:455) ~[?:?]
-	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:426) ~[?:?]
-	at java.base/sun.net.www.protocol.https.HttpsClient.afterConnect(HttpsClient.java:593) ~[?:?]
-	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:190) ~[?:?]
-	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1707) ~[?:?]
-	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1632) ~[?:?]
-	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:223) ~[?:?]
-	at com.destroystokyo.paper.PaperVersionFetcher.fetchMinecraftVersionList(PaperVersionFetcher.java:149) ~[paper-1.21.11.jar:?]
-	at com.destroystokyo.paper.PaperVersionFetcher.getUpdateStatusStartupMessage(PaperVersionFetcher.java:74) ~[paper-1.21.11.jar:?]
-	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) ~[?:?]
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?]
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?]
-	at java.base/java.lang.Thread.run(Thread.java:1583) ~[?:?]
 OK  MIG-01 changes stay closed until the restart :: OmnessSkyBlock | Održavanje je u tijeku, pokušaj malo poslije
 OK  MIG-01 same island on MySQL :: Otok
 | Vlasnik: Vesna
-| ID: 2d30d20b-f8f4-4626-b1df-fd21963dd073
+| ID: a3c0cb84-e40f-42dd-8cf8-5a6389b62dba
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -71,22 +45,15 @@ OK  MIG-01 same island on MySQL :: Otok
 | Parcela B1: ACTIVE, wheat
 | Parcela B3: ACTIVE, potato
 OK  MIG-01 non-empty target refused :: | Razlog: Target is not empty: osb_islands
-
-FAIL DB-03 no success message while MySQL is down :: 
+OK  DB-03 five purchases without MySQL are each refused with a message :: [["confirmed","OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno"],["confirmed","OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno"],["confirmed","OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno"],["confirmed","OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno"],["confirmed","OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno"]]
 OK  DB-03 no parallel SQLite
 OK  DB-03 works again after MySQL returns :: Dodano igraču
 | Igrač: Vesna
 | Iznos: +5 novčića
-| Zapis: admin:07c23242-fb33-4884-bb9d-84f3bf5d6b39
-*************************************************************************************
-You are running the latest build for your Minecraft version (1.21.11)
-However, you are 6 release(s) behind the latest stable release (26.3)!
-It is recommended that you update as soon as possible
-https://papermc.io/downloads/paper
-*************************************************************************************
+| Zapis: admin:8995f5ea-d175-4525-b8f9-a4e3f3a27f89
 OK  DB-03 one outcome for the interrupted purchase :: Otok
 | Vlasnik: Vesna
-| ID: 2d30d20b-f8f4-4626-b1df-fd21963dd073
+| ID: a3c0cb84-e40f-42dd-8cf8-5a6389b62dba
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -112,7 +79,7 @@ Migracija dovršena
 | Zatim: ponovno pokreni server
 OK  MIG-01 same island on the new SQLite :: Otok
 | Vlasnik: Vesna
-| ID: 2d30d20b-f8f4-4626-b1df-fd21963dd073
+| ID: a3c0cb84-e40f-42dd-8cf8-5a6389b62dba
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -129,13 +96,7 @@ OK  MIG-01 same island on the new SQLite :: Otok
 | Parcela B3: ACTIVE, potato
 OmnessSkyBlock | Sigurnosna kopija je pokrenuta, promjene su zamrznute
 A manual (plugin-induced) save has been detected while server is configured to auto-save. This may affect performance.
-OmnessSkyBlock | Sigurnosna kopija je spremna: backups/20261230-112713
-*************************************************************************************
-You are running the latest build for your Minecraft version (1.21.11)
-However, you are 6 release(s) behind the latest stable release (26.3)!
-It is recommended that you update as soon as possible
-https://papermc.io/downloads/paper
-*************************************************************************************
+OmnessSkyBlock | Sigurnosna kopija je spremna: backups/20261230-141104
 OK  REC-02 backup folder has data, worlds and configuration :: config.yml data.db farme.yml garden.yml menus.yml misije narudzbe.yml omnitool.yml poruke.yml worlds worth.yml
 # This is a world configuration file for Paper.
 # This file may start empty but can be filled with settings to override ones in the config/paper-world-defaults.yml
@@ -143,7 +104,7 @@ omness_garden
 omness_islands
 OK  REC-02 restored server shows the state of the backup :: Otok
 | Vlasnik: Vesna
-| ID: 2d30d20b-f8f4-4626-b1df-fd21963dd073
+| ID: a3c0cb84-e40f-42dd-8cf8-5a6389b62dba
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -160,6 +121,6 @@ OK  REC-02 restored server shows the state of the backup :: Otok
 | Parcela B3: ACTIVE, potato
 OK  REC-02 player returns to the island :: (0.5, 20, 2.5)
 OK  REC-02 plot B3 matches its crop in the world :: 0 of 130000 
-OK  MSG-01 text style in every opened window :: 10 windows 
+OK  MSG-01 text style in every opened window :: 19 windows 
 
-16/17 passed
+17/17 passed

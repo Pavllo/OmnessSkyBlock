@@ -31,9 +31,10 @@ async function join (name) {
   const calm = async () => { heat = Math.max(0, heat - (Date.now() - last) / 1000); last = Date.now(); if (heat > 6) { await sleep(1100); heat -= 1.1; last = Date.now() } heat++ }
   b.say = async (c, ms = 600) => { await calm(); const n = b.chatLog.length; b.chat(c); await sleep(ms); return b.chatLog.slice(n).join('\n') }
   b.heard = async (re, ms = 15000, from = 0) => until(() => b.chatLog.slice(from).find(l => re.test(l)), ms)
+  b.on('windowOpen', () => { b.openedAt = Date.now() }) // the plugin ignores clicks in the first two ticks of a window
   b.win = async (c, ms = 4000) => { await calm(); const old = b.currentWindow; b.chat(c); return until(() => b.currentWindow && b.currentWindow !== old && b.currentWindow, ms) }
   b.shut = async () => { if (b.currentWindow) { b.closeWindow(b.currentWindow); await sleep(250) } }
-  b.press = async (slot, button = 0, mode = 0, ms = 600) => { try { await Promise.race([b.clickWindow(slot, button, mode), sleep(800)]) } catch (e) {} await sleep(ms); if (b.currentWindow) seenStyle(b.currentWindow); return b.currentWindow }
+  b.press = async (slot, button = 0, mode = 0, ms = 600) => { const age = Date.now() - (b.openedAt || 0); if (age < 250) await sleep(250 - age); try { await Promise.race([b.clickWindow(slot, button, mode), sleep(800)]) } catch (e) {} await sleep(ms); if (b.currentWindow) seenStyle(b.currentWindow); return b.currentWindow }
   return b
 }
 function label (it) { // name and description of a menu item
