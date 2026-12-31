@@ -15,14 +15,20 @@ final class Islands {
      * Returns the depth of every column (0 = no land).
      */
     private static int[][] land(Build b, double rx, double rz, int maxDepth, double[][] ribs, Material m) {
+        return land(b, 0, 0, rx, rz, maxDepth, ribs, m);
+    }
+
+    /** Same cliff around another middle (mx, mz); ribs stay in template coordinates. */
+    private static int[][] land(Build b, double mx, double mz, double rx, double rz, int maxDepth, double[][] ribs, Material m) {
         Schematic s = b.s;
         int[][] depth = new int[s.width][s.length];
         for (int z = s.offZ; z <= s.maxZ(); z++) for (int x = s.offX; x <= s.maxX(); x++) {
-            double a = Math.atan2(z / rz, x / rx);
+            double lx = x - mx, lz = z - mz;
+            double a = Math.atan2(lz / rz, lx / rx);
             double wobble = 1 + 0.05 * Math.sin(3 * a + b.seed) + 0.04 * Math.sin(5 * a + 1.7) + 0.05 * (b.noise(x / 2.5, z / 2.5, 1) - 0.5);
-            double e = Math.pow(Math.pow(Math.abs(x) / rx, 2.6) + Math.pow(Math.abs(z) / rz, 2.6), 1 / 2.6) / wobble;
+            double e = Math.pow(Math.pow(Math.abs(lx) / rx, 2.6) + Math.pow(Math.abs(lz) / rz, 2.6), 1 / 2.6) / wobble;
             if (e > 1) continue;
-            double cx = x - rx * 0.12, cz = z + rz * 0.1;
+            double cx = lx - rx * 0.12, cz = lz + rz * 0.1;
             double r = Math.hypot(cx / rx, cz / rz);
             double d = maxDepth * Math.max(0, 1 - Math.pow(r, 1.5)) + 1.2 + 2.2 * (b.noise(x / 2.0, z / 2.0, 2) - 0.35);
             for (double[] rib : ribs) d = Math.max(d, rib[2] - 2.1 * Math.hypot(x - rib[0], z - rib[1]) + b.rnd(x, 3, z));
@@ -69,9 +75,10 @@ final class Islands {
     // ------------------------------------------------------------------ Default
 
     private static Schematic castle() {
-        Schematic s = new Schematic(-11, -14, -11, 11, 17, 10);
+        // Arrival, door and generator pad stay where they were. The land reaches further north and west, so the castle stands well inside it.
+        Schematic s = new Schematic(-16, -15, -16, 12, 17, 10);
         Build b = new Build(s, 101);
-        int[][] depth = land(b, 10.6, 9.6, 10, new double[][]{{-3, 1, 12}, {5, -3, 9.5}, {-7, -4, 8}, {3, 5, 8}},
+        int[][] depth = land(b, -2, -3, 12.4, 11.4, 11, new double[][]{{-4, -2, 13.5}, {5, -5, 10}, {-9, -6, 9.5}, {3, 4, 8}, {-3, -10, 8}},
                 (x, y, z, d, col, e) -> d == 0 ? GRASS : d <= 2 && d < col - 1 || d == 1 ? "dirt"
                         : b.rnd(x, y, z) < 0.16 ? "andesite" : b.rnd(x, y, z) < 0.24 ? "cobblestone" : b.rnd(x, y, z) < 0.3 ? "mossy_cobblestone" : "stone");
         hang(b, depth, 0.1, (j, n) -> j == n - 1 ? "cave_vines[age=25,berries=false]" : "cave_vines_plant[berries=false]", 4, 40);
@@ -100,7 +107,7 @@ final class Islands {
         b.door(0, 1, -2, "dark_oak", "north", "right");
         b.set(-1, 3, -2, stair("stone_brick_stairs", "west", "top")); b.set(0, 3, -2, stair("stone_brick_stairs", "east", "top"));
         for (int x : new int[]{-2, 1}) { b.box(x, 1, -1, x, 3, -1, "stone_bricks"); b.set(x, 4, -1, "stone_brick_wall"); }
-        for (int x : new int[]{-4, 3}) { b.set(x, 1, 0, "oak_fence"); b.set(x, 2, 0, "oak_fence"); b.set(x, 3, 0, LANTERN); }
+        for (int x : new int[]{-4, 3}) { b.box(x, 1, 0, x, 3, 0, "oak_fence"); b.set(x, 3, 1, "oak_fence"); b.set(x, 2, 1, LANTERN_HUNG); }
 
         // Tower x -9..-5, z -8..-4 with an inner spiral stair to an open platform.
         b.walls(-9, 1, -8, -5, 8, -4, wall);
@@ -147,11 +154,47 @@ final class Islands {
         for (int x = -9; x <= -6; x++) for (int z = 1; z <= 4; z++) if (x == -9 || x == -6 || z == 1 || z == 4) { b.set(x, 0, z, (x + z) % 3 == 0 ? "mossy_cobblestone" : GRASS); b.ifAir(x, -1, z, "dirt"); }
         tree(b, 6, 1, -2, "oak", 6);
         chest(b, 5, 1, 0, "west");
+        castleDetails(b);
         for (int[] f : new int[][]{{-4, 2, 0}, {-3, 4, 1}, {8, 1, 2}, {-5, 5, 3}, {3, 8, 0}, {-5, 0, 2}, {3, -4, 3}})
             if (s.type(f[0], 0, f[1]).equals("grass_block")) b.ifAir(f[0], 1, f[1], new String[]{"poppy", "cornflower", "short_grass", "oxeye_daisy"}[f[2]]);
-        
+        // Loose growth on the free grass. The middle and the generator corner stay open for building.
+        for (int x = s.offX; x <= s.maxX(); x++) for (int z = s.offZ; z <= s.maxZ(); z++) {
+            if (x >= -2 && x <= 8 && z >= -1 && z <= 6 || !s.type(x, 0, z).equals("grass_block") || b.rnd(x, 21, z) > 0.12) continue;
+            b.ifAir(x, 1, z, b.pick(x, 22, z, "short_grass", "short_grass", "short_grass", "poppy", "oxeye_daisy", "cornflower"));
+        }
         b.connect();
         return s;
+    }
+
+    /** Masonry relief, hall furnishing, footpath, lamps, boulders and shrubs around the castle. */
+    private static void castleDetails(Build b) {
+        String sb = "stone_brick_stairs";
+        // Buttresses on the two free court walls and a sloped plinth around the tower.
+        for (int x : new int[]{-3, 1}) { b.box(x, 1, -9, x, 2, -9, "stone_bricks"); b.set(x, 3, -9, stair(sb, "south")); }
+        for (int z : new int[]{-7, -4}) { b.box(3, 1, z, 3, 2, z, "stone_bricks"); b.set(3, 3, z, stair(sb, "west")); }
+        for (int i = -8; i <= -4; i++) { b.set(-10, 1, i, stair(sb, "east")); if (i != -4) b.set(i - 1, 1, -9, stair(sb, "south")); }
+        b.set(-5, 1, -9, stair(sb, "south"));
+        // Barred windows, banners beside the gate and one on the back of the tower.
+        b.box(-1, 2, -8, -1, 3, -8, "iron_bars"); b.set(2, 3, -3, "iron_bars");
+        b.banner(-3, 3, -1, "purple_wall_banner[facing=south]"); b.banner(2, 3, -1, "purple_wall_banner[facing=south]");
+        b.banner(-7, 7, -9, "purple_wall_banner[facing=north]");
+        for (int x = -1; x <= 0; x++) for (int z = -6; z <= -4; z++) b.set(x, 1, z, "purple_carpet");
+        // Footpath from the yard around the back of the castle to the pond.
+        for (int z = -10; z <= -1; z++) for (int x : new int[]{4, -11}) path(b, x, z);
+        for (int x = -11; x <= 4; x++) path(b, x, -10);
+        for (int x = -11; x <= -9; x++) path(b, x, 0);
+        path(b, 2, 0); path(b, 3, -1);
+        for (int[] l : new int[][]{{-12, -9}, {-4, -11}, {5, -9}, {-12, -1}}) { b.set(l[0], 1, l[1], "stone_brick_wall"); b.set(l[0], 2, l[1], LANTERN); }
+        // Bench facing the pond.
+        for (int x = -8; x <= -7; x++) b.set(x, 1, 5, stair("spruce_stairs", "south"));
+        for (int[] p : new int[][]{{-13, -5, 2}, {-12, -5, 1}, {7, -8, 1}, {7, -9, 2}, {8, -8, 1}, {0, -12, 1}, {-1, -12, 2}, {-1, -13, 1}}) if (!b.air(p[0], 0, p[1]))
+            for (int y = 1; y <= p[2]; y++) b.set(p[0], y, p[1], b.pick(p[0], y, p[1], "mossy_cobblestone", "cobblestone", "andesite"));
+        for (int[] p : new int[][]{{-8, -12, 1}, {-7, -12, 2}, {-7, -11, 1}, {2, -11, 1}, {-13, -3, 1}, {8, -5, 1}, {8, -4, 1}, {-10, 3, 1}, {-3, 6, 1}}) if (!b.air(p[0], 0, p[1]))
+            for (int y = 1; y <= p[2]; y++) b.ifAir(p[0], y, p[1], leaves(b.rnd(p[0], y, p[1]) < 0.45 ? "flowering_azalea_leaves" : "oak_leaves"));
+    }
+
+    private static void path(Build b, int x, int z) {
+        if (b.s.type(x, 0, z).equals("grass_block") && b.air(x, 1, z)) b.set(x, 0, z, b.pick(x, 0, z, "dirt_path", "dirt_path", "dirt_path", b.air(x, -1, z) ? "dirt_path" : "gravel", "cobblestone"));
     }
 
     static void tree(Build b, int x, int y, int z, String wood, int h) {

@@ -82,7 +82,7 @@ public final class GenerateMain {
         TreeSet<String> mats = new TreeSet<>();
         for (short v : s.blocks) if (v != 0) mats.add(Schematic.typeOf(s.palette.get(v)));
         Map<String, Object> m = new LinkedHashMap<>();
-        m.put("path", rel); m.put("kind", kind); m.put("id", id); m.put("revision", id.equals("bedrock") ? REVISION + 1 : REVISION); m.put("seed", seed);
+        m.put("path", rel); m.put("kind", kind); m.put("id", id); m.put("revision", id.equals("bedrock") || id.equals("default") ? REVISION + 1 : REVISION); m.put("seed", seed);
         m.put("size", List.of(s.width, s.height, s.length)); m.put("offset", List.of(s.offX, s.offY, s.offZ));
         m.put("blocks", s.solidCount()); m.put("blockEntities", s.blockEntities.size()); m.put("materials", List.copyOf(mats));
         m.put("sha256", sha(p)); m.put("anchors", new java.util.TreeMap<>(anchors));

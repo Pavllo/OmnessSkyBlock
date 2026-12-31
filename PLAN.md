@@ -19,6 +19,7 @@ Plugin za Paper 1.21.11 i Javu 21, paket `net.omnessempire.skyblock`, izvor u `p
 | OSB-D | D | 30 predložaka i 2 pregleda, sve kulture, administracija | Provjereno na Paperu |
 | OSB-E | E | MySQL, migracija, moduli, opterećenje, oporavak | Migracija i Vault provjereni, DB-03 ima jedan pad, opterećenje nije pokrenuto |
 | OSB-02 | – | Novi stil svih tekstova: zlatna, bijela i siva, odjeljci u loreu. Mijenja se samo izgled. Primjeri poslani 30. 12. 2026. | Upisano i provjereno na Paperu |
+| OSB-03 | – | Default otok: kopno prošireno na 26 × 23 pa je dvorac bliže sredini, više detalja. Spawn, škrinja i mjesto za generator isti. | verifySchematics prošao, na Paperu nije provjereno |
 
 ## Zahtjev → izvedba → provjera
 

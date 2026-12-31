@@ -1,6 +1,6 @@
-Zadatak: OSB-01 izraditi i testirati OmnessSkyBlock. OSB-02 novi stil svih tekstova.
-Gotovo: Radna verzija, nije završna. Etape A do D, novi stil, upute, dist.
+Zadatak: OSB-01 izraditi i testirati plugin. OSB-02 novi stil tekstova. OSB-03 dvorac bliže sredini, više detalja.
+Gotovo: OSB-02. OSB-03 i dist, čeka odobrenje za push.
 Preostalo: DB-03 na Paperu, teren TER, PERF, TEST-REPORT, završna provjera.
-Testovi: 51 JUnit prošlo. Paper 269 od 270, pala provjera DB-03.
+Testovi: 43 JUnit prošla, 8 MySQL preskočeno. Paper za OSB-03 nije pokrenuto, ranije 269/270.
 Blokada: Nema.
-Sljedeće: Istražiti DB-03, zatim e.js i perf.js.
+Sljedeće: Push OSB-03, zatim DB-03, e.js, perf.js.
