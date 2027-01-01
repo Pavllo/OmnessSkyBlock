@@ -62,14 +62,27 @@ public final class Transfers {
             pl.harvest.hold();
             pl.change(s.id, op, "deposit", p.getUniqueId(), t -> { Game.deposit(t, pl.cfg, item, n); return null; }).whenComplete((v, e) -> pl.sync(() -> {
                 if (e != null) {
-                    // The items return to the player. A journal entry stays when the storage itself failed.
+                    // The items return to the player. When the storage itself failed the outcome is unknown, so the same operation is repeated.
                     Throwable c = e instanceof java.util.concurrent.CompletionException ? e.getCause() : e;
-                    if (c instanceof Reject) { p.getInventory().addItem(new ItemStack(m, (int) n)); p.saveData(); pl.harvest.release(); }
+                    if (c instanceof Reject) { p.getInventory().addItem(new ItemStack(m, (int) n)); p.saveData(); pl.harvest.release(); } else book(p.getUniqueId(), s.id, op, item, n);
                     pl.fail(p, e);
                 } else { pl.harvest.release(); pl.say(p, "stock.deposited", "amount", n, "item", new Unit(item, n)); }
                 done.run();
             }));
         } catch (Reject e) { pl.fail(p, e); }
+    }
+
+    /** Repeats a deposit whose items already left the inventory. A stored operation is refused as a duplicate. */
+    private void book(UUID player, UUID island, String op, String item, long n) {
+        if (!pl.isEnabled()) return; // stays in the journal for the next start
+        org.bukkit.Bukkit.getScheduler().runTaskLater(pl, () -> pl.store.change(island, op, "deposit", null, t -> { Game.addStock(t, item, n); t.ledger(item, n, "deposit"); return null; })
+                .whenComplete((v, e) -> pl.sync(() -> {
+                    Throwable c = e instanceof java.util.concurrent.CompletionException ? e.getCause() : e;
+                    if (c != null && !(c instanceof Reject)) { book(player, island, op, item, n); return; }
+                    pl.harvest.release();
+                    Player p = org.bukkit.Bukkit.getPlayer(player);
+                    if (c == null && p != null) pl.say(p, "stock.deposited", "amount", n, "item", new Unit(item, n));
+                })), 100);
     }
 
     /** The amount first moves to a personal mailbox entry and from there to the inventory. */

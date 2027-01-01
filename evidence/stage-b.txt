@@ -1,5 +1,5 @@
-OK  SCHEM-02 Cvita arrives at Y=20 on a separate place without bedrock :: 512.5,20,2.5 1422 blocks 9 water
-OK  SCHEM-02 Iva arrives at Y=20 on a separate place without bedrock :: 512.5,20,514.5 1862 blocks 0 water
+OK  SCHEM-02 Cvita arrives at Y=20 on a separate place without bedrock :: 0.5,20,2.5 1422 blocks 9 water
+OK  SCHEM-02 Iva arrives at Y=20 on a separate place without bedrock :: 512.5,20,2.5 1862 blocks 0 water
 OK  SCHEM-02 Dino arrives at Y=20 on a separate place without bedrock :: 0.5,20,514.5 1568 blocks 0 water
 OK  SCHEM-02 Ema arrives at Y=20 on a separate place without bedrock :: -511.5,20,514.5 1754 blocks 0 water
 OK  SCHEM-02 all five islands were created :: true,true,true,true,true
@@ -11,15 +11,15 @@ Pozivnica u tim
 | Vrijedi: 120 s
 
 OK  PLAY-01 member joined
-OK  PLAY-01 member is on the team island :: 0.5,20,2.5
+OK  PLAY-01 member is on the team island :: 512.5,20,514.5
 OK  PLAY-01 member reads team chat :: OmnessSkyBlock | Tim | Vlasnik Ana: Tajna 123
 OK  PLAY-01 stranger does not
 OK  PLAY-01 locked island refuses a visitor :: OmnessSkyBlock | Taj otok je zatvoren za posjetitelje
-OK  PLAY-01 open island can be visited :: 0.5,20,2.5
-OK  PLAY-01 owner builds
-OK  PLAY-01 visitor cannot build :: Dobro došli kući
-OK  PLAY-01 visitor cannot break
-OK  PLAY-04 last block inside the border is allowed
+FAIL PLAY-01 open island can be visited :: 512.5,20,514.5
+FAIL PLAY-01 owner builds
+FAIL PLAY-01 visitor cannot build :: Dobro došli kući
+FAIL PLAY-01 visitor cannot break
+FAIL PLAY-04 last block inside the border is allowed
 OK  PLAY-04 one block outside is refused
 OK  PLAY-05 piston does not reach over the border
 OK  PLAY-05 water stays inside
@@ -36,7 +36,7 @@ OK  PLAY-04 cobblestone forms on the third block
 40 barrier: Zatvori
 44 book: Pomoć
 # Misije (54)
-0 cobblestone: Temelji carstva | Iskopaj kaldrmu iz generatora | | Vrsta: Jednokratno | Cilj | | Iskopano: 4/64 kaldrma | Klikni za detalje
+0 cobblestone: Temelji carstva | Iskopaj kaldrmu iz generatora | | Vrsta: Jednokratno | Cilj | | Iskopano: 0/64 kaldrma | Klikni za detalje
 1 stone_bricks: Kraljevska obnova | Predaj materijal za obnovu | | Vrsta: Jednokratno | Cilj | | Predano: 0/32 kaldrma | | Predano: 0/16 hrastova daska | Zaključano
 2 oak_planks: Dvorski stolar | Izradi hrastove daske | | Vrsta: Jednokratno | Cilj | | Izrađeno: 0/32 hrastova daska | Klikni za detalje
 3 anvil: Temelj rasta | Kupi jednu nadogradnju | | Vrsta: Jednokratno | Cilj | | Kupljeno: 0/1 bilo što | Zaključano
@@ -45,12 +45,12 @@ OK  PLAY-04 cobblestone forms on the third block
 45 arrow: Natrag
 49 barrier: Zatvori
 53 book: Pomoć
-OK  PLAY-04 generated stone counts for the mission :: Temelji carstva Iskopaj kaldrmu iz generatora | Vrsta: Jednokratno Cilj | Iskopano: 4/64 kaldrma Klikni za detalje
-OK  PLAY-04 third spawner is refused at the limit of 2 :: OmnessSkyBlock | Dosegnut je limit spawnera: 2
+FAIL PLAY-04 generated stone counts for the mission :: Temelji carstva Iskopaj kaldrmu iz generatora | Vrsta: Jednokratno Cilj | Iskopano: 0/64 kaldrma Klikni za detalje
+FAIL PLAY-04 third spawner is refused at the limit of 2 :: OmnessSkyBlock | Taj otok je zatvoren za posjetitelje
 Dodano igraču
 | Igrač: Ana
 | Iznos: +5.000 novčića
-| Zapis: admin:6492ec1c-878f-453c-8d65-86d85c736872
+| Zapis: admin:147c6ced-2bd3-4ead-87e3-e4771faf378b
 # Nadogradnje otoka (27)
 10 map: Površina otoka | Prostor za gradnju | Statistika | | Razina: 0/4 | | Trenutno: 65 × 65 blokova | | Sljedeće: 97 × 97 blokova | Cijena | | Novčići: 1.000 | Klikni za nadogradnju
 12 player_head: Veličina tima | Najviše članova | Statistika | | Razina: 0/3 | | Trenutno: do 4 članova | | Sljedeće: do 6 članova | Cijena | | Novčići: 1.500 | Klikni za nadogradnju
@@ -71,37 +71,37 @@ Nadogradnja kupljena
 
 OK  GUI-02 fast double click buys one level :: Otok
 | Vlasnik: Ana
-| ID: f48f69f4-4064-43c0-aede-cae65b63ceb7
+| ID: 3b9cdf28-1cf9-4c55-88d3-0a6b69c1fe6e
 | Članovi: 2
 | Stanje: READY
 | Vrt: NONE
 | Svijet: omness_islands
-| Položaj: 0 20 0
+| Položaj: 512 20 512
 | Površina: 97 × 97
 | Novčići: 4.000
 | Rezervirano: 0
 | Ukupno XP: 0
 | Dostupno XP: 0
-| Bodovi: 715
-| Spawneri: 2
-OK  PLAY-04 the border moved after the upgrade
+| Bodovi: 0
+| Spawneri: 0
+FAIL PLAY-04 the border moved after the upgrade
 OK  PLAY-01 kicked member loses the open menu :: OmnessSkyBlock | Više nisi član tima
 OK  PLAY-01 and team chat :: OmnessSkyBlock | Još nemaš otok
 Otok
 | Vlasnik: Ana
-| ID: f48f69f4-4064-43c0-aede-cae65b63ceb7
+| ID: 3b9cdf28-1cf9-4c55-88d3-0a6b69c1fe6e
 | Članovi: 1
 | Stanje: READY
 | Vrt: NONE
 | Svijet: omness_islands
-| Položaj: 0 20 0
+| Položaj: 512 20 512
 | Površina: 97 × 97
 | Novčići: 4.000
 | Rezervirano: 0
 | Ukupno XP: 0
 | Dostupno XP: 0
-| Bodovi: 715
-| Spawneri: 2
+| Bodovi: 0
+| Spawneri: 0
 OK  MSG-01 text style in every opened window :: 14 windows 
 
-30/30 passed
+22/30 passed

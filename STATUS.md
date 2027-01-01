@@ -1,6 +1,6 @@
 Zadatak: OSB-01 izraditi i testirati OmnessSkyBlock. OSB-02 novi stil svih tekstova.
-Gotovo: Etape A i B, 20 kultura, alat, moduli, REC-01. Svi tekstovi prepisani u HR i EN.
-Preostalo: OSB-02 provjera na Paperu, MIG ponovno, PERF, upute, TEST-REPORT, dist.
-Testovi: 51 JUnit prošlo. Paper skripte ponavljaju se s novim tekstovima.
+Gotovo: Testne skripte rade i na Linuxu. Popravljeni gubitak uplate pri prekidu baze i odmrzavanje nakon migracije.
+Preostalo: Puni niz na Paperu, PERF, TEST-REPORT, dist, PR.
+Testovi: 51 JUnit prošlo uz MySQL 8. Paper: a, a2, c i f prošli.
 Blokada: Nema.
-Sljedeće: Pregledati f, c i g, zatim perf.js.
+Sljedeće: Popraviti b.js, zatim all.sh one do four.

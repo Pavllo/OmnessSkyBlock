@@ -1,10 +1,10 @@
 OK  PLAY-03 island
 OK  PLAY-03 planks crafted from the starter chest :: oak_planks16
-OK  PLAY-02 garden opens :: 22524 ms (0.5, 101, 14.5)
+OK  PLAY-02 garden opens :: 23608 ms (0.5, 101, 14.5)
 OK  PLAY-02 both arrive on B2 :: 0.5,101,14.5 / 0.5,101,14.5
 OK  PLAY-02 nothing charged :: 0/0/0/0
 OK  NPC-01 exactly four gardeners :: 4
-OK  PLAY-02 B1 can be reached on foot :: (0.5036120930656459, 100.9375, -55.30470904587016)
+OK  PLAY-02 B1 can be reached on foot :: (0.5038282183089975, 100.9375, -55.372756610564956)
 OK  GARDEN-01 ripe starter wheat :: 400
 OK  PLAY-02 one hand harvest replants the cell :: Ubrano +1 pšenica
 OK  PLAY-02 stranger has no way in
@@ -118,7 +118,7 @@ OK  XP-01 B3 costs 60 XP :: 500/0/100/40
 13 potato: Krumpir | Gradnja farme | Informacije | | Parcela: B3 | Cijena | | Novčići: 350 | | Hrastova daska: 16 | Potvrdi zelenim gumbom
 15 lime_concrete: Potvrdi | Vrijedi odmah
 OK  XP-01 licence costs 40 XP :: 500/0/100/0
-OK  PLAY-03 farm finished :: 8065 ms :: OmnessSkyBlock | Gradi se Krumpir na parceli B3 / 
+OK  PLAY-03 farm finished :: 7833 ms :: OmnessSkyBlock | Gradi se Krumpir na parceli B3 / 
 Farma izgrađena
 | Usjev: Krumpir
 | Parcela: B3
@@ -128,7 +128,7 @@ Farma izgrađena
 OK  XP-01 150 coins, 100 total, 0 free :: 150/0/100/0
 OK  GUI-02 double click built one farm :: Otok
 | Vlasnik: Vesna
-| ID: c6834a9d-dc7e-4b22-a1d0-fd9e2ca46475
+| ID: 91cfd0af-fd72-4443-b6fd-28ce295b51ba
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -144,9 +144,9 @@ OK  GUI-02 double click built one farm :: Otok
 | Parcela B1: ACTIVE, wheat
 | Parcela B3: ACTIVE, potato
 OK  PLAY-03 potato and water in the plot
-OK  XP-01 64th harvest adds 4 XP :: 150/0/104/4 Ubrano +6 pšenica / Ubrano +4 pšenica / Ubrano +3 pšenica | +4 Farming XP
+OK  XP-01 64th harvest adds 4 XP :: 150/0/104/4 Ubrano +4 pšenica / Ubrano +6 pšenica / Ubrano +1 pšenica | +4 Farming XP
 OK  GARDEN-03 soil cannot be broken
-OK  PLAY-02 whole garden finished :: 109.4 s
+OK  PLAY-02 whole garden finished :: 115.6 s
 --- chat
 
 Dobro došli
@@ -166,8 +166,8 @@ OmnessSkyBlock | Vrt se priprema, ulaziš čim prva pšenica bude gotova
 Vrt je otvoren
 | Povratak: /garden
 
-OmnessSkyBlock | Cijeli vrt je dovršen, sve parcele su dostupne
 OmnessSkyBlock | OmniTool je u inventaru, prijašnja kopija više ne vrijedi
+OmnessSkyBlock | Cijeli vrt je dovršen, sve parcele su dostupne
 
 Misija dovršena
 | Misija: Prvi kruh
@@ -200,20 +200,19 @@ Dobro došli kući
 Dobro došli u vrt
 Ubrano +1 pšenica
 Ubrano +1 pšenica
-Ubrano +5 pšenica
 Ubrano +6 pšenica
 Ubrano +6 pšenica
-Ubrano +4 pšenica
 Ubrano +6 pšenica
-Ubrano +3 pšenica
+Ubrano +6 pšenica
+Ubrano +6 pšenica
 Ubrano +1 pšenica
-Ubrano +3 pšenica
-Ubrano +5 pšenica
+Ubrano +4 pšenica
 Ubrano +4 pšenica
 Ubrano +6 pšenica
 Ubrano +6 pšenica
 Ubrano +4 pšenica
-Ubrano +3 pšenica | +4 Farming XP
+Ubrano +6 pšenica
+Ubrano +1 pšenica | +4 Farming XP
 Ovdje to nije dopušteno
 OK  MSG-01 text style in every opened window :: 15 windows 
 

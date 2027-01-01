@@ -272,7 +272,8 @@ public final class HarvestService {
         boolean ok = true;
         for (var f : l) try { f.get(20, java.util.concurrent.TimeUnit.SECONDS); } catch (Exception e) { ok &= unwrap(e.getCause() == null ? e : e.getCause()) instanceof Reject; }
         pl.store.flush();
-        try { if (ok && outstanding <= 0 | pl.store.available()) journal.clear(); journal.close(); } catch (IOException e) { pl.getLogger().warning("Journal: " + e.getMessage()); }
+        try { // Anything still open stays in the journal. The next start repeats it, stored operations refuse a second payout.
+            if (ok && outstanding <= 0) journal.clear(); journal.close(); } catch (IOException e) { pl.getLogger().warning("Journal: " + e.getMessage()); }
     }
 
     // ------------------------------------------------------------------ OmniTool item
