@@ -122,6 +122,45 @@ class StorageTest {
         g.close();
     }
 
+    @Test void db03_afterAnErrorTheStateIsReadAgain() throws Exception {
+        Fixture f = new Fixture(open("g")).start();
+        f.give(100, 0);
+        List<String> told = Collections.synchronizedList(new ArrayList<>());
+        f.store.onFailure = e -> told.add("down"); f.store.onRecovery = () -> told.add("up");
+        // The change is stored but its confirmation never arrives.
+        assertThrows(Store.Unavailable.class, () -> Fixture.get(f.store.withDatabase(d -> {
+            d.run("UPDATE osb_islands SET coins=107, revision=revision+1 WHERE id=?", List.of(f.island.toString())); d.commit();
+            throw new java.sql.SQLException("lost");
+        })));
+        assertFalse(f.store.available()); assertEquals(100, f.s().coins);
+        List<Long> seen = Collections.synchronizedList(new ArrayList<>());
+        f.store.observer = (before, after, actor) -> seen.add(after.coins - before.coins);
+        f.store.probe(); f.store.probe(); f.store.flush();
+        assertTrue(f.store.available()); assertEquals(107, f.s().coins); assertSame(f.s(), f.store.ofPlayer(f.a));
+        f.give(3, 0);
+        assertEquals(110, f.s().coins); assertEquals(List.of(7L, 3L), seen); assertEquals(List.of("down", "up"), told);
+        f.close();
+    }
+
+    @Test void aRefusedValueIsNoOutage() throws Exception {
+        Fixture f = new Fixture(open("i")).start();
+        f.give(100, 0);
+        assertThrows(java.sql.SQLException.class, () -> Fixture.get(f.store.withDatabase(d -> d.run(Table.LOCATIONS.insert(), List.of(f.s().grid, "USED", "taken")))));
+        assertTrue(f.store.available());
+        f.give(5, 0);
+        assertEquals(105, f.s().coins);
+        f.close();
+    }
+
+    @Test void aRepeatedRemovalIsRecognised() throws Exception {
+        Fixture f = new Fixture(open("h")).start();
+        for (int i = 0; i < 2; i++) {
+            var r = f.store.change(f.island, "delete", "delete", null, t -> { t.deleteIsland(); return 0; });
+            if (i == 0) Fixture.get(r); else assertEquals("duplicate", assertThrows(Reject.class, () -> Fixture.get(r)).key);
+        }
+        f.close();
+    }
+
     @Test void mig01_thereAndBack() throws Exception {
         Fixture f = new Fixture(open("e")).start();
         fill(f);
@@ -139,6 +178,16 @@ class StorageTest {
         assertEquals(rows, g.store.island(f.island).rows());
         assertEquals("Žarko đČ", g.store.player(f.b).name());
         g.close();
+    }
+    /** Older versions stored the check after a crash under an id that MySQL refuses. */
+    @Test void mig01_tooLongIdsStayBehind() throws Exception {
+        Fixture f = new Fixture(Database.sqlite(dir.resolve("long.db"))).start();
+        String id = "garden:" + f.island + ":ready:" + UUID.randomUUID();
+        Fixture.get(f.store.change(f.island, id, "garden-ready", null, t -> 0));
+        int all = Fixture.get(f.store.withDatabase(d -> d.select(Table.OPERATIONS, "").size()));
+        try (Database to = other("short")) { assertEquals(all - 1, Fixture.get(f.store.withDatabase(d -> Migration.copy(d, to, () -> { }))).get("osb_operations")); }
+        assertTrue(Fixture.get(f.store.known(id)), "the source stays as it was");
+        f.close();
     }
     /** The opposite backend for the round trip, SQLite when no MySQL is offered. */
     protected Database other(String name) throws Exception { return MySqlTest.offered() ? MySqlTest.fresh(name) : open(name); }

@@ -520,8 +520,8 @@ OK  UNIT-04 new mission without compiling :: OmnessSkyBlock | Konfiguracija je u
 44 book: Pomoć
 OK  UNIT-04 broken mission names file and field and keeps the old set :: Pogreške u konfiguraciji / | Ukupno: 1 / | misije/91-bad.yml:1: id: duplicate id test_new, already used in misije/90-test.yml / OmnessSkyBlock | Ostaje prijašnja konfiguracija
 OK  SCHEM-01 broken template costs no coins and frees the plot :: 100750,0,5500,500 -> 100750,0,5500,440 -> 100750,0,5500,400 :: OmnessSkyBlock | Gradi se Mrkva na parceli B3 / OmnessSkyBlock | Gradnja Mrkva na parceli B3 nije uspjela, vraćeno je prijašnje stanje / OmnessSkyBlock | Vraćeno +350 novčića / OmnessSkyBlock | Vraćeno +16 hrastovih dasaka
-OK  RUN-01 audit list :: | console: reload | prije 0 min / | console: balance 9e15e659-ac31-4d2d-91a3-ae50cfb694b0 OAK_PLANKS 100 test | prije 0 min / | console: balance 9e15e659-ac31-4d2d-91a3-ae50cfb694b0 XP 500 test | prije 0 min / | console: balance 9e15e659-ac31-4d2d-91a3-ae50cfb694b0 COINS 5000 test | prije 0 min / | console: reload | prije 0 min
-OK  RUN-01 jobs :: | ISLAND default: PLACED | 0 % | island:9e15e659-ac31-4d2d-91a3-ae50cfb694b0 / | GARDEN base: PLACED | 0 % | garden:9e15e659-ac31-4d2d-91a3-ae50cfb694b0 / | SKIN harvest: PLACED | 0 % | skin:b77295a3-58a7-4b4c-9395-75202bba89f4
+OK  RUN-01 audit list :: | console: reload | prije 0 min / | console: balance fc45ca3a-fac6-4ba4-acc2-88984b5a50d4 OAK_PLANKS 100 test | prije 0 min / | console: balance fc45ca3a-fac6-4ba4-acc2-88984b5a50d4 XP 500 test | prije 0 min / | console: balance fc45ca3a-fac6-4ba4-acc2-88984b5a50d4 COINS 5000 test | prije 0 min / | console: reload | prije 0 min
+OK  RUN-01 jobs :: | ISLAND default: PLACED | 0 % | island:fc45ca3a-fac6-4ba4-acc2-88984b5a50d4 / | GARDEN base: PLACED | 0 % | garden:fc45ca3a-fac6-4ba4-acc2-88984b5a50d4 / | SKIN harvest: PLACED | 0 % | skin:39769e3b-639d-4378-89fe-278b2e7b704e
 OK  RUN-01 player cannot use admin commands :: OmnessSkyBlock | Nemaš pravo na ovu radnju
 --- chat
 

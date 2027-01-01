@@ -7,15 +7,17 @@ const edit = f => fs.writeFileSync(CFG + 'config.yml', f(fs.readFileSync(CFG + '
 const at = b => { const p = b.entity.position; return `${p.x.toFixed(1)} ${p.y.toFixed(1)} ${p.z.toFixed(1)}` }, inWorld = async n => (await cmd(`data get entity ${n} Dimension`)).match(/minecraft:(\w+)/)?.[1]
 const whole = (b, t, x, z) => compare(b, t, x, 19, z, [-24, t.off[1], -24, 24, t.off[1] + t.H - 1, 24])
 const loaded = b => until(() => [-26, 26].every(x => [-26, 26].every(z => b.blockAt(b.entity.position.offset(x, 0, z), false))), 15000)
-async function walk (b, ...points) { // on foot: looks at each point and walks, jumps when a block stops it. A point is x, feet Y, z.
-  for (const [x, y, z] of points) {
+async function walk (b, ...points) { // on foot: looks at each point and walks, jumps when a block stops it. A point is x, feet Y, z. With a fourth value it ends in the middle of the block, which a doorway needs.
+  for (const [x, y, z, middle] of points) {
     const end = Date.now() + 7000; let ok = false, last = b.entity.position.clone(), still = 0
     while (Date.now() < end) {
       const p = b.entity.position, d = Math.hypot(p.x - x, p.z - z); if (d < 0.3 && Math.abs(p.y - y) < 0.6) { ok = true; break }
       await b.look(Math.atan2(-(x - p.x), -(z - p.z)), 0, true); b.setControlState('forward', d >= 0.15); await sleep(50)
       still = b.entity.position.distanceTo(last) < 0.03 ? still + 1 : 0; last = b.entity.position.clone(); b.setControlState('jump', still > 3)
     }
-    b.clearControlStates(); await sleep(120); if (!ok) return `failed before ${x} ${y} ${z}, at ${at(b)}`
+    b.clearControlStates(); await sleep(120)
+    for (let i = 0; i < 20 && ok && middle; i++) { const p = b.entity.position; if (Math.hypot(p.x - x, p.z - z) < 0.12) break; await b.look(Math.atan2(-(x - p.x), -(z - p.z)), 0, true); b.setControlState('sneak', true); b.setControlState('forward', true); await sleep(50); b.clearControlStates(); await sleep(200) }
+    if (!ok) return `failed before ${x} ${y} ${z}, at ${at(b)}`
   }
   return at(b)
 }
@@ -23,7 +25,7 @@ async function walk (b, ...points) { // on foot: looks at each point and walks, 
   const jars = RUN + '/plugins/', mine = fs.readdirSync(jars).find(f => /^OmnessSkyBlock.*\.jar$/.test(f)), old = process.env.OSB_OLD_JAR
   if (old && fs.existsSync(old)) {
     const keep = fs.readFileSync(jars + mine); srv('stop'); for (const d of fs.readdirSync(RUN)) if (/^(omness_|main)/.test(d)) fs.rmSync(path.join(RUN, d), { recursive: true }); fs.rmSync(CFG, { recursive: true, force: true })
-    fs.copyFileSync(old, jars + mine); srv('start'); let a = await join('Stari'); check('OSB-03', 'Default island on the older JAR', await make(a, /Dvorac/)); await sleep(1500); await loaded(a); const x = grid(a.entity.position.x), z = grid(a.entity.position.z)
+    fs.copyFileSync(old, jars + mine); srv('start'); let a = await join('Stari'); await cmd(`execute in minecraft:${I} run gamerule random_tick_speed 0`); check('OSB-03', 'Default island on the older JAR', await make(a, /Dvorac/)); await sleep(1500); await loaded(a); const x = grid(a.entity.position.x), z = grid(a.entity.position.z)
     const T = '/tmp/osb-old-' + process.pid + '.schem'; fs.writeFileSync(T, execSync(`unzip -p "${old}" schematics/islands/default.schem`)); const was = read('', T); fs.unlinkSync(T)
     let c = whole(a, was, x, z); check('OSB-03', 'it equals the older file', c.bad === 0, `${c.bad} of ${c.n} ${c.first}`); await cmd(`execute in minecraft:${I} run setblock ${x + 6} 20 ${z + 5} diamond_block`); await cmd('osb coins Stari 777 test'); a.quit(); srv('stop')
     fs.writeFileSync(jars + mine, keep); srv('start'); a = await join('Stari'); const s = await cmd('osb inspect Stari', 700); check('OSB-03', 'state survives the update', /777/.test(s), s); a.chat('/is home'); await sleep(2000); await loaded(a)
@@ -44,11 +46,11 @@ async function walk (b, ...points) { // on foot: looks at each point and walks, 
   check('OSB-03', 'no bedrock, everything inside the first border of 32 blocks', bed === 0 && far <= 32, `bedrock ${bed}, lowest Y=${low}, farthest block ${far}`); check('OSB-03', 'banners stand', names.purple_banner === 1 && names.purple_wall_banner === 4, `standing ${names.purple_banner}, on walls ${names.purple_wall_banner}`)
   const box = a.blockAt(new Vec3(x + 5, 20, z)); await walk(a, [x + 2.5, 20, z + 1.5], [x + 4.5, 20, z + 0.5]); const w = box && box.name === 'chest' && await a.openContainer(box).catch(() => null); check('OSB-03', 'starting chest on foot', w && w.containerItems().length > 5, w && w.containerItems().map(i => i.name + ' ' + i.count).join(', ')); if (w) await a.shut()
   let free = 0; for (let i = 3; i <= 7; i++) for (let k = 3; k <= 5; k++) if (a.blockAt(new Vec3(x + i, 20, z + k)).type === 0 && a.blockAt(new Vec3(x + i, 21, z + k)).type === 0 && a.blockAt(new Vec3(x + i, 19, z + k)).boundingBox === 'block') free++; check('OSB-03', 'generator place is flat and free', free === 15, free + ' of 15')
-  const P = l => l.map(([i, y, k]) => [x + i + 0.5, 20 + y, z + k + 0.5]); let s = await walk(a, ...P([[2, 0, 2], [0, 0, 1], [0, 0, 0]])); for (const i of [-1, 0]) { const d = a.blockAt(new Vec3(x + i, 20, z - 2)); if (!d.getProperties().open) { await a.activateBlock(d); await sleep(500) } } const open = [-1, 0].every(i => a.blockAt(new Vec3(x + i, 20, z - 2)).getProperties().open)
+  const P = l => l.map(([i, y, k, m]) => [x + i + 0.5, 20 + y, z + k + 0.5, m]); let s = await walk(a, ...P([[2, 0, 2], [0, 0, 1], [0, 0, 0]])); for (const i of [-1, 0]) { const d = a.blockAt(new Vec3(x + i, 20, z - 2)); if (!d.getProperties().open) { await a.activateBlock(d); await sleep(500) } } const open = [-1, 0].every(i => a.blockAt(new Vec3(x + i, 20, z - 2)).getProperties().open)
   s = await walk(a, ...P([[0, 0, -1], [0, 0, -2], [0, 0, -4]])); check('OSB-03', 'through the door into the hall', open && !/failed/.test(s), `${s}, door open ${open}`)
   s = await walk(a, ...P([[-2, 0, -6], [-4, 0, -6], [-6, 0, -6]])); check('OSB-03', 'from the hall into the tower', !/failed/.test(s), s)
   const up = [[-6, 0.5, -5], [-7, 1.5, -5], [-8, 2.5, -5], [-8, 3.5, -6], [-8, 4.5, -7], [-7, 5.5, -7], [-6, 6.5, -7], [-6, 7.5, -6], [-6, 8, -5], [-8, 8, -5]]
-  s = await walk(a, ...P(up)); check('OSB-03', 'up the tower stairs to the platform', !/failed/.test(s), s); s = await walk(a, ...P([...up.slice(0, -1).reverse(), [-6, 0, -6]])); check('OSB-03', 'and down again', !/failed/.test(s), s)
+  s = await walk(a, ...P(up)); check('OSB-03', 'up the tower stairs to the platform', !/failed/.test(s), s); s = await walk(a, ...P([...up.slice(0, -1).reverse(), [-6, 0, -6, 1]])); check('OSB-03', 'and down again', !/failed/.test(s), s)
   s = await walk(a, ...P([[-4, 0, -6], [-2, 0, -6], [-1, 0, -4], [1, 0.5, -4], [1, 1.5, -5], [1, 2.5, -6], [1, 3.5, -7], [0, 4, -7], [-2, 4, -7]])); check('OSB-03', 'up to the wall walk', !/failed/.test(s), s)
   await cmd(`execute in minecraft:${I} run tp Vesna ${x + 3.5} 20 ${z + 0.5}`); await sleep(500); s = await walk(a, ...P([[3, 0, -1], [4, 0, -2], [4, 0, -5], [4, 0, -9], [4, 0, -10], [0, 0, -10], [-6, 0, -10], [-11, 0, -10], [-11, 0, -5], [-11, 0, 0], [-9, 0, 0]])); check('OSB-03', 'around the castle to the pond', !/failed/.test(s), s)
 
@@ -72,7 +74,7 @@ async function walk (b, ...points) { // on foot: looks at each point and walks, 
   }
   // restart while a player is in the End, then portals
   p.quit(); srv('stop'); srv('start'); const r = await join('Vesna'); await sleep(1200); check('RUN-02', 'still in the End after a restart', await inWorld('Vesna') === 'omness_end' && Math.abs(r.entity.position.y - 101) < 0.6, at(r)); r.chat('/is home'); await sleep(1500)
-  await cmd('gamemode survival Vesna'); const t0 = async (block, k) => { await cmd(`execute in minecraft:${k ? 'omness_' + k : I} run setblock ${Math.floor(r.entity.position.x)} ${Math.floor(r.entity.position.y)} ${Math.floor(r.entity.position.z)} ${block}`); const from = await inWorld('Vesna'); const to = await until(async () => { const v = await inWorld('Vesna'); return v !== from && v }, 12000, 300); await sleep(1500); return `${from} -> ${to} ${at(r)}` }
+  await cmd('gamemode survival Vesna'); const t0 = async (block, k) => { const from = await until(() => inWorld('Vesna'), 5000, 300); await cmd(`execute in minecraft:${k ? 'omness_' + k : I} run setblock ${Math.floor(r.entity.position.x)} ${Math.floor(r.entity.position.y)} ${Math.floor(r.entity.position.z)} ${block}`); const to = await until(async () => { const v = await inWorld('Vesna'); return v !== from && v }, 12000, 300); await sleep(1500); return `${from} -> ${to} ${at(r)}` }
   let u = await t0('nether_portal'); check('RUN-02', 'portal on the island leads to the own Nether platform', /-> omness_nether .* 101\.0/.test(u), u); u = await t0('nether_portal', 'nether'); check('RUN-02', 'portal in the Nether leads home', /-> omness_islands .* 20\.0/.test(u), u); await cmd(`execute in minecraft:${I} run fill ${x - 3} 20 ${z} ${x + 3} 22 ${z + 4} air replace nether_portal`)
   await cmd(`execute in minecraft:${I} run tp Vesna ${x + 5.5} 20 ${z + 4.5}`); await sleep(600); u = await t0('end_portal'); check('RUN-02', 'End portal leads to the own End platform', /-> omness_end .* 101\.0/.test(u), u)
   const dragons = await cmd('execute in minecraft:omness_end if entity @e[type=ender_dragon]'); check('RUN-02', 'no dragon', /failed/i.test(dragons), dragons)

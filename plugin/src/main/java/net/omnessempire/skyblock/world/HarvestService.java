@@ -22,6 +22,7 @@ import net.omnessempire.skyblock.data.IslandState;
 import net.omnessempire.skyblock.data.IslandState.PlotState;
 import net.omnessempire.skyblock.data.IslandState.Tool;
 import net.omnessempire.skyblock.data.Reject;
+import net.omnessempire.skyblock.data.Store;
 import net.omnessempire.skyblock.game.Game;
 import net.omnessempire.skyblock.game.Game.Batch;
 import net.omnessempire.skyblock.game.Perm;
@@ -103,19 +104,16 @@ public final class HarvestService {
             if (pl.store.island(e.getValue().island) == null) continue;
             outstanding++;
             Batch b = new Batch(e.getKey(), e.getValue().player, e.getValue().plants, e.getValue().products, e.getValue().tool);
-            pl.store.change(e.getValue().island, e.getKey(), "harvest", null, t -> Game.harvest(t, pl.cfg, b)).whenComplete((v, x) -> pl.sync(() -> {
-                outstanding--;
-                if (x == null) pl.getLogger().info("Recovered harvest " + e.getKey());
-                else if (!(unwrap(x) instanceof Reject)) pl.getLogger().severe("Harvest " + e.getKey() + " could not be recovered: " + x);
-                tidy();
+            pl.settle(e.getValue().island, e.getKey(), "harvest", null, t -> Game.harvest(t, pl.cfg, b)).whenComplete((v, x) -> pl.sync(() -> {
+                if (x != null) pl.getLogger().severe("Harvest " + e.getKey() + " could not be recovered: " + x);
+                else if (v) pl.getLogger().info("Recovered harvest " + e.getKey());
+                release();
             }));
         }
         pl.transfers.recover(moves, confirmed);
         recovered = true;
         tidy();
     }
-
-    private static Throwable unwrap(Throwable x) { while (x instanceof java.util.concurrent.CompletionException && x.getCause() != null) x = x.getCause(); return x; }
 
     void hold() { outstanding++; }
     void release() { outstanding--; tidy(); }
@@ -218,7 +216,7 @@ public final class HarvestService {
 
     private final Map<String, Long> inFlight = new HashMap<>();
 
-    public void flush() { for (String k : List.copyOf(open.keySet())) flush(k); }
+    public void flush() { for (String k : List.copyOf(open.keySet())) flush(k); sendEvents(); }
 
     private void flush(String key) {
         Pending q = open.remove(key);
@@ -232,7 +230,8 @@ public final class HarvestService {
         lastMessage.put(q.player, Bukkit.getCurrentTick());
         pl.store.change(q.island, q.id, "harvest", q.player, t -> Game.harvest(t, pl.cfg, b)).whenComplete((v, e) -> pl.sync(() -> {
             outstanding--;
-            if (e != null && !(unwrap(e) instanceof Reject)) { failed.add(q); return; }
+            if (e instanceof Store.Unavailable) { failed.add(q); return; }
+            if (e != null && !(e instanceof Reject)) pl.getLogger().severe("Harvest " + q.id + " of " + q.player + " could not be stored: " + q.products);
             q.products.forEach((k, n) -> inFlight.computeIfPresent(q.island + k, (x, o) -> o - n <= 0 ? null : o - n));
             tidy();
             Player p = Bukkit.getPlayer(q.player);
@@ -248,31 +247,33 @@ public final class HarvestService {
     }
 
     public void second() {
-        if (pl.store.available() && !pl.frozen || !failed.isEmpty()) { List<Pending> l = List.copyOf(failed); failed.clear(); l.forEach(this::send); }
+        if (pl.store.available() && !pl.frozen) { List<Pending> l = List.copyOf(failed); failed.clear(); l.forEach(this::send); }
         int now = Bukkit.getCurrentTick();
         for (var e : List.copyOf(open.entrySet())) if (now - lastMessage.getOrDefault(e.getValue().player, -1000) >= pl.cfg.toolActionbar) flush(e.getKey());
         sendEvents();
     }
 
     private void sendEvents() {
-        if (pl.frozen) return;
+        if (pl.frozen || !pl.store.available()) return;
         for (var e : List.copyOf(events.entrySet())) {
             events.remove(e.getKey());
             IslandState s = pl.store.ofPlayer(e.getKey());
-            if (s != null) pl.store.change(s.id, UUID.randomUUID().toString(), "progress", e.getKey(), t -> { e.getValue().forEach((k, n) -> Game.event(t, pl.cfg, e.getKey(), k.split("\\|")[0], k.split("\\|")[1], n)); return null; });
+            if (s != null) pl.settle(s.id, UUID.randomUUID().toString(), "progress", e.getKey(), t -> e.getValue().forEach((k, n) -> Game.event(t, pl.cfg, e.getKey(), k.split("\\|")[0], k.split("\\|")[1], n)));
         }
     }
 
     public void shutdown() {
         sendEvents();
-        for (Pending q : open.values()) failed.add(q);
+        failed.addAll(open.values());
         open.clear();
+        // Anything still open stays in the journal. The next start repeats it, stored operations refuse a second payout.
+        // After a move to another storage that start already uses the new one, so nothing more is written here.
+        boolean ok = outstanding <= 0 && (!pl.frozen || failed.isEmpty());
         List<java.util.concurrent.CompletableFuture<?>> l = new ArrayList<>();
-        for (Pending q : failed) { Batch b = q.batch(); l.add(pl.store.change(q.island, q.id, "harvest", q.player, t -> Game.harvest(t, pl.cfg, b))); }
-        boolean ok = true;
-        for (var f : l) try { f.get(20, java.util.concurrent.TimeUnit.SECONDS); } catch (Exception e) { ok &= unwrap(e.getCause() == null ? e : e.getCause()) instanceof Reject; }
+        if (!pl.frozen) for (Pending q : failed) { Batch b = q.batch(); l.add(pl.store.change(q.island, q.id, "harvest", q.player, t -> Game.harvest(t, pl.cfg, b))); }
+        for (var f : l) try { f.get(20, java.util.concurrent.TimeUnit.SECONDS); } catch (Exception e) { ok &= e.getCause() instanceof Reject; }
         pl.store.flush();
-        try { if (ok && outstanding <= 0 | pl.store.available()) journal.clear(); journal.close(); } catch (IOException e) { pl.getLogger().warning("Journal: " + e.getMessage()); }
+        try { if (ok) journal.clear(); journal.close(); } catch (IOException e) { pl.getLogger().warning("Journal: " + e.getMessage()); }
     }
 
     // ------------------------------------------------------------------ OmniTool item

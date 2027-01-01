@@ -1,0 +1,72 @@
+Intel(R) Xeon(R) Processor @ 2.10GHz x 4 · 16 GB · Linux 6.18.44-fc-v5796 · server heap 2 GB · view 6, simulation 5
+idle, nobody online :: tps 5s,10s,1m,5m,15m: *20.0, *20.0, *20.0, *20.0, *20.0 | mspt min/med/95%/max 10s; 1m: 0.5/0.9/6.2/25.0;  0.5/1.0/10.2/69.1 | rss 1441 MB
+OK  PERF-01 round 1: single island, new chunks :: 4332 ms with menus
+OK  PERF-01 round 1: three islands at once :: 7394, 6891, 7092 ms
+after islands :: tps 5s,10s,1m,5m,15m: 20.0, 20.0, 19.99, 20.0, 20.0 | mspt min/med/95%/max 10s; 1m: 4.6/13.6/35.2/68.0;  0.5/6.0/26.1/297.1 | rss 1691 MB
+OK  PERF-01 round 1: arrival in a new garden :: 8253 ms
+OK  PERF-01 round 1: whole garden :: 24790 ms
+garden built :: tps 5s,10s,1m,5m,15m: *20.0, 20.0, 19.99, 20.0, 20.0 | mspt min/med/95%/max 10s; 1m: 2.3/7.3/11.4/28.5;  0.5/7.5/24.4/297.1 | rss 1743 MB
+OK  PERF-01 round 2: single island, new chunks :: 2611 ms with menus
+OK  PERF-01 round 2: three islands at once :: 2610, 3012, 2813 ms
+after islands :: tps 5s,10s,1m,5m,15m: 20.0, *20.0, 19.98, 20.0, 20.0 | mspt min/med/95%/max 10s; 1m: 1.4/9.3/18.3/54.7;  0.5/8.5/24.4/297.1 | rss 1848 MB
+OK  PERF-01 round 2: arrival in a new garden :: 8121 ms
+OK  PERF-01 round 2: whole garden :: 23792 ms
+garden built :: tps 5s,10s,1m,5m,15m: 20.0, 20.0, 20.0, 20.0, 20.0 | mspt min/med/95%/max 10s; 1m: 2.3/6.9/9.9/27.1;  1.4/7.7/16.5/143.6 | rss 1866 MB
+OK  PERF-01 round 3: single island, new chunks :: 2626 ms with menus
+OK  PERF-01 round 3: three islands at once :: 2721, 2721, 3119 ms
+after islands :: tps 5s,10s,1m,5m,15m: 20.0, *20.0, *20.0, 20.0, 20.0 | mspt min/med/95%/max 10s; 1m: 1.7/8.2/13.7/51.0;  1.4/7.6/15.1/54.7 | rss 1934 MB
+OK  PERF-01 round 3: arrival in a new garden :: 8122 ms
+OK  PERF-01 round 3: whole garden :: 23794 ms
+garden built :: tps 5s,10s,1m,5m,15m: 20.0, 20.0, 20.0, 20.0, 20.0 | mspt min/med/95%/max 10s; 1m: 2.7/7.1/10.6/26.7;  1.7/7.6/13.6/51.0 | rss 1943 MB
+OK  PERF-02 single farm 100 x 100, run 1 :: 3714 ms
+OK  PERF-02 single farm 100 x 100, run 2 :: 3614 ms
+OK  PERF-02 single farm 100 x 100, run 3 :: 3614 ms
+single farms :: tps 5s,10s,1m,5m,15m: 20.0, *20.0, *20.0, 20.0, 20.0 | mspt min/med/95%/max 10s; 1m: 1.1/2.0/5.4/15.7;  1.1/6.3/12.1/51.0 | rss 1947 MB
+menu during the build opened in 101 ms: true
+OK  PERF-02 seven farms in one queue, run 1 :: orders sent in 18682 ms, from own order to finish {"A1":"17.8 s","C1":"15.0 s","A2":"12.1 s","C2":"9.3 s","B3":"7.1 s","A3":"7.8 s","C3":"8.4 s"}, harvest answers 9
+seven farms :: tps 5s,10s,1m,5m,15m: 20.0, 20.0, 20.0, 20.0, 20.0 | mspt min/med/95%/max 10s; 1m: 1.3/3.0/5.3/16.1;  1.1/2.7/8.2/35.3 | rss 1948 MB
+menu during the build opened in 100 ms: true
+OK  PERF-02 seven farms in one queue, run 2 :: orders sent in 12054 ms, from own order to finish {"A1":"10.5 s","C1":"8.8 s","A2":"7.2 s","C2":"9.2 s","B3":"11.3 s","A3":"13.0 s","C3":"14.7 s"}, harvest answers 9
+seven farms :: tps 5s,10s,1m,5m,15m: 20.0, *20.0, *20.0, 20.0, 20.0 | mspt min/med/95%/max 10s; 1m: 1.4/2.3/3.8/5.2;  1.1/2.3/4.6/23.5 | rss 1949 MB
+menu during the build opened in 100 ms: true
+OK  PERF-02 seven farms in one queue, run 3 :: orders sent in 12059 ms, from own order to finish {"A1":"10.5 s","C1":"8.8 s","A2":"7.3 s","C2":"9.3 s","B3":"11.3 s","A3":"13.0 s","C3":"14.7 s"}, harvest answers 9
+seven farms :: tps 5s,10s,1m,5m,15m: 20.0, 20.0, *20.0, 20.0, 20.0 | mspt min/med/95%/max 10s; 1m: 1.4/2.2/3.6/5.2;  1.3/2.1/4.1/23.5 | rss 1957 MB
+OK  PERF-02 eight active farms, nothing reserved :: Otok
+| Vlasnik: R0P0
+| ID: f296d985-555e-4e9b-8209-a52c8fbaeb62
+| Članovi: 1
+| Stanje: READY
+| Vrt: READY
+| Svijet: omness_islands
+| Položaj: 0 20 0
+| Površina: 65 × 65
+| Novčići: 991.600
+| Rezervirano: 0
+| Ukupno XP: 90.004
+| Dostupno XP: 87.134
+| Bodovi: 0
+| Spawneri: 0
+| Parcela A1: ACTIVE, carrot
+| Parcela B1: ACTIVE, wheat
+| Parcela C1: ACTIVE, carrot
+| Parcela A2: ACTIVE, carrot
+| Parcela C2: ACTIVE, carrot
+| Parcela A3: ACTIVE, carrot
+| Parcela B3: ACTIVE, carrot
+| Parcela C3: ACTIVE, carrot
+OmnessSkyBlock
+| Inačica: 1.0.0
+| Baza: sqlite
+| Stanje: u redu
+| Otoci: 12
+| Aktivni poslovi: 0
+| Neuspjeli: 0
+| Najduži korak: 51 ms
+| Najviše blokova u ticku: 2.000
+| Najviše chunkova: 7
+| Naredbe: validate, reload, inspect, jobs, retry, repair, stock, coins, farming-xp, mission, schematic, backup, migrate, audit, bypass
+OK  PERF-01 queue empty
+idle after work :: tps 5s,10s,1m,5m,15m: *20.0, *20.0, *20.0, 20.0, 20.0 | mspt min/med/95%/max 10s; 1m: 1.2/1.6/1.9/7.2;  1.2/1.9/3.8/23.5 | rss 1958 MB
+OK  MSG-01 text style in every opened window :: 114 windows 
+
+21/21 passed

@@ -17,6 +17,8 @@ public final class Migration {
         for (Table t : Table.values()) if (!to.select(t, "LIMIT 1").isEmpty()) throw new SQLException("Target is not empty: " + t.sql());
         Map<String, Integer> counts = new LinkedHashMap<>();
         try {
+            // Older versions stored the check after a crash under ids that MySQL refuses. Nobody asks for them again. The rollback below keeps the source as it was.
+            from.run("DELETE FROM osb_operations WHERE LENGTH(id) > 64", List.of());
             for (Table t : Table.values()) {
                 List<List<Object>> batch = new ArrayList<>();
                 for (Object[] r : from.select(t, "")) {

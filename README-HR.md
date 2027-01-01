@@ -13,6 +13,8 @@ Ako želiš drugu visinu ili razmak otoka, promijeni `worlds` u `config.yml` pri
 
 Igrač na otok dolazi na Y=20, a vrt je na Y=100. Nijedan predložak ne sadrži bedrock.
 
+Za do 8 igrača dovoljne su 2 GB memorije. Za 12 i više daj serveru barem 4 GB (`-Xms4G -Xmx4G`) i ostavi još oko 1 GB slobodno. S premalo memorije igra povremeno stane na pola sekunde. Mjereno je uz `view-distance=6`, a veća vidljivost traži više.
+
 ## Naredbe igrača
 
 | Naredba | Što radi |
@@ -118,6 +120,14 @@ Obrnuti smjer je isti, uz `sqlite`. Stara datoteka `data/omness.db` mora se prij
 5. Pokreni server, upiši `/osb inspect <igrač>` i provjeri vrt.
 
 Bazu i svjetove uvijek vraćaj zajedno.
+
+## Kad baza nije dostupna
+
+Kupnje, uplate, berba i novi otoci tada se odbijaju uz poruku, a ništa se ne mijenja. Zaštita otoka i vrta i dalje vrijedi. `/osb` prikazuje stanje, a plugin svakih 5 sekundi provjerava radi li baza opet.
+
+- Započeta gradnja i već predani predmeti čekaju i spremaju se jednom kad se baza vrati. Padne li u međuvremenu i server, to se dogodi pri sljedećem pokretanju.
+- Ako je baza spremila promjenu, a njezin se odgovor izgubio, igrač prvo vidi poruku o grešci. Potvrda stiže čim baza opet radi, a naručena gradnja tada počinje sama. Uplata preko Vaulta u tom se slučaju poništava i novac se ne uzima.
+- Nakon pada servera Minecraft vraća svijet na zadnje spremanje. Biljke ubrane poslije toga opet su zrele, a urod ostaje u zalihama.
 
 ## Izgradnja
 

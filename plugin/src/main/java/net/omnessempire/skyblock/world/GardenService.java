@@ -190,15 +190,14 @@ public final class GardenService {
                 task.paste(world(), t[0], x, y, z, false, 0, true, f, near);
                 task.paste(world(), t[1], x, y, z, false, 0, true, null, null);
                 task.paste(world(), t[2], x - 50, y, z - 154, false, 0, true, null, null).stage();
-                task.then(() -> pl.store.change(s.id, j.id() + ":starter", "garden-starter", null, tx -> {
+                task.store(() -> pl.settle(s.id, j.id() + ":starter", "garden-starter", null, tx -> {
                     tx.s.garden = "STARTER";
                     tx.s.plots.put(GardenGrid.STARTER, new Plot(PlotState.ACTIVE, crop, null, 1, null));
-                    return tx.s;
-                }).thenAccept(n -> pl.sync(() -> opened(n))));
+                }).thenAccept(n -> pl.sync(() -> opened(pl.store.island(s.id)))));
             }
             task.paste(world(), t[0], x, y, z, false, 0, true, f, (cx, cz) -> near.rank(cx, cz) >= 0 && starter ? -1 : Math.hypot(cx * 16 + 8 - x, cz * 16 + 8 - z));
             if (check) task.paste(world(), t[1], x, y, z, true, 17, true, null, null);
-            task.then(() -> pl.store.change(s.id, j.id() + ":ready:" + (check ? UUID.randomUUID() : ""), "garden-ready", null, tx -> { tx.s.garden = "READY"; tx.job(j.with(checked(check, task.changes))); return tx.s; }));
+            task.store(() -> pl.settle(s.id, check ? "check:" + UUID.randomUUID() : j.id() + ":ready:", "garden-ready", null, tx -> { tx.s.garden = "READY"; tx.job(j.with(checked(check, task.changes))); }));
             pl.jobs.submit(task);
             task.done().whenComplete((v, x2) -> pl.sync(() -> {
                 if (x2 != null) gardenFailed(s, j, x2);
@@ -249,7 +248,7 @@ public final class GardenService {
             if (e != null) { cancelFarm(j, e, actor); return; }
             Jobs.Task task = pl.jobs.create(j.id(), j.island(), "FARM");
             task.paste(world(), t, x, y, z, true, FARM_TOP, true, null, null);
-            task.then(() -> pl.store.change(j.island(), j.id() + ":done", "build-done", actor, tx -> { Game.finishBuild(tx, j); return tx.s; }));
+            task.store(() -> pl.settle(j.island(), j.id() + ":done", "build-done", actor, tx -> Game.finishBuild(tx, j)));
             pl.jobs.submit(task);
             task.done().whenComplete((v, x2) -> pl.sync(() -> {
                 if (x2 != null) { cancelFarm(j, x2, actor); return; }
@@ -289,7 +288,7 @@ public final class GardenService {
             if (e != null) { recovery(j, e); return; }
             Jobs.Task task = pl.jobs.create(j.id() + ":undo", j.island(), "FARM");
             if (t != null) task.paste(world(), t, ox(s) + GardenGrid.minX(j.target()), pl.worlds.ground, oz(s) + GardenGrid.minZ(j.target()), true, FARM_TOP, true, null, null);
-            task.then(() -> pl.store.change(j.island(), j.id() + ":cancel", "build-cancel", null, tx -> { Game.cancelBuild(tx, j); return null; }));
+            task.store(() -> pl.settle(j.island(), j.id() + ":cancel", "build-cancel", null, tx -> Game.cancelBuild(tx, j)));
             pl.jobs.submit(task);
             task.done().whenComplete((v, x) -> pl.sync(() -> {
                 if (x != null) { recovery(j, x); return; }
@@ -305,7 +304,7 @@ public final class GardenService {
 
     private void recovery(Job j, Throwable e) {
         pl.getLogger().log(java.util.logging.Level.SEVERE, "Plot " + j.target() + " of island " + j.island() + " needs recovery. Use /osb retry " + j.id(), e);
-        pl.store.change(j.island(), "recovery:" + UUID.randomUUID(), "recovery", null, t -> { Plot p = t.s.plot(j.target()); if (j.id().equals(p.job())) t.s.plots.put(j.target(), new Plot(PlotState.RECOVERY, p.crop(), p.previous(), p.revision(), p.job())); return null; });
+        pl.settle(j.island(), "recovery:" + UUID.randomUUID(), "recovery", null, t -> { Plot p = t.s.plot(j.target()); if (j.id().equals(p.job())) t.s.plots.put(j.target(), new Plot(PlotState.RECOVERY, p.crop(), p.previous(), p.revision(), p.job())); });
     }
 
     // ------------------------------------------------------------------ cottages
@@ -329,12 +328,12 @@ public final class GardenService {
         if (check) task.later();
         try { task.then(() -> { moveFromCottage(s); return CompletableFuture.completedFuture(null); }).paste(world(), load("garden/cottages/" + (check ? s.skin : j.target())), ox(s), pl.worlds.ground, oz(s), true, 17, true, null, null); }
         catch (Reject e) { pl.getLogger().severe("Cottage template " + j.target() + " cannot be used"); return; }
-        task.then(() -> pl.store.job(j.with(checked(check, task.changes))));
+        task.store(() -> pl.insist(() -> pl.store.job(j.with(checked(check, task.changes)))));
         pl.jobs.submit(task);
         task.done().whenComplete((v, e) -> pl.sync(() -> {
             if (e == null) { if (!check) for (Player p : pl.members(pl.store.island(j.island()))) { pl.say(p, "garden.skin-changed", "skin", "skin-" + j.target()); pl.sound(p, true); } return; }
             pl.getLogger().log(java.util.logging.Level.WARNING, "Cottage change " + j.id() + " is rolled back", e);
-            pl.store.change(j.island(), j.id() + ":undo", "skin-undo", null, t -> { t.s.skin = j.detail(); t.job(j.with("CANCELLED")); return null; }).thenAccept(v2 -> pl.sync(() -> {
+            pl.settle(j.island(), j.id() + ":undo", "skin-undo", null, t -> { t.s.skin = j.detail(); t.job(j.with("CANCELLED")); }).thenAccept(v2 -> pl.sync(() -> {
                 Jobs.Task undo = pl.jobs.create(j.id() + ":undo", j.island(), "SKIN");
                 undo.paste(world(), load("garden/cottages/" + j.detail()), ox(s), pl.worlds.ground, oz(s), true, 17, true, null, null);
                 pl.jobs.submit(undo);

@@ -15,7 +15,7 @@ OK  RUN-01 new player sees the choice of five islands
 11 red_concrete: Odustani | Bez promjene
 13 stone_bricks: Dvorac OmnessEmpire | Travnati otok | Informacije | | Građevine: dvorac i kula | | Priroda: hrast i jezerce | Početna škrinja | | Kanta lave: 1 | | Kanta vode: 2 | | Mladica hrasta: 2 | | Zemlja: 8 | | Hrastov trupac: 4 | | Kruh: 8 | | Baklja: 8 | | Drveni kramp: 1 | Potvrdi zelenim gumbom
 15 lime_concrete: Potvrdi | Vrijedi odmah
-OK  SCHEM-02 island is announced :: 2110 ms
+OK  SCHEM-02 island is announced :: 2543 ms
 OK  Y20 player stands at Y=20 on arrival :: 0.5,20,2.5
 OK  Y20 client sees Y=20 :: (0.5, 20, 2.5)
 OK  SCHEM-02 ground below is solid :: gravel
@@ -52,7 +52,7 @@ OK  GUI-01 English main menu
 OmnessSkyBlock | Dom je postavljen ovdje
 Otok
 | Vlasnik: Ana
-| ID: a5ae7f5e-d775-4f9e-985a-23216a27d647
+| ID: 10bd4612-043e-4450-ac2b-c0c9dd0c6e92
 | Članovi: 1
 | Stanje: READY
 | Vrt: NONE

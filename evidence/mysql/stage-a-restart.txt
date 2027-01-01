@@ -1,0 +1,21 @@
+OK  RUN-01 player is back on the island after a restart :: 0.5,20,2.5
+Otok
+| Vlasnik: Ana
+| ID: 70b92ee4-0fc5-4e27-840a-be72ac01fe22
+| Članovi: 1
+| Stanje: READY
+| Vrt: NONE
+| Svijet: omness_islands
+| Položaj: 0 20 0
+| Površina: 65 × 65
+| Novčići: 0
+| Rezervirano: 0
+| Ukupno XP: 0
+| Dostupno XP: 0
+| Bodovi: 0
+| Spawneri: 0
+OK  RUN-01 island survived the restart
+OK  RUN-01 a second island is refused
+OK  RUN-01 home still works
+
+4/4 passed

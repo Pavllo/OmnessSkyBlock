@@ -1,6 +1,6 @@
-Zadatak: OSB-01 dovršiti plugin i sve poslati na GitHub. OSB-03 novi Default otok.
-Gotovo: Kod, novi dvorac, dist, upute, izvješće. Poslano uz ovaj commit.
-Preostalo: Pregled u službenom klijentu, popis je u TEST-REPORT.md.
-Testovi: 51 JUnit prošlo, 414 provjera u igri prošlo, brzina 21, dulji rad 8.
+Zadatak: OSB-05 siguran oporavak kad baza padne, igra i na MySQL-u, skripte i na Linuxu, uzrok zastoja od 0,4 s.
+Gotovo: Sve, novi JAR je u `dist/`. OSB-01 do OSB-04 su na main.
+Preostalo: Spajanje PR-a i pregled u službenom klijentu.
+Testovi: JUnit 62/62, igra sa SQLiteom 445/445, s MySQL-om 150/150. Mjerenje s 20 igrača 13/13.
 Blokada: Nema.
-Sljedeće: Čekati dojam vlasnika. Nerazjašnjen je rijedak zastoj od 0,4 s.
+Sljedeće: Čekati dojam vlasnika.

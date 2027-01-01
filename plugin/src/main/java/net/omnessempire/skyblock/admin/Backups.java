@@ -21,6 +21,8 @@ import org.bukkit.World;
 public final class Backups {
     private final OmnessSkyBlock pl;
     private boolean running;
+    /** Data already moved to the other backend. Nothing may change here before the restart. */
+    private volatile boolean migrated;
     public Backups(OmnessSkyBlock pl) { this.pl = pl; }
 
     /** Freezes, saves and copies. The returned future ends on the main thread with the folder. */
@@ -52,7 +54,7 @@ public final class Backups {
         }).whenComplete((v, e) -> pl.sync(() -> {
             for (int i = 0; i < worlds.size(); i++) worlds.get(i).setAutoSave(auto.get(i));
             running = false;
-            if (!stayFrozen || e != null) pl.frozen = false;
+            if (!stayFrozen || e != null) pl.frozen = migrated;
             if (e != null) r.completeExceptionally(e); else r.complete(v);
         }));
         return r;
@@ -75,11 +77,12 @@ public final class Backups {
 
     /** Check, backup, copy, comparison of every row. Changes stay frozen until the restart with the new storage type. */
     public CompletableFuture<Map<String, Integer>> migrate(String target) {
+        if (migrated) return CompletableFuture.failedFuture(new net.omnessempire.skyblock.data.Reject("maintenance"));
         return check(target).thenCompose(v -> {
             CompletableFuture<Path> b = new CompletableFuture<>();
             pl.sync(() -> backup(true).whenComplete((p, e) -> { if (e != null) b.completeExceptionally(e); else b.complete(p); }));
             return b;
         }).thenCompose(p -> pl.store.withDatabase(db -> { Database to = pl.database(target); try { return Migration.copy(db, to, () -> { }); } finally { to.close(); } }))
-          .whenComplete((v, e) -> { if (e != null) pl.sync(() -> pl.frozen = false); });
+          .whenComplete((v, e) -> { if (e == null) migrated = true; else pl.sync(() -> pl.frozen = migrated); });
     }
 }

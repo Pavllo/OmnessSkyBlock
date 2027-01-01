@@ -1,0 +1,68 @@
+probe 19 x 30 x 17, offset -9,-17,-8
+*************************************************************************************
+You are running the latest build for your Minecraft version (1.21.11)
+However, you are 6 release(s) behind the latest stable release (26.3)!
+It is recommended that you update as soon as possible
+https://papermc.io/downloads/paper
+*************************************************************************************
+OmnessSkyBlock | Konfiguracija je učitana | Misije: 14
+OK  SCHEM-02 default at 0,0 equals the file built 40 blocks per tick :: 0 of 79233 
+OK  TER-03 sand at 512,0 equals the file built 40 blocks per tick :: 0 of 57624 
+OK  TER-02 ice at 512,512 equals the file built 40 blocks per tick :: 0 of 72030 
+OK  SCHEM-02 bedrock at 0,512 equals the file built 40 blocks per tick :: 0 of 60025 
+OK  SCHEM-02 nether at -512,512 equals the file built 40 blocks per tick :: 0 of 76832 
+OK  TER-02 ice at -512,0 equals the file built 40 blocks per tick :: 0 of 72030 
+OK  TER-03 sand at -512,-512 equals the file built 40 blocks per tick :: 0 of 57624 
+OK  TER-03 no falling blocks or dropped items built 40 blocks per tick :: falling_block 0, item 0
+OK  SCHEM-02 default at 0,0 equals the file after a restart :: 0 of 79233 
+OK  TER-03 sand at 512,0 equals the file after a restart :: 0 of 57624 
+OK  TER-02 ice at 512,512 equals the file after a restart :: 0 of 72030 
+OK  SCHEM-02 bedrock at 0,512 equals the file after a restart :: 0 of 60025 
+OK  SCHEM-02 nether at -512,512 equals the file after a restart :: 0 of 76832 
+OK  TER-02 ice at -512,0 equals the file after a restart :: 0 of 72030 
+OK  TER-03 sand at -512,-512 equals the file after a restart :: 0 of 57624 
+OK  TER-03 no falling blocks or dropped items after a restart :: falling_block 0, item 0
+OK  TER-05 wheat picked while the rest of the garden was building :: building true, young 12 of 12
+OK  TER-05 garden finished
+OK  TER-05 later parts did not restore the ripe start :: 12
+T0 kicked {"type":"string","value":"Server closed"}
+OK  TER-05 same after a restart :: 12
+OK  TER-03 kelp built 200 blocks per tick :: 33129 ms
+OK  TER-03 kelp pool, glass and water equal the file after building :: 0 of 135252 
+OK  TER-03 nothing fell or was dropped in the garden after building :: falling_block 0, item 0
+T0 kicked {"type":"string","value":"Server closed"}
+OK  TER-03 kelp pool, glass and water equal the file after a restart :: 0 of 135252 
+OK  TER-03 nothing fell or was dropped in the garden after a restart :: falling_block 0, item 0
+OK  NPC-01 four gardeners after a restart :: 4
+OK  NPC-01 four gardeners after the chunks were left and loaded again :: 4
+# Potvrda (27)
+11 red_concrete: Odustani | Bez promjene
+13 wheat: Prodaja | Iz zaliha otoka | Informacije | | Roba: 64 pšenica | | Zarada: 192 novčića | Potvrdi zelenim gumbom
+15 lime_concrete: Potvrdi | Vrijedi odmah
+OK  MSG-02 sale message equals the change of the balance :: 98500 -> 98692 :: 
+Prodaja dovršena
+| Plaćeno: −64 pšenice
+| Dobiveno: +192 novčića
+
+OK  MSG-02 account prepared for a refusal :: 200
+OK  MSG-02 refused purchase names the missing amount and takes nothing :: OmnessSkyBlock | Nedostaje 800 novčića
+OK  MSG-02 upgrade message equals the change of the balance :: 2200 -> 1200 :: 
+Nadogradnja kupljena
+| Naziv: Površina otoka
+| Razina: 1
+| Plaćeno: −1.000 novčića
+
+# Povijest (54)
+0 red_dye: −1.000 novčića | Trošak | | Razlog: Nadogradnja | | Igrač: T0 | | Prije: 0 h 0 min
+1 lime_dye: +2.000 novčića | Uplata | | Razlog: Administrator | | Igrač: sustav | | Prije: 0 h 0 min
+2 red_dye: −98.492 novčića | Trošak | | Razlog: Administrator | | Igrač: sustav | | Prije: 0 h 0 min
+3 lime_dye: +192 novčića | Uplata | | Razlog: Prodaja | | Igrač: T0 | | Prije: 0 h 0 min
+4 red_dye: −1.500 novčića | Trošak | | Razlog: Gradnja farme | | Igrač: T0 | | Prije: 0 h 0 min
+5 lime_dye: +100.000 novčića | Uplata | | Razlog: Administrator | | Igrač: sustav | | Prije: 0 h 1 min
+45 arrow: Natrag
+49 barrier: Zatvori
+53 book: Pomoć
+OK  MSG-02 the ledger shows the same amounts
+OK  MSG-01 text style in every opened window :: 29 windows 
+
+33/33 passed

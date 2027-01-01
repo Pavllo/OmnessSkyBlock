@@ -17,7 +17,7 @@ OK  NPC-01 Branko: mara opens the right menu, no trading, cannot be hurt or push
 OK  NPC-01 Branko: vid opens the right menu, no trading, cannot be hurt or pushed :: # Napredak vrta (27) health 20.0f moved 0.00
 OK  NPC-01 Branko: luka opens the right menu, no trading, cannot be hurt or pushed :: # Karta vrta (54) health 20.0f moved 0.00
 OK  NPC-01 Branko: iva opens the right menu, no trading, cannot be hurt or pushed :: # Izgled kućice (27) health 20.0f moved 0.00
-OK  NPC-01 a lead does not attach :: 1550 characters of data
+OK  NPC-01 a lead does not attach :: 1543 characters of data
 OK  TOOL-01 right click picks berries with the tool and by hand, the bush stays :: 0 -> 2 -> 4
 OK  TOOL-01 no berries on the ground :: Test failed
 OK  TOOL-02 both hands and both buttons on one plant give one yield :: 0 -> 2, held diamond_hoe: Ubrano +2 mrkva
@@ -28,9 +28,8 @@ OK  TOOL-03 the tool changes nothing on a stall :: 0 -> 0 of 486
 OK  TOOL-03 a click on a far chunk that is not loaded loads and gives nothing :: loaded before false
 OK  TOOL-04 full inventory: no tool, nothing lost or dropped, a message :: OmnessSkyBlock | Nema mjesta u inventaru
 OK  TOOL-04 one free place is enough :: OmnessSkyBlock | OmniTool je u inventaru, prijašnja kopija više ne vrijedi
-OK  MSG-02 quick swings: at most one message a second, their sum is the stock change, chat stays empty :: 42 plants in 4686 ms, 6 messages, sum 84, stock 0 -> 84
+OK  MSG-02 quick swings: at most one message a second, their sum is the stock change, chat stays empty :: 42 plants in 4637 ms, 6 messages, sum 84, stock 0 -> 84
 OK  SKIN-01 a player inside is moved to the safe arrival place :: (0.5, 101, 14.5)
-Stranac error write EPIPE
 OK  SKIN-01 server killed during the change to classic, and once more right after the repair: whole cottage, four gardeners :: job seen true, after the first start true, after the second true, 0 blocks differ
 OK  SKIN-01 server killed during the change to harvest, and once more right after the repair: whole cottage, four gardeners :: job seen true, after the first start true, after the second true, 0 blocks differ
 server problems:

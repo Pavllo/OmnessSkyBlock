@@ -1,7 +1,7 @@
 OK  MIG-01 island
 Otok
 | Vlasnik: Vesna
-| ID: 9e6d980a-cc61-46ac-b65b-de6d6152ffef
+| ID: c8646e3e-085c-4de6-9ea1-84d1a8d59068
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -27,9 +27,11 @@ Migracija dovršena
 | Postavi: storage.type: mysql
 | Zatim: ponovno pokreni server
 OK  MIG-01 changes stay closed until the restart :: OmnessSkyBlock | Održavanje je u tijeku, pokušaj malo poslije
+OK  MIG-01 a second run after success is refused and changes stay closed :: OmnessSkyBlock | Migracija je pokrenuta, promjene su zamrznute
+OmnessSkyBlock | Održavanje je u tijeku, pokušaj malo poslije / OmnessSkyBlock | Održavanje je u tijeku, pokušaj malo poslije
 OK  MIG-01 same island on MySQL :: Otok
 | Vlasnik: Vesna
-| ID: 9e6d980a-cc61-46ac-b65b-de6d6152ffef
+| ID: c8646e3e-085c-4de6-9ea1-84d1a8d59068
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -47,17 +49,18 @@ OK  MIG-01 same island on MySQL :: Otok
 OK  MIG-01 non-empty target refused :: | Razlog: Target is not empty: osb_islands
 OmnessSkyBlock | Sigurnosna kopija je pokrenuta, promjene su zamrznute
 A manual (plugin-induced) save has been detected while server is configured to auto-save. This may affect performance.
-OmnessSkyBlock | Sigurnosna kopija je spremna: backups/20270101-052542
+OmnessSkyBlock | Sigurnosna kopija je spremna: backups/20270101-192736
 OK  REC-02 backup made while MySQL is in use :: config.yml data.db farme.yml garden.yml menus.yml misije narudzbe.yml omnitool.yml poruke.yml worlds worth.yml
 OK  DB-03 five purchases without MySQL are each refused with a message :: [["confirmed","OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno"],["confirmed","OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno"],["confirmed","OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno"],["confirmed","OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno"],["confirmed","OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno"]]
 OK  DB-03 no parallel SQLite
-OK  DB-03 works again after MySQL returns :: Dodano igraču
+OK  DB-03 works again after MySQL returns :: [OmnessSkyBlock] Storage works again
+Dodano igraču
 | Igrač: Vesna
 | Iznos: +5 novčića
-| Zapis: admin:b9176dd8-5cc3-4e07-a850-42b31d966d8a
+| Zapis: admin:11055601-6980-42e5-96d1-e55497150a7c
 OK  DB-03 one outcome for the interrupted purchase :: Otok
 | Vlasnik: Vesna
-| ID: 9e6d980a-cc61-46ac-b65b-de6d6152ffef
+| ID: c8646e3e-085c-4de6-9ea1-84d1a8d59068
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -82,7 +85,7 @@ Migracija dovršena
 | Zatim: ponovno pokreni server
 OK  MIG-01 same island on the new SQLite :: Otok
 | Vlasnik: Vesna
-| ID: 9e6d980a-cc61-46ac-b65b-de6d6152ffef
+| ID: c8646e3e-085c-4de6-9ea1-84d1a8d59068
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -99,13 +102,13 @@ OK  MIG-01 same island on the new SQLite :: Otok
 | Parcela B3: ACTIVE, potato
 OmnessSkyBlock | Sigurnosna kopija je pokrenuta, promjene su zamrznute
 A manual (plugin-induced) save has been detected while server is configured to auto-save. This may affect performance.
-OmnessSkyBlock | Sigurnosna kopija je spremna: backups/20270101-052634
+OmnessSkyBlock | Sigurnosna kopija je spremna: backups/20270101-192836
 OK  REC-02 backup folder has data, worlds and configuration :: config.yml data.db farme.yml garden.yml menus.yml misije narudzbe.yml omnitool.yml poruke.yml worlds worth.yml
 omness_garden
 omness_islands
 OK  REC-02 SQLite backup: restored server shows the state of the backup :: Otok
 | Vlasnik: Vesna
-| ID: 9e6d980a-cc61-46ac-b65b-de6d6152ffef
+| ID: c8646e3e-085c-4de6-9ea1-84d1a8d59068
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -125,7 +128,7 @@ OK  REC-02 SQLite backup: plot B3 matches its crop in the world :: 0 of 130000
 Vesna kicked {"type":"string","value":"Server closed"}
 OK  REC-02 MySQL backup: restored server shows the state of the backup :: Otok
 | Vlasnik: Vesna
-| ID: 9e6d980a-cc61-46ac-b65b-de6d6152ffef
+| ID: c8646e3e-085c-4de6-9ea1-84d1a8d59068
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -144,4 +147,4 @@ OK  REC-02 MySQL backup: player returns to the island :: (0.5, 20, 2.5)
 OK  REC-02 MySQL backup: plot B3 matches its crop in the world :: 0 of 130000 
 OK  MSG-01 text style in every opened window :: 19 windows 
 
-21/21 passed
+22/22 passed

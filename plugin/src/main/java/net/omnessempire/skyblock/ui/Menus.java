@@ -204,7 +204,7 @@ public final class Menus implements Listener {
             if (!pl.cfg.on("team-chat") || !pl.cfg.on("teams")) throw new Reject("chat-off");
             pl.own(p.getUniqueId());
             PlayerRow r = pl.store.player(p.getUniqueId());
-            pl.store.savePlayer(new PlayerRow(p.getUniqueId(), p.getName(), r.lang(), !r.teamChat(), r.track())).whenComplete((v, e) -> pl.sync(() -> { if (e != null) pl.fail(p, e); else pl.say(p, r.teamChat() ? "members.chat-public" : "members.chat-team"); }));
+            pl.savePlayer(new PlayerRow(p.getUniqueId(), p.getName(), r.lang(), !r.teamChat(), r.track())).whenComplete((v, e) -> pl.sync(() -> { if (e != null) pl.fail(p, e); else pl.say(p, r.teamChat() ? "members.chat-public" : "members.chat-team"); }));
         } catch (Reject e) { pl.fail(p, e); }
     }
 
@@ -213,7 +213,7 @@ public final class Menus implements Listener {
         if (!pl.ready) { pl.fail(p, new Reject("storage")); return; }
         PlayerRow r = pl.store.player(p.getUniqueId());
         String n = lang != null ? lang : pl.lang(p).equals("hr") ? "en" : "hr";
-        pl.store.savePlayer(new PlayerRow(p.getUniqueId(), p.getName(), n, r.teamChat(), r.track())).whenComplete((v, e) -> pl.sync(() -> { if (e != null) { pl.fail(p, e); return; } pl.say(p, "language", "language", "lang-" + n); pl.harvest.checkTools(p); then.run(); }));
+        pl.savePlayer(new PlayerRow(p.getUniqueId(), p.getName(), n, r.teamChat(), r.track())).whenComplete((v, e) -> pl.sync(() -> { if (e != null) { pl.fail(p, e); return; } pl.say(p, "language", "language", "lang-" + n); pl.harvest.checkTools(p); then.run(); }));
     }
 
     /** Progress of the followed mission, at most about once a second. */
@@ -555,7 +555,7 @@ public final class Menus implements Listener {
                 pl.sound(p, true); again.run();
             }));
             boolean on = id.equals(pl.store.player(p.getUniqueId()).track());
-            put(m, "track", c -> { PlayerRow r = pl.store.player(p.getUniqueId()); pl.store.savePlayer(new PlayerRow(p.getUniqueId(), p.getName(), r.lang(), r.teamChat(), on ? null : id)).whenComplete((a, e) -> pl.sync(() -> { if (e != null) pl.fail(p, e); else again.run(); })); }, "state", on ? "state-on" : "state-off");
+            put(m, "track", c -> { PlayerRow r = pl.store.player(p.getUniqueId()); pl.savePlayer(new PlayerRow(p.getUniqueId(), p.getName(), r.lang(), r.teamChat(), on ? null : id)).whenComplete((a, e) -> pl.sync(() -> { if (e != null) pl.fail(p, e); else again.run(); })); }, "state", on ? "state-on" : "state-off");
             nav(m, back);
             open(m);
         });
