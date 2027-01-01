@@ -12,6 +12,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import java.util.logging.Level;
 import net.kyori.adventure.text.Component;
 import net.omnessempire.skyblock.admin.Backups;
@@ -141,6 +142,7 @@ public final class OmnessSkyBlock extends JavaPlugin {
     private void opened(Store s) {
         store = s;
         s.onFailure = e -> getLogger().log(Level.SEVERE, "Storage operation failed", e);
+        s.onRecovery = () -> getLogger().info("Storage works again");
         s.observer = (before, after, actor) -> {
             List<Settings.Mission> done = actor == null ? List.of() : Game.newlyReady(before, after, cfg, actor, System.currentTimeMillis());
             boolean left = before != null && !before.members.keySet().equals(after.members.keySet()), perms = before != null && (!before.perms.equals(after.perms) || !before.owner.equals(after.owner));
@@ -153,8 +155,8 @@ public final class OmnessSkyBlock extends JavaPlugin {
         storageTries = 0;
         ready = true;
         harvest.recover();
-        CompletableFuture<?> first = cleanStart ? s.settlePlacedJobs() : CompletableFuture.completedFuture(null);
-        first.thenCompose(v -> s.jobs("RESERVED", "PLACED")).whenComplete((l, e) -> sync(() -> {
+        CompletableFuture<?> first = cleanStart ? insist(s::settlePlacedJobs) : CompletableFuture.completedFuture(null);
+        first.thenCompose(v -> insist(() -> s.jobs("RESERVED", "PLACED"))).whenComplete((l, e) -> sync(() -> {
             if (e != null) { getLogger().log(Level.SEVERE, "Unfinished jobs could not be read", e); return; }
             for (Store.Job j : l) {
                 boolean check = j.state().equals("PLACED");
@@ -184,6 +186,7 @@ public final class OmnessSkyBlock extends JavaPlugin {
 
     private void second() {
         if (!ready) return;
+        if (!store.available() && Bukkit.getCurrentTick() / 20 % 5 == 0) store.probe();
         islands.second();
         garden.second();
         garden.showProgress();
@@ -269,9 +272,11 @@ public final class OmnessSkyBlock extends JavaPlugin {
 
     public static final Map<String, String> TOP = Map.of("missing", "missing", "cooldown", "cooldown", "locked", "locked");
 
+    public static Throwable cause(Throwable e) { while (e instanceof CompletionException && e.getCause() != null) e = e.getCause(); return e; }
+
     /** One private message for every refused action. */
-    public void fail(CommandSender to, Throwable e) {
-        while (e instanceof CompletionException && e.getCause() != null) e = e.getCause();
+    public void fail(CommandSender to, Throwable error) {
+        Throwable e = cause(error);
         if (e instanceof Reject r) {
             if (r.key.equals("duplicate")) return;
             Map<String, Object> a = new HashMap<>(r.args);
@@ -282,6 +287,9 @@ public final class OmnessSkyBlock extends JavaPlugin {
         else { getLogger().log(Level.SEVERE, "Action failed", e); say(to, "reject.internal"); }
         if (to instanceof Player p) sound(p, false);
     }
+
+    /** The storage broke while it was storing. Whether it kept the change is only known after the outage. */
+    public void unsure(CommandSender to) { say(to, "reject.unsure"); if (to instanceof Player p) sound(p, false); }
 
     public void sound(Player p, boolean good) { if (cfg.on("sounds")) p.playSound(p.getLocation(), good ? Sound.ENTITY_EXPERIENCE_ORB_PICKUP : Sound.BLOCK_NOTE_BLOCK_BASS, 0.6f, 1f); }
 
@@ -298,7 +306,7 @@ public final class OmnessSkyBlock extends JavaPlugin {
     }
 
     public <T> CompletableFuture<T> change(UUID island, String op, String kind, UUID actor, Function<Tx, T> f) {
-        if (!ready) return CompletableFuture.failedFuture(new Reject("storage"));
+        if (!ready || !store.available()) return CompletableFuture.failedFuture(new Reject("storage"));
         if (frozen) return CompletableFuture.failedFuture(new Reject("maintenance"));
         return store.change(island, op, kind, actor, t -> {
             if (actor != null && !t.s.status.equals("READY")) throw new Reject("island-busy");
@@ -306,13 +314,41 @@ public final class OmnessSkyBlock extends JavaPlugin {
         });
     }
 
+    /**
+     * Runs a change and its consequences on the main thread. When the storage breaks during the commit nobody knows
+     * whether the change was kept. The person hears about the error at once, and a kept change goes on after the outage.
+     */
+    public <T> void change(CommandSender who, UUID island, String op, String kind, UUID actor, Function<Tx, T> f, Consumer<T> done) {
+        java.util.concurrent.atomic.AtomicReference<Runnable> late = new java.util.concurrent.atomic.AtomicReference<>();
+        change(island, op, kind, actor, t -> { T v = f.apply(t); late.set(() -> done.accept(v)); return v; }).whenComplete((v, e) -> sync(() -> {
+            if (e == null) { done.accept(v); return; }
+            if (!(e instanceof Store.Unavailable) || late.get() == null) { fail(who, e); return; }
+            unsure(who);
+            insist(() -> store.known(op)).thenAccept(kept -> { if (kept) sync(late.get()); });
+        }));
+    }
+
+    public CompletableFuture<Void> savePlayer(Store.PlayerRow r) { return frozen ? CompletableFuture.failedFuture(new Reject("maintenance")) : store.savePlayer(r); }
+
+    /** For what already happened in the world or an inventory: while the storage is down the call waits and is repeated. */
+    public <T> CompletableFuture<T> insist(Supplier<CompletableFuture<T>> call) { CompletableFuture<T> r = new CompletableFuture<>(); insist(call, r); return r; }
+
+    private <T> void insist(Supplier<CompletableFuture<T>> call, CompletableFuture<T> r) {
+        Runnable again = () -> { if (isEnabled()) Bukkit.getScheduler().runTaskLater(this, () -> insist(call, r), 20); }; // otherwise the next start continues
+        if (frozen || !store.available()) { sync(again); return; }
+        call.get().whenComplete((v, e) -> { if (e == null) r.complete(v); else if (cause(e) instanceof Store.Unavailable) sync(again); else r.completeExceptionally(cause(e)); });
+    }
+
+    /** Stores a finished piece of work exactly once. False when an earlier attempt, whose answer was lost, had already stored it. */
+    public CompletableFuture<Boolean> settle(UUID island, String op, String kind, UUID actor, Consumer<Tx> f) {
+        return insist(() -> store.change(island, op, kind, actor, t -> { f.accept(t); return true; }).exceptionally(e -> { if (e instanceof Reject r && r.key.equals("duplicate")) return false; throw new CompletionException(e); }));
+    }
+
     /** Runs a player action once and answers on the main thread. */
     public <T> void act(Player p, String op, String kind, Function<Tx, T> f, Consumer<T> done) {
         IslandState s;
         try { s = own(p.getUniqueId()); } catch (Reject e) { fail(p, e); return; }
-        change(s.id, op, kind, p.getUniqueId(), f).whenComplete((v, e) -> sync(() -> {
-            if (e != null) fail(p, e); else { done.accept(v); }
-        }));
+        change(p, s.id, op, kind, p.getUniqueId(), f, done);
     }
     public <T> void act(Player p, String kind, Function<Tx, T> f, Consumer<T> done) { act(p, UUID.randomUUID().toString(), kind, f, done); }
 }

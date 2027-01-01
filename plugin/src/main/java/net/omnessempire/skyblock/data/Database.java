@@ -19,6 +19,8 @@ public final class Database implements AutoCloseable {
     private final String url;
     private final Properties props = new Properties();
     private Connection con;
+    /** A statement ran since the last commit. A connection lost now must not be replaced, half of the change would be stored. */
+    private boolean inside;
 
     private Database(boolean mysql, String url) { this.mysql = mysql; this.url = url; }
 
@@ -38,6 +40,7 @@ public final class Database implements AutoCloseable {
 
     /** Opens or revalidates the connection. Never falls back to another backend. */
     public Connection connection() throws SQLException {
+        if (inside) { if (con == null || con.isClosed()) throw new SQLException("The connection was lost in the middle of a change"); return con; }
         if (con != null && !con.isClosed() && (!mysql || con.isValid(3))) return con;
         closeQuietly();
         Connection c = mysql ? new com.mysql.cj.jdbc.Driver().connect(url, props) : DriverManager.getConnection(url);
@@ -74,8 +77,10 @@ public final class Database implements AutoCloseable {
         } catch (SQLException e) { rollback(); throw e; }
     }
 
+    private Connection use() throws SQLException { Connection c = connection(); inside = true; return c; }
+
     public List<Object[]> select(Table t, String suffix, Object... args) throws SQLException {
-        try (PreparedStatement p = connection().prepareStatement("SELECT " + String.join(",", t.columns) + " FROM " + t.sql() + " " + suffix)) {
+        try (PreparedStatement p = use().prepareStatement("SELECT " + String.join(",", t.columns) + " FROM " + t.sql() + " " + suffix)) {
             bind(p, List.of(args));
             p.setQueryTimeout(15);
             List<Object[]> l = new ArrayList<>();
@@ -94,12 +99,12 @@ public final class Database implements AutoCloseable {
     }
 
     public int run(String sql, List<?> args) throws SQLException {
-        try (PreparedStatement p = connection().prepareStatement(sql)) { bind(p, args); p.setQueryTimeout(15); return p.executeUpdate(); }
+        try (PreparedStatement p = use().prepareStatement(sql)) { bind(p, args); p.setQueryTimeout(15); return p.executeUpdate(); }
     }
 
     public void batch(String sql, List<List<Object>> rows) throws SQLException {
         if (rows.isEmpty()) return;
-        try (PreparedStatement p = connection().prepareStatement(sql)) {
+        try (PreparedStatement p = use().prepareStatement(sql)) {
             for (List<Object> r : rows) { bind(p, r); p.addBatch(); }
             p.executeBatch();
         }
@@ -109,9 +114,15 @@ public final class Database implements AutoCloseable {
         for (int i = 0; i < a.size(); i++) p.setObject(i + 1, a.get(i));
     }
 
-    public void commit() throws SQLException { con.commit(); }
-    public void rollback() { try { if (con != null) con.rollback(); } catch (SQLException e) { closeQuietly(); } }
-    private void closeQuietly() { try { if (con != null) con.close(); } catch (SQLException ignored) { } con = null; }
+    /** Only this change is impossible: a value is too long, out of range or already taken. The storage works and a repetition would not help. */
+    static boolean refused(SQLException e) {
+        String s = e.getSQLState(); // SQLite has only its own numbers: too big, constraint, mismatch
+        return s == null ? e.getErrorCode() >= 18 && e.getErrorCode() <= 20 : s.startsWith("22") || s.startsWith("23");
+    }
+
+    public void commit() throws SQLException { con.commit(); inside = false; }
+    public void rollback() { inside = false; try { if (con != null) con.rollback(); } catch (SQLException e) { closeQuietly(); } }
+    private void closeQuietly() { inside = false; try { if (con != null) con.close(); } catch (SQLException ignored) { } con = null; }
 
     @Override public void close() {
         if (!mysql && con != null) try (Statement s = con.createStatement()) { con.commit(); con.setAutoCommit(true); s.execute("PRAGMA wal_checkpoint(TRUNCATE)"); } catch (SQLException ignored) { }

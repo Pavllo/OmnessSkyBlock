@@ -1,0 +1,29 @@
+Test pada baze (clients/o.js) na JAR-u iz maina prije OSB-05, SHA-256 5fbc7f7fb525e56d2759365eebc688995ae9133d9bffa3c258cc9566ce5b3139.
+Pokrenut samo radi usporedbe, 1. 1. 2027, MySQL 8.4.7. Zaustavljen je nakon narudžbe farme.
+Provjera berbe ovdje nije mjerodavna, jer nijedna biljka nije ubrana.
+
+OK  DB-03 island stored in MySQL
+OK  DB-03 farm ordered, the price is reserved :: 350
+OK  DB-03 first action without the database: a clear message and no confirmation :: OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno
+OK  DB-03 the overview says that the storage is down :: Stanje: baza nije dostupna
+OK  DB-03 purchase is refused at once :: 1483 ms with menus
+OK  DB-03 wheat cannot be picked and stays ripe :: OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno
+OK  DB-03 islands stay protected :: grass at (2, 19, 2): true true, with bypass false
+FAIL DB-03 the farm stands, but nobody hears that it is finished :: Parcela B3: BUILDING, potato
+FAIL DB-03 the database is back: the farm is finished by itself :: 41610 ms after the start of MySQL
+FAIL DB-03 paid exactly once :: 10000 -> 10000, reserved 350
+FAIL DB-03 items handed in at the start of the outage are booked once :: 48 waiting, stock 84
+FAIL DB-03 the outage is in the log once, with its end :: 8
+FAIL DB-03 lost answer, payment: booked once and confirmed after the outage :: 10000 -> 10000, confirmed 0
+FAIL DB-03 lost answer, items handed in: booked once :: 84 -> 84, 0 left in the inventory
+FAIL DB-03 lost answer, wheat: booked once :: 0 picked, stock 0 -> 0
+FAIL DB-03 lost answer, farm order: building starts after the outage, paid once :: 10000 -> 10000, reserved 350, undefined
+
+Stanje u MySQL-u nakon izgubljenog odgovora na uplatu od 7 novčića i sljedeće predaje predmeta:
+  zbroj povijesti (osb_ledger, COINS): 10007
+  saldo otoka (osb_islands.coins):     10000
+
+Isti server srušen s kill -9 i ponovno pokrenut. Iz loga, 24 s nakon starta:
+  [OmnessSkyBlock] Storage operation failed
+  MysqlDataTruncation: Data truncation: Data too long for column 'id' at row 1
+  [OmnessSkyBlock] Garden of island 2d9f5eb9-a2df-4983-8857-e1dec42cc4af is not finished. Use /osb retry garden:2d9f5eb9-a2df-4983-8857-e1dec42cc4af

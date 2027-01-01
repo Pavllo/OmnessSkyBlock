@@ -1,0 +1,48 @@
+Zašto je igra ponekad stala na 0,35 do 0,7 s (OSB-05), 1. 1. 2027.
+Ubuntu 24.04, Intel Xeon 2,1 GHz, 4 jezgre, 16 GB, klijenti na istom računalu. Pauze su iz Javina ispisa (-Xlog:gc*,safepoint), a tickovi iz sparka.
+
+1. Server s 2 GB memorije, clients/n.js steps, razvojni JAR 93286d50 (gradnja je ista kao u izdanju). Prekinuto kod 16 igrača, čim je uzrok snimljen.
+
+OK  PERF-01 4 players, last minute :: TPS 20, tick median 4.2 ms, 95 % 6.1 ms, max 42.5 ms
+OK  PERF-01 8 players, last minute :: TPS 20, tick median 8.1 ms, 95 % 11.3 ms, max 69.4 ms
+OK  PERF-01 12 players, last minute :: TPS 20, tick median 11.9 ms, 95 % 16.6 ms, max 104.5 ms
+
+Pauze kad Java nije imala kamo premjestiti podatke (Evacuation Failure) i potpuno čišćenje (Pause Full), stanje memorije prije i poslije:
+18:56:15 Pause Young (Mixed) (G1 Evacuation Pause) (Evacuation Failure) 1920M->1439M(2048M) 71.3 ms
+18:56:32 Pause Young (Prepare Mixed) (G1 Evacuation Pause) (Evacuation Failure) 1927M->1605M(2048M) 58.9 ms
+18:56:34 Pause Young (Mixed) (G1 Evacuation Pause) (Evacuation Failure) 1944M->1854M(2048M) 67.2 ms
+18:56:45 Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure) 1943M->1374M(2048M) 53.9 ms
+18:56:49 Pause Young (Concurrent Start) (G1 Evacuation Pause) (Evacuation Failure) 1944M->1612M(2048M) 62.7 ms
+18:57:16 Pause Young (Mixed) (G1 Evacuation Pause) (Evacuation Failure) 1926M->1406M(2048M) 47.2 ms
+18:57:54 Pause Young (Prepare Mixed) (G1 Evacuation Pause) (Evacuation Failure) 1915M->1652M(2048M) 75.5 ms
+18:57:54 Pause Young (Mixed) (G1 Evacuation Pause) (Evacuation Failure) 1944M->1990M(2048M) 85.7 ms
+18:57:54 Pause Young (Concurrent Start) (G1 Evacuation Pause) (Evacuation Failure) 2047M->2036M(2048M) 31.7 ms
+18:57:54 Pause Young (Normal) (G1 Evacuation Pause) (Evacuation Failure) 2047M->2047M(2048M) 5.4 ms
+18:57:55 Pause Full (G1 Compaction Pause) 2047M->1043M(2048M) 658.5 ms
+18:58:12 Pause Young (Prepare Mixed) (G1 Evacuation Pause) (Evacuation Failure) 1942M->1588M(2048M) 54.6 ms
+18:58:30 Pause Young (Mixed) (G1 Evacuation Pause) (Evacuation Failure) 1943M->1666M(2048M) 63.1 ms
+18:58:42 Pause Young (Concurrent Start) (G1 Evacuation Pause) (Evacuation Failure) 1942M->1603M(2048M) 52.9 ms
+
+2. Server s 4 GB memorije, isti test, JAR izdanja c2fb975a.
+
+OK  PERF-01 4 players, last minute :: TPS 20, tick median 4.2 ms, 95 % 6.2 ms, max 41.4 ms
+OK  PERF-01 8 players, last minute :: TPS 20, tick median 7.6 ms, 95 % 11 ms, max 81.4 ms
+OK  PERF-01 12 players, last minute :: TPS 20, tick median 10.9 ms, 95 % 14.8 ms, max 85.5 ms
+OK  PERF-01 16 players, last minute :: TPS 20, tick median 14.7 ms, 95 % 19.4 ms, max 102.4 ms
+OK  PERF-01 20 players, last minute :: TPS 20, tick median 19 ms, 95 % 24.7 ms, max 139.1 ms
+
+Evacuation Failure i Pause Full: 0. Pet najduljih pauza od 633:
+20:29:36 Pause Young (Normal) (G1 Evacuation Pause) 2946M->1728M(3160M) 114.1 ms
+20:29:03 Pause Young (Mixed) (G1 Evacuation Pause) 2834M->1513M(3094M) 109.8 ms
+20:26:03 Pause Young (Mixed) (G1 Evacuation Pause) 2541M->1431M(2762M) 109.7 ms
+20:33:06 Pause Young (Mixed) (G1 Evacuation Pause) 3279M->1743M(3552M) 106.8 ms
+20:29:30 Pause Young (Mixed) (G1 Evacuation Pause) 2927M->1608M(3150M) 106.1 ms
+
+Što puni memoriju kod 20 igrača (jcmd GC.class_histogram nakon mjerenja, view-distance 6):
+sve zajedno 1384,6 MB, objekti plugina 0,1 MB
+učitani chunkovi: 18.054 potpunih i 7.289 djelomičnih, oko 1.270 po igraču, s 1.041.528 odsječaka visine 16 blokova
+
+3. Najduži tick kad igrač uđe na tek pokrenut server, 2 GB memorije.
+
+s pluginom, razvojni JAR 94ae1623: prvi igrač 369,8 ms, drugi igrač 31,0 ms, prvi otok 22,6 ms
+bez plugina: prvi igrač 281,4 ms, drugi igrač 15,6 ms

@@ -1,0 +1,218 @@
+OK  PLAY-03 island
+OK  PLAY-03 planks crafted from the starter chest :: oak_planks16
+OK  PLAY-02 garden opens :: 12329 ms (0.5, 101, 14.5)
+OK  PLAY-02 both arrive on B2 :: 0.5,101,14.5 / 0.5,101,14.5
+OK  PLAY-02 nothing charged :: 0/0/0/0
+OK  NPC-01 exactly four gardeners :: 4
+OK  PLAY-02 B1 can be reached on foot :: (0.5036106607932765, 100.9375, -55.37322786537809)
+OK  GARDEN-01 ripe starter wheat :: 400
+OK  PLAY-02 one hand harvest replants the cell :: Ubrano +1 pšenica
+OK  PLAY-02 stranger has no way in
+# Radionica (45)
+4 diamond_hoe: Preuzmi OmniTool | Alat za berbu | | Cijena: besplatno | Klikni za preuzimanje
+11 rail: Širina | Biljaka po zamahu | Statistika | | Razina: 0/2 | | Trenutno: 1 | | Sljedeće: 3 | | Berbe: 0/256 | Cijena | | Novčići: 750 | | Farming XP: 40 | Potrebno još berbi
+13 emerald: Obilje | Šansa za dodatni urod | Statistika | | Razina: 0/3 | | Trenutno: 0 % | | Sljedeće: 5 % | | Berbe: 0/512 | Cijena | | Novčići: 1.000 | | Farming XP: 60 | Potrebno još berbi
+15 experience_bottle: Iskustvo | Bonus na 64 berbe | Statistika | | Razina: 0/2 | | Trenutno: +0 XP | | Sljedeće: +1 XP | | Berbe: 0/1.024 | Cijena | | Novčići: 1.500 | | Farming XP: 75 | Potrebno još berbi
+20 lever: Način berbe | Oblik zamaha | Statistika | | Trenutno: Precizno | Klikni za promjenu
+22 paper: Osobna statistika | Berbe ovim alatom | Statistika | | Berbe: 0
+36 arrow: Natrag
+40 barrier: Zatvori
+44 book: Pomoć
+OK  TOOL-04 tool issued :: OmniTool | Alat za berbu | Statistika | | Način: Precizno | | Berbe: 0 | Shift + desni klik za radionicu
+OK  XP-01 32 harvests are in the stock :: Pšenica Zaliha otoka Statistika | Dostupno: 32/16.384 | Rezervirano: 0 Klikni za opcije
+Mara | Narudžbe has the following entity data: {extra: [{color: "gold", text: "Mara"}, {color: "white", text: " "}, {color: "gray", text: "| "}, {color: "white", text: "Narudžbe"}], text: ""}
+# Narudžbe (45)
+0 wheat: Kruh za dvor | Narudžba za dvorac | Traži se | | Pšenica: 32 | Nagrada | | Novčići: 500 | | Farming XP: 100 | Klikni za predaju
+1 wheat: Mlinareva narudžba | Narudžba za dvorac | Traži se | | Pšenica: 64 | Nedostaje | | Pšenica: 32 | Nagrada | | Novčići: 220 | | Farming XP: 12 | Nedostaje materijala
+31 chest: Zalihe | Predmeti otoka | Klikni za otvaranje
+36 arrow: Natrag
+40 barrier: Zatvori
+44 book: Pomoć
+OK  NPC-01 Mara opens the orders
+# Potvrda (27)
+11 red_concrete: Odustani | Bez promjene
+13 writable_book: Kruh za dvor | Predaja narudžbe | Traži se | | Pšenica: 32 | Nagrada | | Novčići: 500 | | Farming XP: 100 | Potvrdi zelenim gumbom
+15 lime_concrete: Potvrdi | Vrijedi odmah
+
+Misija dovršena
+| Misija: Prvi kruh
+| Preuzmi nagradu: /is missions
+
+
+Narudžba predana
+| Predano: −32 pšenice
+| Novac: +500 novčića
+| Iskustvo: +100 Farming XP
+
+OK  XP-01 32 wheat -> 500 coins, 100 total and 100 free XP :: 500/0/100/100
+# Predaja u zalihe (54)
+0 oak_planks: Hrastova daska | Predmet za zalihe | Statistika | | U inventaru: 16 | Klikni za predaju
+45 arrow: Natrag
+49 barrier: Zatvori
+53 book: Pomoć
+# Zaliha (54)
+4 oak_planks: Hrastova daska | Zaliha otoka | Statistika | | Dostupno: 0/16.384 | | Rezervirano: 0
+11 hopper: Predaj 1 | Iz inventara u zalihe | Klikni za predaju
+12 hopper: Predaj 16 | Iz inventara u zalihe | Klikni za predaju
+13 hopper: Predaj 64 | Iz inventara u zalihe | Klikni za predaju
+14 hopper: Predaj sve | Iz inventara u zalihe | Klikni za predaju
+20 chest: Preuzmi 1 | Iz zaliha u inventar | Klikni za preuzimanje
+21 chest: Preuzmi 16 | Iz zaliha u inventar | Klikni za preuzimanje
+22 chest: Preuzmi 64 | Iz zaliha u inventar | Klikni za preuzimanje
+23 chest: Preuzmi sve | Iz zaliha u inventar | Klikni za preuzimanje
+45 arrow: Natrag
+49 barrier: Zatvori
+53 book: Pomoć
+OK  PLAY-03 16 planks stored :: Hrastova daska Zaliha otoka Statistika | Dostupno: 16/16.384 | Rezervirano: 0 Klikni za opcije
+# Karta vrta (54)
+4 experience_bottle: Farming XP | Napredak vrta | Statistika | | Razina: 2 | | Ukupno: 100 XP | | Dostupno: 100 XP | | Do razine 3: 200 XP | Klikni za detalje
+12 grass_block: Parcela A1 | Zaključana | Cijena | | Farming XP: 60 | Klikni za otključavanje
+13 wheat: Parcela B1 | Farma u vrtu | Informacije | | Usjev: Pšenica | Klikni za opcije
+14 grass_block: Parcela C1 | Zaključana | Cijena | | Farming XP: 60 | Klikni za otključavanje
+21 grass_block: Parcela A2 | Zaključana | Cijena | | Farming XP: 60 | Klikni za otključavanje
+22 oak_door: Kuća vrtlara | Središte vrta | Klikni za povratak
+23 grass_block: Parcela C2 | Zaključana | Cijena | | Farming XP: 60 | Klikni za otključavanje
+30 grass_block: Parcela A3 | Zaključana | Prvo otključaj susjednu parcelu
+31 grass_block: Parcela B3 | Zaključana | Cijena | | Farming XP: 60 | Klikni za otključavanje
+32 grass_block: Parcela C3 | Zaključana | Prvo otključaj susjednu parcelu
+40 diamond_hoe: OmniTool | Alat i radionica | Klikni za otvaranje
+45 arrow: Natrag
+46 writable_book: Narudžbe | Urod za nagrade | Klikni za otvaranje
+47 chest: Zalihe | Predmeti otoka | Klikni za otvaranje
+48 filled_map: Licence usjeva | Novi usjevi | Klikni za otvaranje
+49 barrier: Zatvori
+50 anvil: Nadogradnje vrta | Žitnica, trgovina, radionica | Klikni za otvaranje
+51 purple_banner: Izgled kućice | Četiri stila | Klikni za otvaranje
+52 book: Pomoć
+53 grass_block: Povratak na otok | Dom tvog tima | Klikni za povratak
+# Parcela B3 (27)
+11 ender_pearl: Idi na parcelu | Put do farme | Klikni za odlazak
+13 grass_block: Parcela B3 | Zaključana | Cijena | | Farming XP: 60
+15 oak_fence_gate: Otključaj | Novo mjesto za farmu | Cijena | | Farming XP: 60 | Klikni za otključavanje
+18 arrow: Natrag
+22 barrier: Zatvori
+26 book: Pomoć
+# Potvrda (27)
+11 red_concrete: Odustani | Bez promjene
+13 oak_fence_gate: Parcela B3 | Otključavanje parcele | Cijena | | Farming XP: 60 | Potvrdi zelenim gumbom
+15 lime_concrete: Potvrdi | Vrijedi odmah
+OK  XP-01 B3 costs 60 XP :: 500/0/100/40
+# Parcela B3 (27)
+11 ender_pearl: Idi na parcelu | Put do farme | Klikni za odlazak
+13 dirt: Parcela B3 | Spremna za gradnju
+15 bricks: Izgradi farmu | Izbor usjeva | Klikni za otvaranje
+18 arrow: Natrag
+22 barrier: Zatvori
+26 book: Pomoć
+# Usjev za B3 (54)
+0 wheat: Pšenica | Usjev za vrt | Informacije | | Licenca: otključana | | Prodaja: 3 novčića | Gradnja farme | | Novčići: 200 | | Hrastova daska: 8 | Klikni za gradnju
+1 potato: Krumpir | Usjev za vrt | Informacije | | Licenca: nije kupljena | | Prodaja: 2 novčića | Cijena | | Farming XP: 40 | Gradnja farme | | Novčići: 350 | | Hrastova daska: 16 | Klikni za kupnju licence
+2 carrot: Mrkva | Usjev za vrt | Informacije | | Licenca: nije kupljena | | Prodaja: 2 novčića | Cijena | | Farming XP: 40 | Gradnja farme | | Novčići: 350 | | Hrastova daska: 16 | Klikni za kupnju licence
+3 beetroot: Cikla | Usjev za vrt | Informacije | | Licenca: nije kupljena | | Prodaja: 4 novčića | Cijena | | Farming XP: 50 | Gradnja farme | | Novčići: 400 | | Hrastova daska: 16 | | Kaldrma: 8 | Nedostaje Farming XP-a
+# Potvrda (27)
+11 red_concrete: Odustani | Bez promjene
+13 potato: Krumpir | Licenca usjeva | Informacije | | Trajanje: trajno | | Vrijedi: na svim parcelama | Cijena | | Farming XP: 40 | Potvrdi zelenim gumbom
+15 lime_concrete: Potvrdi | Vrijedi odmah
+# Potvrda (27)
+11 red_concrete: Odustani | Bez promjene
+13 potato: Krumpir | Gradnja farme | Informacije | | Parcela: B3 | Cijena | | Novčići: 350 | | Hrastova daska: 16 | Potvrdi zelenim gumbom
+15 lime_concrete: Potvrdi | Vrijedi odmah
+OK  XP-01 licence costs 40 XP :: 500/0/100/0
+OK  PLAY-03 farm finished :: 3911 ms :: OmnessSkyBlock | Gradi se Krumpir na parceli B3 / 
+Farma izgrađena
+| Usjev: Krumpir
+| Parcela: B3
+| Plaćeno: −350 novčića
+| Plaćeno: −16 hrastovih dasaka
+
+OK  XP-01 150 coins, 100 total, 0 free :: 150/0/100/0
+OK  GUI-02 double click built one farm :: Otok
+| Vlasnik: Vesna
+| ID: ba31b110-7c73-49d0-a1a1-01d9ce42ac49
+| Članovi: 2
+| Stanje: READY
+| Vrt: READY
+| Svijet: omness_islands
+| Položaj: 0 20 0
+| Površina: 65 × 65
+| Novčići: 150
+| Rezervirano: 0
+| Ukupno XP: 100
+| Dostupno XP: 0
+| Bodovi: 0
+| Spawneri: 0
+| Parcela B1: ACTIVE, wheat
+| Parcela B3: ACTIVE, potato
+OK  PLAY-03 potato and water in the plot
+OK  XP-01 64th harvest adds 4 XP :: 150/0/104/4 Ubrano +5 pšenica / Ubrano +5 pšenica / Ubrano +6 pšenica | +4 Farming XP
+OK  GARDEN-03 soil cannot be broken
+OK  PLAY-02 whole garden finished :: 100.7 s
+--- chat
+
+Dobro došli
+| Odaberi otok: /is
+
+Vesna joined the game
+Branko joined the game
+OmnessSkyBlock | Otok nastaje, pričekaj trenutak
+
+Otok je spreman
+| Izbornik: /is
+
+OmnessSkyBlock | Pozivnica za Branko vrijedi 120 s
+OmnessSkyBlock | Branko je sada u timu
+OmnessSkyBlock | Vrt se priprema, ulaziš čim prva pšenica bude gotova
+
+Vrt je otvoren
+| Povratak: /garden
+
+OmnessSkyBlock | Cijeli vrt je dovršen, sve parcele su dostupne
+OmnessSkyBlock | OmniTool je u inventaru, prijašnja kopija više ne vrijedi
+
+Misija dovršena
+| Misija: Prvi kruh
+| Preuzmi nagradu: /is missions
+
+
+Narudžba predana
+| Predano: −32 pšenice
+| Novac: +500 novčića
+| Iskustvo: +100 Farming XP
+
+OmnessSkyBlock | Uplaćeno u zalihe +16 hrastovih dasaka
+OmnessSkyBlock | Parcela B3 otključana: −60 Farming XP
+
+Licenca kupljena
+| Usjev: Krumpir
+| Vrijedi: na svim parcelama
+| Plaćeno: −40 Farming XP
+
+OmnessSkyBlock | Gradi se Krumpir na parceli B3
+
+Farma izgrađena
+| Usjev: Krumpir
+| Parcela: B3
+| Plaćeno: −350 novčića
+| Plaćeno: −16 hrastovih dasaka
+
+--- action bar
+Dobro došli kući
+Dobro došli u vrt
+Ubrano +1 pšenica
+Ubrano +1 pšenica
+Ubrano +6 pšenica
+Ubrano +6 pšenica
+Ubrano +6 pšenica
+Ubrano +7 pšenica
+Ubrano +5 pšenica
+Ubrano +1 pšenica
+Ubrano +4 pšenica
+Ubrano +5 pšenica
+Ubrano +6 pšenica
+Ubrano +5 pšenica
+Ubrano +5 pšenica
+Ubrano +6 pšenica | +4 Farming XP
+Ovdje to nije dopušteno
+OK  MSG-01 text style in every opened window :: 15 windows 
+
+25/25 passed

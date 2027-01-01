@@ -54,7 +54,12 @@ public final class Store implements AutoCloseable {
     private final Map<Integer, UUID> byGrid = new ConcurrentHashMap<>();
     private final Map<UUID, PlayerRow> players = new ConcurrentHashMap<>();
     private volatile Throwable failure;
+    /** After an error the last commit may have happened or not, so the state is read again before the next operation. */
+    private boolean stale;
+    private final java.util.concurrent.atomic.AtomicBoolean asking = new java.util.concurrent.atomic.AtomicBoolean();
+    /** Called once when the storage stops working and for every other error. */
     public Consumer<Throwable> onFailure = t -> { };
+    public Runnable onRecovery = () -> { };
 
     public Store(Database db, LongSupplier clock) { this.db = db; this.clock = clock; }
 
@@ -74,8 +79,13 @@ public final class Store implements AutoCloseable {
         }
         for (Object[] r : db.select(Table.PLAYERS, "")) { UUID id = UUID.fromString((String) r[0]); players.put(id, new PlayerRow(id, (String) r[1], (String) r[2], ((Number) r[3]).longValue() != 0, (String) r[4])); }
         db.commit();
-        islands.clear(); byPlayer.clear(); byGrid.clear();
-        m.values().forEach(this::publish);
+        for (IslandState old : List.copyOf(islands.values())) if (!m.containsKey(old.id)) forget(old);
+        for (IslandState s : m.values()) { IslandState old = islands.get(s.id); publish(s); if (old != null && old.revision != s.revision) observer.changed(old, s, null); }
+    }
+
+    private void forget(IslandState s) {
+        islands.remove(s.id); byGrid.remove(s.grid, s.id);
+        s.members.keySet().forEach(u -> byPlayer.remove(u, s.id));
     }
 
     private void publish(IslandState s) {
@@ -97,13 +107,25 @@ public final class Store implements AutoCloseable {
     public Collection<PlayerRow> players() { return players.values(); }
     public boolean available() { return failure == null; }
 
+    /** Finds out whether a failed storage works again. At most one question waits at a time. */
+    public void probe() { if (failure != null && asking.compareAndSet(false, true)) submit(() -> null).whenComplete((v, e) -> asking.set(false)); }
+
     private <T> CompletableFuture<T> submit(Callable<T> c) {
         CompletableFuture<T> f = new CompletableFuture<>();
         try {
             thread.execute(() -> {
-                try { T v = c.call(); failure = null; f.complete(v); }
+                try {
+                    if (stale) { load(); stale = false; failure = null; onRecovery.run(); }
+                    f.complete(c.call());
+                }
                 catch (Reject e) { db.rollback(); f.completeExceptionally(e); }
-                catch (SQLException e) { db.rollback(); failure = e; onFailure.accept(e); f.completeExceptionally(new Unavailable(e)); }
+                catch (SQLException e) {
+                    db.rollback();
+                    boolean refused = Database.refused(e);
+                    if (refused || failure == null) onFailure.accept(e);
+                    if (!refused) { failure = e; stale = true; }
+                    f.completeExceptionally(refused ? e : new Unavailable(e));
+                }
                 catch (Throwable e) { db.rollback(); onFailure.accept(e); f.completeExceptionally(e); }
             });
         } catch (java.util.concurrent.RejectedExecutionException e) { f.completeExceptionally(new Unavailable(e)); }
@@ -113,9 +135,9 @@ public final class Store implements AutoCloseable {
     /** Runs a change once. A repeated operation id is refused with "duplicate" and changes nothing. */
     public <T> CompletableFuture<T> change(UUID island, String op, String kind, UUID actor, Function<Tx, T> change) {
         return submit(() -> {
+            if (!db.select(Table.OPERATIONS, "WHERE id=?", op).isEmpty()) throw new Reject("duplicate");
             IslandState old = islands.get(island);
             if (old == null) throw new Reject("no-island");
-            if (!db.select(Table.OPERATIONS, "WHERE id=?", op).isEmpty()) throw new Reject("duplicate");
             Tx tx = new Tx(old.copy(), clock.getAsLong(), actor);
             T result = change.apply(tx);
             commit(tx, old, op, kind);
@@ -159,10 +181,8 @@ public final class Store implements AutoCloseable {
         i = 0;
         for (String h : tx.history) db.run(Table.HISTORY.insert(), java.util.Arrays.asList(op + ":" + i++, s.owner.toString(), h, tx.now));
         db.commit();
-        if (tx.delete) {
-            islands.remove(old.id); byGrid.remove(old.grid, old.id);
-            old.members.keySet().forEach(u -> byPlayer.remove(u, old.id));
-        } else { publish(s); observer.changed(old, s, tx.actor); }
+        if (tx.delete) forget(old);
+        else { publish(s); observer.changed(old, s, tx.actor); }
     }
 
     private void saveJob(Job j, long now) throws SQLException {

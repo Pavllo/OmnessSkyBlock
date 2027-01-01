@@ -15,6 +15,7 @@ import java.util.concurrent.CompletableFuture;
 import net.omnessempire.skyblock.OmnessSkyBlock;
 import net.omnessempire.skyblock.data.IslandState;
 import net.omnessempire.skyblock.data.Reject;
+import net.omnessempire.skyblock.data.Store;
 import net.omnessempire.skyblock.data.Store.Job;
 import net.omnessempire.skyblock.data.Store.PlayerRow;
 import net.omnessempire.skyblock.game.Game;
@@ -56,7 +57,7 @@ public final class IslandService {
     public void create(Player p, String type) {
         UUID u = p.getUniqueId();
         try {
-            if (!pl.ready) throw new Reject("storage");
+            if (!pl.ready || !pl.store.available()) throw new Reject("storage");
             if (pl.frozen) throw new Reject("maintenance");
             if (!pl.cfg.templates.getOrDefault(type, false)) throw new Reject("feature-off");
             if (pl.store.ofPlayer(u) != null) throw new Reject("already-has-island");
@@ -66,16 +67,19 @@ public final class IslandService {
         catch (IOException e) { pl.getLogger().severe("Island template " + type + ": " + e.getMessage()); pl.fail(p, new Reject("template-broken")); return; }
         if (!creating.add(u)) return;
         pl.say(p, "island.creating");
+        IslandState s = new IslandState();
+        s.id = UUID.randomUUID(); s.owner = u; s.name = p.getName(); s.type = type;
+        Job j = new Job("island:" + s.id, s.id, "ISLAND", type, null, "RESERVED", 0, "", System.currentTimeMillis());
         pl.store.lastHistory(u, "create").thenCompose(last -> {
             long wait = recreateWait(last);
             if (wait > 0) throw new Reject("recreate", "minutes", Math.ceilDiv(wait, 60_000L));
-            IslandState s = new IslandState();
-            s.id = UUID.randomUUID(); s.owner = u; s.name = p.getName(); s.type = type;
-            Job j = new Job("island:" + s.id, s.id, "ISLAND", type, null, "RESERVED", 0, "", System.currentTimeMillis());
-            return pl.store.create("create:" + s.id, s, t -> { Game.setup(t, pl.cfg, p.getName()); t.job(j); }).thenApply(x -> Map.entry(x, j));
+            return pl.store.create("create:" + s.id, s, t -> { Game.setup(t, pl.cfg, p.getName()); t.job(j); });
         }).whenComplete((v, e) -> pl.sync(() -> {
-            if (e != null) { creating.remove(u); pl.fail(p, e); return; }
-            build(v.getKey(), v.getValue(), false);
+            if (e == null) { build(v, j, false); return; }
+            if (!(OmnessSkyBlock.cause(e) instanceof Store.Unavailable)) { creating.remove(u); pl.fail(p, e); return; }
+            // The island may have been stored although the answer was lost. Then its building goes on after the outage.
+            pl.unsure(p);
+            pl.insist(() -> pl.store.known("create:" + s.id)).thenAccept(kept -> pl.sync(() -> { if (kept) build(pl.store.island(s.id), j, false); else creating.remove(u); }));
         }));
     }
 
@@ -101,17 +105,16 @@ public final class IslandService {
             }));
             return;
         }
-        task.paste(w, t, x, y, z, false, 0, true, null, null).then(() -> {
+        task.paste(w, t, x, y, z, false, 0, true, null, null).store(() -> {
             fillChest(w, x + a.chestX(), y + a.chestY(), z + a.chestZ());
             long worth = 0;
             for (short b : t.s().blocks) worth += pl.cfg.worth.getOrDefault(t.data()[b].getMaterial().name(), 0L);
             long base = worth;
-            return pl.store.change(s.id, j.id() + ":ready", "island-ready", null, tx -> {
+            return pl.settle(s.id, j.id() + ":ready", "island-ready", null, tx -> {
                 tx.s.status = "READY";
                 tx.s.counters.put("worth.base", base);
                 tx.history("create");
                 tx.job(j.with("PLACED"));
-                return null;
             });
         });
         pl.jobs.submit(task);
@@ -173,8 +176,8 @@ public final class IslandService {
         }
         l.forEach(pl.jobs::submit);
         CompletableFuture.allOf(l.stream().map(Jobs.Task::done).toArray(CompletableFuture[]::new))
-                .thenCompose(v -> pl.store.island(s.id) == null ? CompletableFuture.completedFuture(null) : pl.store.change(s.id, "delete:" + s.id, "delete", null, t -> { t.deleteIsland(); t.job(j.with("DONE")); return null; }))
-                .thenCompose(v -> pl.store.freeLocation(s.grid))
+                .thenCompose(v -> pl.store.island(s.id) == null ? CompletableFuture.completedFuture(null) : pl.settle(s.id, "delete:" + s.id, "delete", null, t -> { t.deleteIsland(); t.job(j.with("DONE")); }))
+                .thenCompose(v -> pl.insist(() -> pl.store.freeLocation(s.grid)))
                 .whenComplete((v, e) -> pl.sync(() -> {
                     clearing.remove(s.id); deleting.remove(s.id);
                     if (e != null) { pl.getLogger().log(java.util.logging.Level.SEVERE, "Island " + s.id + " could not be removed, the location stays reserved", e); return; }
@@ -214,7 +217,7 @@ public final class IslandService {
         Code c = codes.remove(p.getUniqueId());
         if (c == null || c.until < System.currentTimeMillis() || !c.code.equals(code)) { pl.fail(p, new Reject("code-wrong")); return; }
         long at = System.currentTimeMillis() + pl.cfg.deleteDelay * 1000L;
-        pl.change(c.island, "disband:" + UUID.randomUUID(), c.kind, p.getUniqueId(), t -> {
+        pl.change(p, c.island, "disband:" + UUID.randomUUID(), c.kind, p.getUniqueId(), t -> {
             if (!t.s.owner.equals(t.actor)) throw new Reject("no-permission");
             if (t.s.plots.values().stream().anyMatch(x -> x.state() == IslandState.PlotState.BUILDING) || t.s.garden.equals("BUILDING") || t.s.garden.equals("STARTER")) throw new Reject("island-busy");
             t.s.status = "DELETING";
@@ -222,19 +225,18 @@ public final class IslandService {
             t.history(c.kind);
             t.job(new Job("delete:" + t.s.id, t.s.id, "DELETE", c.kind, c.type, "RESERVED", 0, "", t.now));
             return t.s;
-        }).whenComplete((s, e) -> pl.sync(() -> {
-            if (e != null) { pl.fail(p, e); return; }
+        }, s -> {
             deleting.put(s.id, at);
             if (c.kind.equals("reset")) recreate.put(s.owner, c.type);
             for (Player m : pl.members(s)) pl.say(m, "island.deleting", "seconds", (long) pl.cfg.deleteDelay, "command", "/is cancel");
-        }));
+        });
     }
 
     public void cancelDelete(Player p) {
         IslandState s = pl.store == null ? null : pl.store.ofPlayer(p.getUniqueId());
         if (s == null || !s.owner.equals(p.getUniqueId()) || deleting.getOrDefault(s.id, Long.MAX_VALUE) == Long.MAX_VALUE) { pl.fail(p, new Reject("nothing-to-cancel")); return; }
         deleting.remove(s.id); recreate.remove(s.owner);
-        pl.store.change(s.id, "cancel:" + UUID.randomUUID(), "cancel-delete", null, t -> { t.s.status = "READY"; t.s.counters.remove("delete.at"); t.job(new Job("delete:" + t.s.id, t.s.id, "DELETE", "cancel", null, "CANCELLED", 0, "", t.now)); return null; })
+        pl.settle(s.id, "cancel:" + UUID.randomUUID(), "cancel-delete", null, t -> { t.s.status = "READY"; t.s.counters.remove("delete.at"); t.job(new Job("delete:" + t.s.id, t.s.id, "DELETE", "cancel", null, "CANCELLED", 0, "", t.now)); })
                 .whenComplete((v, e) -> pl.sync(() -> { if (e != null) pl.fail(p, e); else pl.say(p, "island.delete-cancelled"); }));
     }
 
@@ -418,16 +420,15 @@ public final class IslandService {
             Invite i = invite(p, from);
             if (pl.store.ofPlayer(p.getUniqueId()) != null) throw new Reject("already-has-island");
             invites.remove(p.getUniqueId());
-            pl.change(i.island, "join:" + UUID.randomUUID(), "join", null, t -> {
+            pl.change(p, i.island, "join:" + UUID.randomUUID(), "join", null, t -> {
                 if (!t.s.status.equals("READY")) throw new Reject("island-busy");
                 if (pl.store.ofPlayer(p.getUniqueId()) != null) throw new Reject("already-has-island");
                 Game.join(t, pl.cfg, i.from, p.getUniqueId(), p.getName());
                 return t.s;
-            }).whenComplete((s, e) -> pl.sync(() -> {
-                if (e != null) { pl.fail(p, e); return; }
+            }, s -> {
                 for (Player m : pl.members(s)) pl.say(m, "members.joined", "player", p.getName());
                 home(p);
-            }));
+            });
         } catch (Reject e) { pl.fail(p, e); }
     }
 
@@ -521,7 +522,7 @@ public final class IslandService {
         for (var e : List.copyOf(deleting.entrySet())) {
             IslandState s = pl.store.island(e.getKey());
             if (s == null) { deleting.remove(e.getKey()); continue; }
-            if (e.getValue() <= now && !clearing.contains(s.id) && !pl.frozen) { deleting.put(s.id, Long.MAX_VALUE); removeNow(s); }
+            if (e.getValue() <= now && !clearing.contains(s.id) && !pl.frozen && pl.store.available()) { deleting.put(s.id, Long.MAX_VALUE); removeNow(s); }
         }
         invites.values().removeIf(m -> { m.values().removeIf(i -> i.until < now); return m.isEmpty(); });
         transfers.values().removeIf(i -> i.until < now);

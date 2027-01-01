@@ -11,6 +11,8 @@ Skyblock and a shared garden for the OmnessEmpire server. It targets Paper 1.21.
 
 Change `worlds` in `config.yml` only before the first island exists. Players arrive on their island at Y=20, the garden is at Y=100. No template contains bedrock.
 
+2 GB of memory are enough for up to 8 players. Give the server at least 4 GB for 12 or more (`-Xms4G -Xmx4G`) and leave about 1 GB free. With too little memory the game stops for half a second now and then. Measured with `view-distance=6`, a larger distance needs more.
+
 ## Player commands
 
 | Command | Purpose |
@@ -102,6 +104,14 @@ The way back is the same with `sqlite`. Move the old `data/omness.db` away first
 5. Start the server, run `/osb inspect <player>` and look at the garden.
 
 Always restore the database and the worlds together.
+
+## When the database is down
+
+Purchases, payments, harvesting and new islands are refused with a message and nothing changes. Islands and gardens stay protected. `/osb` shows the state, and every 5 seconds the plugin checks whether the database works again.
+
+- Builds that already started and items that were already handed in wait and are stored once when the database returns. If the server dies in the meantime, this happens at the next start.
+- When the database stored a change but its answer was lost, the player first sees the error. The confirmation comes as soon as the database works again, and an ordered build then starts by itself. A Vault payment is cancelled in this case and no money is taken.
+- After a server crash Minecraft returns the world to its last save. Plants picked after that are ripe again, and the harvest stays in the stock.
 
 ## Building
 

@@ -7,7 +7,7 @@ const state = async () => money(await cmd('osb inspect Vesna'))
 ;(async () => {
   const [a, b, c] = await Promise.all(['Vesna', 'Branko', 'Stranac'].map(join))
   check('PLAY-03', 'island', await make(a, /Dvorac/)); const o = a.entity.position.floored(), ox = Math.round(o.x / 512) * 512, oz = Math.round(o.z / 512) * 512
-  const chest = a.findBlock({ matching: q => q.name === 'chest', maxDistance: 32 })
+  const chest = await until(() => a.findBlock({ matching: q => q.name === 'chest', maxDistance: 32 }))
   await cmd(`execute in minecraft:omness_islands run tp Vesna ${chest.position.x + 0.5} ${chest.position.y + 1} ${chest.position.z + 0.5}`); await sleep(300)
   let w = await a.openContainer(chest); await w.withdraw(a.registry.itemsByName.oak_log.id, null, 4); w.close(); await sleep(300)
   for (let q = 0; q < 4; q++) { await a.craft(a.recipesFor(a.registry.itemsByName.oak_planks.id)[0], 1); await sleep(250) }

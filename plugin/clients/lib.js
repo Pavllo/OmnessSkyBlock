@@ -6,8 +6,8 @@ const results = []
 let evidence = ''
 const note = s => { evidence += s + '\n'; console.log(s) }
 function check (id, what, ok, seen) { results.push({ id, what, ok: !!ok, seen: seen === undefined ? '' : String(seen) }); note(`${ok ? 'OK ' : 'FAIL'} ${id} ${what}${seen === undefined ? '' : ' :: ' + seen}`) }
-const logText = () => fs.readFileSync(LOG, 'utf8')
-async function cmd (c, ms = 350) { const n = logText().length; fs.appendFileSync(RUN + '/in.fifo', c + '\n'); await sleep(ms); return logText().slice(n).split('\n').map(l => l.replace(/^\[[^\]]*\]: /, '')).filter(Boolean).join('\n') }
+const logText = () => fs.readFileSync(LOG, 'utf8').replace(/\x1b\[[0-9;]*m/g, '')
+async function cmd (c, ms = 350) { const n = logText().length; fs.appendFileSync(RUN + '/in.fifo', c + '\n'); await sleep(ms); if (logText().length === n && await until(() => logText().length > n, 3000, 50)) await sleep(100); return logText().slice(n).split('\n').map(l => l.replace(/^\[[^\]]*\]: /, '')).filter(Boolean).join('\n') }
 async function until (f, ms = 20000, step = 100) { const e = Date.now() + ms; while (Date.now() < e) { const v = await f(); if (v) return v; await sleep(step) } return null }
 
 function flat (j) { // text of a chat component in any of the shapes the protocol uses
@@ -31,10 +31,10 @@ async function join (name) {
   const calm = async () => { heat = Math.max(0, heat - (Date.now() - last) / 1000); last = Date.now(); if (heat > 6) { await sleep(1100); heat -= 1.1; last = Date.now() } heat++ }
   b.say = async (c, ms = 600) => { await calm(); const n = b.chatLog.length; b.chat(c); await sleep(ms); return b.chatLog.slice(n).join('\n') }
   b.heard = async (re, ms = 15000, from = 0) => until(() => b.chatLog.slice(from).find(l => re.test(l)), ms)
-  b.on('windowOpen', () => { b.openedAt = Date.now() }) // the plugin ignores clicks in the first two ticks of a window
-  b.win = async (c, ms = 4000) => { await calm(); const old = b.currentWindow; b.chat(c); return until(() => b.currentWindow && b.currentWindow !== old && b.currentWindow, ms) }
+  b.on('windowOpen', w => { b.openedAt = Date.now(); b.filled = w }) // comes with the items, currentWindow is set earlier. The plugin ignores clicks in the first two ticks of a window
+  b.win = async (c, ms = 4000) => { await calm(); const old = b.currentWindow; b.chat(c); return until(() => b.currentWindow && b.currentWindow !== old && b.filled === b.currentWindow && b.currentWindow, ms) }
   b.shut = async () => { if (b.currentWindow) { b.closeWindow(b.currentWindow); await sleep(250) } }
-  b.press = async (slot, button = 0, mode = 0, ms = 600) => { const age = Date.now() - (b.openedAt || 0); if (age < 250) await sleep(250 - age); try { await Promise.race([b.clickWindow(slot, button, mode), sleep(800)]) } catch (e) {} await sleep(ms); if (b.currentWindow) seenStyle(b.currentWindow); return b.currentWindow }
+  b.press = async (slot, button = 0, mode = 0, ms = 600) => { const age = Date.now() - (b.openedAt || 0); if (age < 250) await sleep(250 - age); try { await Promise.race([b.clickWindow(slot, button, mode), sleep(800)]) } catch (e) {} await sleep(ms); await until(() => !b.currentWindow || b.filled === b.currentWindow, 3000, 30); if (b.currentWindow) seenStyle(b.currentWindow); return b.currentWindow }
   return b
 }
 function label (it) { // name and description of a menu item
@@ -74,12 +74,13 @@ const slotOf = (w, re) => { const n = w.inventoryStart ?? w.slots.length - 36; f
 async function pos (name) { const r = await cmd(`data get entity ${name} Pos`, 400); const m = r.match(/\[(-?[\d.]+)d, (-?[\d.]+)d, (-?[\d.]+)d\]/); return m ? m.slice(1).map(Number) : null }
 async function block (world, x, y, z, state) { return /passed|Count/i.test(await cmd(`execute in minecraft:${world} if block ${x} ${y} ${z} ${state}`, 250)) }
 function finish (file) {
+  if (/^CRASH /m.test(evidence)) check('RUN', 'the script runs to its end', false)
   if (opened) check('MSG-01', 'text style in every opened window', !wrong.size, `${opened} windows ${[...wrong].join(' ; ')}`)
   const bad = results.filter(r => !r.ok)
   note(`\n${results.length - bad.length}/${results.length} passed`)
-  const dir = path.join(__dirname, '..', '..', 'evidence'); fs.mkdirSync(dir, { recursive: true })
+  const dir = path.join(__dirname, '..', '..', 'evidence', process.env.OSB_DB ? 'mysql' : ''); fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(`${dir}/${file}.txt`, evidence); process.exit(bad.length ? 1 : 0)
 }
 // The plugin ignores a click in the first two ticks of a window. A bot can be that fast, a person cannot.
-async function make (b, re) { let w = await b.win('/is create', 15000); if (!w) return false; let tries = 0; const first = w; while (tries++ < 6 && b.currentWindow === first) { await sleep(250); await b.press(slotOf(first, re)) } w = b.currentWindow; if (!w || slotOf(w, /^Potvrdi/) < 0) { note(b.username + ' has no confirmation after ' + tries + ' clicks'); return false } if (tries > 2) note(b.username + ' needed ' + (tries - 1) + ' clicks'); await sleep(250); const n = b.chatLog.length; await b.press(slotOf(w, /^Potvrdi/), 0, 0, 0); const ok = await b.heard(/Otok je spreman/, 30000, n); await sleep(900); return !!ok }
+async function make (b, re, last = async () => {}) { let w = await b.win('/is create', 15000); if (!w) return false; let tries = 0; const first = w; while (tries++ < 6 && b.currentWindow === first) { await sleep(250); await b.press(slotOf(first, re)) } w = b.currentWindow; if (!w || slotOf(w, /^Potvrdi/) < 0) { note(b.username + ' has no confirmation after ' + tries + ' clicks'); return false } if (tries > 2) note(b.username + ' needed ' + (tries - 1) + ' clicks'); await sleep(250); const n = b.chatLog.length; await last(); await b.press(slotOf(w, /^Potvrdi/), 0, 0, 0); const ok = await b.heard(/Otok je spreman/, 30000, n); await sleep(900); return !!ok }
 module.exports = { styleErrors, make, sleep, check, cmd, until, join, show, slotOf, label, flat, pos, block, note, finish, logText, results, RUN }

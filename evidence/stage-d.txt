@@ -7,20 +7,20 @@ OK  PLAY-02 garden complete
 Dodano igraču
 | Igrač: Vesna
 | Iznos: +12.000 hrastovih dasaka
-| Zapis: admin:9d623392-35f5-4ee7-9a75-af194ce44aaf
+| Zapis: admin:6ee30c16-d57f-4d61-88b3-e63fdd215475
 Dodano igraču
 | Igrač: Vesna
 | Iznos: +12.000 kaldrme
-| Zapis: admin:07156c87-1e13-4062-8f1d-527d812217c4
-OK  SCHEM-03 potato built on A1 :: 29.0 s after the first of 7 orders
-OK  SCHEM-03 pumpkin built on C1 :: 29.0 s after the first of 7 orders
-OK  SCHEM-03 bamboo built on A2 :: 29.0 s after the first of 7 orders
-OK  SCHEM-03 sugar_cane built on C2 :: 29.0 s after the first of 7 orders
-OK  SCHEM-03 melon built on B3 :: 29.0 s after the first of 7 orders
-OK  SCHEM-03 kelp built on A3 :: 29.0 s after the first of 7 orders
-OK  SCHEM-03 cocoa built on C3 :: 31.9 s after the first of 7 orders
+| Zapis: admin:7bb4db02-a202-4d4a-bbf7-092bf6304c4a
+OK  SCHEM-03 potato built on A1 :: 28.7 s after the first of 7 orders
+OK  SCHEM-03 pumpkin built on C1 :: 28.7 s after the first of 7 orders
+OK  SCHEM-03 bamboo built on A2 :: 28.7 s after the first of 7 orders
+OK  SCHEM-03 sugar_cane built on C2 :: 28.7 s after the first of 7 orders
+OK  SCHEM-03 melon built on B3 :: 28.7 s after the first of 7 orders
+OK  SCHEM-03 kelp built on A3 :: 28.7 s after the first of 7 orders
+OK  SCHEM-03 cocoa built on C3 :: 31.6 s after the first of 7 orders
 mspt: Server tick times (avg/min/max) from last 5s, 10s, 1m:
-◴ 1.2/0.4/6.8, 1.4/0.4/6.8, 4.8/0.3/130.1
+◴ 2.2/0.8/6.9, 2.3/0.8/7.3, 8.3/0.8/153.1
 OK  SCHEM-03 sugar_cane: world equals the file :: 130000 blocks, 0 different 
 OK  SCHEM-03 bamboo: world equals the file :: 130000 blocks, 0 different 
 OK  SCHEM-03 pumpkin: world equals the file :: 130000 blocks, 0 different 
@@ -28,36 +28,36 @@ OK  SCHEM-03 potato: world equals the file :: 130000 blocks, 0 different
 OK  SCHEM-03 melon: world equals the file :: 130000 blocks, 0 different 
 OK  SCHEM-03 kelp: world equals the file :: 130000 blocks, 0 different 
 OK  SCHEM-03 cocoa: world equals the file :: 130000 blocks, 0 different 
-OK  SCHEM-03 bamboo: grows :: 364 ripe
-OK  TOOL-01 bamboo: one left click with the OmniTool harvests and replants :: (72, 4, 30) Ubrano +5 bambus
-OK  SCHEM-03 sugar_cane: grows :: 79 ripe
+OK  SCHEM-03 bamboo: grows :: 416 ripe
+OK  TOOL-01 bamboo: one left click with the OmniTool harvests and replants :: (94, 4, 26) Ubrano +3 bambus
+OK  SCHEM-03 sugar_cane: grows :: 111 ripe
 OK  SCHEM-03 bamboo: soil, water and supports unchanged after growth :: 0 different 
-OK  TOOL-01 sugar_cane: one left click with the OmniTool harvests and replants :: (72, 2, 28) Ubrano +1 šećerna trska
+OK  TOOL-01 sugar_cane: one left click with the OmniTool harvests and replants :: (44, 2, 38) Ubrano +1 šećerna trska
 OK  SCHEM-03 sugar_cane: soil, water and supports unchanged after growth :: 0 different 
-OK  SCHEM-03 potato: grows :: 86 ripe
-OK  TOOL-01 potato: one left click with the OmniTool harvests and replants :: (82, 1, 31) Ubrano +2 krumpir
-OK  SCHEM-03 kelp: grows :: 11410 ripe
+OK  SCHEM-03 potato: grows :: 75 ripe
+OK  TOOL-01 potato: one left click with the OmniTool harvests and replants :: (91, 1, 28) Ubrano +2 krumpir
+OK  SCHEM-03 kelp: grows :: 11541 ripe
 OK  SCHEM-03 potato: soil, water and supports unchanged after growth :: 0 different 
-OK  TOOL-01 kelp: one left click with the OmniTool harvests and replants :: (27, 1, 79) Ubrano +2 alga
-OK  SCHEM-03 cocoa: grows :: 3046 ripe
+OK  SCHEM-03 cocoa: grows :: 3034 ripe
+OK  SCHEM-03 melon: grows :: 66 ripe
+OK  TOOL-01 kelp: one left click with the OmniTool harvests and replants :: (94, 2, 16) Ubrano +1 alga
 OK  SCHEM-03 kelp: soil, water and supports unchanged after growth :: 0 different 
-OK  SCHEM-03 pumpkin: grows :: 66 ripe
-OK  SCHEM-03 melon: grows :: 68 ripe
-OK  TOOL-01 cocoa: one left click with the OmniTool harvests and replants :: (27, 2, 58) Ubrano +3 zrno kakaa
-OK  TOOL-01 pumpkin: one left click with the OmniTool harvests and replants :: (65, 1, 33) Ubrano +1 bundeva
+OK  TOOL-01 cocoa: one left click with the OmniTool harvests and replants :: (2, 2, 61) Ubrano +3 zrno kakaa
+OK  SCHEM-03 pumpkin: grows :: 75 ripe
+OK  TOOL-01 melon: one left click with the OmniTool harvests and replants :: (40, 1, 27) Ubrano +4 kriška lubenice
 OK  SCHEM-03 cocoa: soil, water and supports unchanged after growth :: 0 different 
-OK  SCHEM-03 pumpkin: soil, water and supports unchanged after growth :: 0 different 
-OK  TOOL-01 melon: one left click with the OmniTool harvests and replants :: (73, 1, 35) Ubrano +4 kriška lubenice
 OK  SCHEM-03 melon: soil, water and supports unchanged after growth :: 0 different 
+OK  TOOL-01 pumpkin: one left click with the OmniTool harvests and replants :: (0, 1, 33) Ubrano +1 bundeva
+OK  SCHEM-03 pumpkin: soil, water and supports unchanged after growth :: 0 different 
 OK  SCHEM-03 beetroot built on A1 :: 20.8 s after the first of 7 orders
 OK  SCHEM-03 red_mushroom built on C1 :: 20.8 s after the first of 7 orders
 OK  SCHEM-03 carrot built on A2 :: 20.8 s after the first of 7 orders
 OK  SCHEM-03 sweet_berries built on C2 :: 20.8 s after the first of 7 orders
 OK  SCHEM-03 nether_wart built on B3 :: 20.8 s after the first of 7 orders
-OK  SCHEM-03 cactus built on A3 :: 24.4 s after the first of 7 orders
+OK  SCHEM-03 cactus built on A3 :: 24.3 s after the first of 7 orders
 OK  SCHEM-03 torchflower built on C3 :: 27.8 s after the first of 7 orders
 mspt: Server tick times (avg/min/max) from last 5s, 10s, 1m:
-◴ 1.1/0.4/1.8, 1.3/0.4/6.1, 5.1/0.4/195.4
+◴ 2.0/0.9/4.9, 2.1/0.9/6.1, 7.2/0.7/72.8
 OK  SCHEM-03 red_mushroom: world equals the file :: 130000 blocks, 0 different 
 OK  SCHEM-03 carrot: world equals the file :: 130000 blocks, 0 different 
 OK  SCHEM-03 sweet_berries: world equals the file :: 130000 blocks, 0 different 
@@ -65,53 +65,53 @@ OK  SCHEM-03 beetroot: world equals the file :: 130000 blocks, 0 different
 OK  SCHEM-03 cactus: world equals the file :: 130000 blocks, 0 different 
 OK  SCHEM-03 nether_wart: world equals the file :: 130000 blocks, 0 different 
 OK  SCHEM-03 torchflower: world equals the file :: 130000 blocks, 0 different 
-OK  SCHEM-03 beetroot: grows :: 104 ripe
-OK  SCHEM-03 sweet_berries: grows :: 448 ripe
-OK  SCHEM-03 red_mushroom: grows :: 1415 ripe
-OK  TOOL-01 beetroot: one left click with the OmniTool harvests and replants :: (83, 1, 28) Ubrano +1 cikla
-OK  TOOL-01 sweet_berries: one left click with the OmniTool harvests and replants :: (8, 1, 29) Ubrano +2 slatka bobica
-OK  TOOL-01 red_mushroom: one left click with the OmniTool harvests and replants :: (36, 1, 32) Ubrano +1 crvena gljiva
+OK  SCHEM-03 beetroot: grows :: 103 ripe
+OK  SCHEM-03 sweet_berries: grows :: 437 ripe
+OK  SCHEM-03 red_mushroom: grows :: 1445 ripe
+OK  TOOL-01 beetroot: one left click with the OmniTool harvests and replants :: (10, 1, 31) Ubrano +1 cikla
+OK  TOOL-01 sweet_berries: one left click with the OmniTool harvests and replants :: (7, 1, 27) Ubrano +2 slatka bobica
+OK  TOOL-01 red_mushroom: one left click with the OmniTool harvests and replants :: (68, 1, 30) Ubrano +1 crvena gljiva
 OK  SCHEM-03 beetroot: soil, water and supports unchanged after growth :: 0 different 
 OK  SCHEM-03 sweet_berries: soil, water and supports unchanged after growth :: 0 different 
 OK  SCHEM-03 red_mushroom: soil, water and supports unchanged after growth :: 0 different 
-OK  SCHEM-03 carrot: grows :: 80 ripe
-OK  SCHEM-03 nether_wart: grows :: 1615 ripe
-OK  SCHEM-03 cactus: grows :: 818 ripe
-OK  SCHEM-03 torchflower: grows :: 4355 ripe
-OK  TOOL-01 carrot: one left click with the OmniTool harvests and replants :: (41, 1, 33) Ubrano +2 mrkva
-OK  TOOL-01 nether_wart: one left click with the OmniTool harvests and replants :: (83, 1, 30) Ubrano +3 netherska bradavica
-OK  TOOL-01 cactus: one left click with the OmniTool harvests and replants :: (83, 2, 27) Ubrano +1 kaktus
-OK  TOOL-01 torchflower: one left click with the OmniTool harvests and replants :: (52, 1, 28) Ubrano +1 bakljocvijet
+OK  SCHEM-03 carrot: grows :: 83 ripe
+OK  SCHEM-03 nether_wart: grows :: 1691 ripe
+OK  SCHEM-03 cactus: grows :: 842 ripe
+OK  SCHEM-03 torchflower: grows :: 4336 ripe
+OK  TOOL-01 carrot: one left click with the OmniTool harvests and replants :: (42, 1, 29) Ubrano +2 mrkva
+OK  TOOL-01 nether_wart: one left click with the OmniTool harvests and replants :: (20, 1, 30) Ubrano +3 netherska bradavica
+OK  TOOL-01 cactus: one left click with the OmniTool harvests and replants :: (55, 2, 29) Ubrano +1 kaktus
+OK  TOOL-01 torchflower: one left click with the OmniTool harvests and replants :: (32, 1, 30) Ubrano +1 bakljocvijet
 OK  SCHEM-03 carrot: soil, water and supports unchanged after growth :: 0 different 
 OK  SCHEM-03 nether_wart: soil, water and supports unchanged after growth :: 0 different 
 OK  SCHEM-03 cactus: soil, water and supports unchanged after growth :: 0 different 
 OK  SCHEM-03 torchflower: soil, water and supports unchanged after growth :: 0 different 
-OK  SCHEM-03 brown_mushroom built on A1 :: 14.8 s after the first of 5 orders
-OK  SCHEM-03 pitcher_plant built on C1 :: 14.8 s after the first of 5 orders
-OK  SCHEM-03 glow_berries built on A2 :: 14.8 s after the first of 5 orders
+OK  SCHEM-03 brown_mushroom built on A1 :: 14.9 s after the first of 5 orders
+OK  SCHEM-03 pitcher_plant built on C1 :: 14.9 s after the first of 5 orders
+OK  SCHEM-03 glow_berries built on A2 :: 14.9 s after the first of 5 orders
 OK  SCHEM-03 chorus built on C2 :: 17.0 s after the first of 5 orders
 OK  SCHEM-03 sea_pickle built on B3 :: 20.8 s after the first of 5 orders
 mspt: Server tick times (avg/min/max) from last 5s, 10s, 1m:
-◴ 1.2/0.4/7.8, 1.2/0.3/7.8, 2.7/0.3/29.6
+◴ 3.2/1.0/15.7, 2.9/0.8/15.7, 5.6/0.8/51.8
 OK  SCHEM-03 glow_berries: world equals the file :: 130000 blocks, 0 different 
 OK  SCHEM-03 pitcher_plant: world equals the file :: 130000 blocks, 0 different 
 OK  SCHEM-03 chorus: world equals the file :: 130000 blocks, 0 different 
 OK  SCHEM-03 brown_mushroom: world equals the file :: 130000 blocks, 0 different 
 OK  SCHEM-03 sea_pickle: world equals the file :: 130000 blocks, 0 different 
-OK  SCHEM-03 brown_mushroom: grows :: 1188 ripe
-OK  SCHEM-03 chorus: grows :: 564 ripe
-OK  SCHEM-03 glow_berries: grows :: 2340 ripe
-OK  SCHEM-03 pitcher_plant: grows :: 188 ripe
-OK  TOOL-01 brown_mushroom: one left click with the OmniTool harvests and replants :: (2, 1, 40) Ubrano +1 smeđa gljiva
-OK  TOOL-01 glow_berries: one left click with the OmniTool harvests and replants :: (53, 2, 59) Ubrano +2 svjetleća bobica
+OK  SCHEM-03 brown_mushroom: grows :: 1166 ripe
+OK  SCHEM-03 pitcher_plant: grows :: 63 ripe
+OK  SCHEM-03 chorus: grows :: 568 ripe
+OK  SCHEM-03 glow_berries: grows :: 2396 ripe
+OK  TOOL-01 brown_mushroom: one left click with the OmniTool harvests and replants :: (46, 1, 38) Ubrano +1 smeđa gljiva
+OK  TOOL-01 pitcher_plant: one left click with the OmniTool harvests and replants :: (58, 1, 22) Ubrano +1 vrčasta biljka
+OK  TOOL-01 glow_berries: one left click with the OmniTool harvests and replants :: (41, 2, 59) Ubrano +2 svjetleća bobica
 OK  SCHEM-03 brown_mushroom: soil, water and supports unchanged after growth :: 0 different 
-OK  TOOL-01 pitcher_plant: one left click with the OmniTool harvests and replants :: (41, 1, 29) Ubrano +1 vrčasta biljka
-OK  SCHEM-03 glow_berries: soil, water and supports unchanged after growth :: 0 different 
 OK  SCHEM-03 pitcher_plant: soil, water and supports unchanged after growth :: 0 different 
-OK  TOOL-01 chorus: one left click with the OmniTool harvests and replants :: (22, 4, 2) Ubrano +4 chorus plod
+OK  SCHEM-03 glow_berries: soil, water and supports unchanged after growth :: 0 different 
+OK  TOOL-01 chorus: one left click with the OmniTool harvests and replants :: (27, 4, 7) Ubrano +4 chorus plod
 OK  SCHEM-03 chorus: soil, water and supports unchanged after growth :: 0 different 
-OK  SCHEM-03 sea_pickle: grows :: 91 ripe
-OK  TOOL-01 sea_pickle: one left click with the OmniTool harvests and replants :: (68, 1, 24) Ubrano +3 morski krastavac
+OK  SCHEM-03 sea_pickle: grows :: 89 ripe
+OK  TOOL-01 sea_pickle: one left click with the OmniTool harvests and replants :: (28, 1, 32) Ubrano +3 morski krastavac
 OK  SCHEM-03 sea_pickle: soil, water and supports unchanged after growth :: 0 different 
 OK  TOOL-01 no dropped items in the garden :: Test failed
 --- chat

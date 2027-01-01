@@ -6,8 +6,8 @@ P=R+'/server.pid';F=R+'/in.fifo';L=R+'/console.log'
 PAPER=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/run/paper.jar'
 a=sys.argv[1]
 def alive():
-    # The number may belong to another program after a restart of the computer.
-    try: return 'paper.jar' in subprocess.run(['ps','-o','command=','-p',str(int(open(P).read()))],capture_output=True,text=True).stdout
+    # A killed server can stay behind as a zombie, and its number may belong to another program after a restart of the computer.
+    try: s=subprocess.run(['ps','-o','stat=','-o','command=','-p',str(int(open(P).read()))],capture_output=True,text=True).stdout.strip(); return 'paper.jar' in s and s[0]!='Z'
     except Exception: return False
 def wait(text,start,t):
     e=time.time()+t
@@ -24,7 +24,7 @@ if a=='start':
     env=dict(os.environ)
     java=env['JAVA_HOME']+'/bin/java'
     # the shell keeps the fifo open for writing so the server never sees end of input
-    p=subprocess.Popen([java,'-Xms1G','-Xmx2G']+sys.argv[2:]+['-jar',PAPER,'--nogui'],cwd=R,stdin=os.open(F,os.O_RDWR),stdout=open(L,'a'),stderr=subprocess.STDOUT,start_new_session=True,env=env)
+    p=subprocess.Popen([java,'-Xms1G','-Xmx2G','-Dterminal.ansi=false','-Dnet.kyori.ansi.colorLevel=none']+sys.argv[2:]+['-jar',PAPER,'--nogui'],cwd=R,stdin=os.open(F,os.O_RDWR),stdout=open(L,'a'),stderr=subprocess.STDOUT,start_new_session=True,env=env)
     open(P,'w').write(str(p.pid))
     print('started' if wait('Done (',0,100) else 'NOT STARTED')
 elif a=='cmd':

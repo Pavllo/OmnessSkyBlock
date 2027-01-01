@@ -7,9 +7,11 @@ import java.util.UUID;
 import net.omnessempire.skyblock.OmnessSkyBlock;
 import net.omnessempire.skyblock.data.IslandState;
 import net.omnessempire.skyblock.data.Reject;
+import net.omnessempire.skyblock.data.Store;
 import net.omnessempire.skyblock.game.Game;
 import net.omnessempire.skyblock.game.Perm;
 import net.omnessempire.skyblock.msg.Messages.Unit;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -41,6 +43,7 @@ public final class Transfers {
             Material m = Material.valueOf(item);
             IslandState s = pl.own(p.getUniqueId());
             if (pl.frozen) throw new Reject("maintenance");
+            if (!pl.store.available()) throw new Reject("storage");
             if (!pl.cfg.stockItems().contains(item)) throw new Reject("not-stock");
             if (!Perm.can(s, p.getUniqueId(), Perm.STOCK_DEPOSIT)) throw new Reject("no-permission");
             long have = count(p, m), n = amount == -1 ? Math.min(have, Game.capacity(s, pl.cfg) - s.stock(item)) : amount;
@@ -61,15 +64,24 @@ public final class Transfers {
             line("OK", op);
             pl.harvest.hold();
             pl.change(s.id, op, "deposit", p.getUniqueId(), t -> { Game.deposit(t, pl.cfg, item, n); return null; }).whenComplete((v, e) -> pl.sync(() -> {
-                if (e != null) {
-                    // The items return to the player. A journal entry stays when the storage itself failed.
-                    Throwable c = e instanceof java.util.concurrent.CompletionException ? e.getCause() : e;
-                    if (c instanceof Reject) { p.getInventory().addItem(new ItemStack(m, (int) n)); p.saveData(); pl.harvest.release(); }
-                    pl.fail(p, e);
-                } else { pl.harvest.release(); pl.say(p, "stock.deposited", "amount", n, "item", new Unit(item, n)); }
+                // A refused deposit returns the items. When the storage failed nobody knows whether it was stored, so the same operation is repeated.
+                if (e instanceof Store.Unavailable) book(p.getUniqueId(), s.id, op, item, n);
+                else { if (e != null) { p.getInventory().addItem(new ItemStack(m, (int) n)); p.saveData(); } pl.harvest.release(); }
+                if (e instanceof Store.Unavailable) pl.unsure(p);
+                else if (e != null) pl.fail(p, e);
+                else pl.say(p, "stock.deposited", "amount", n, "item", new Unit(item, n));
                 done.run();
             }));
         } catch (Reject e) { pl.fail(p, e); }
+    }
+
+    /** A deposit whose items already left the inventory. */
+    private void book(UUID player, UUID island, String op, String item, long n) {
+        pl.settle(island, op, "deposit", null, t -> { Game.addStock(t, item, n); t.ledger(item, n, "deposit"); }).whenComplete((v, e) -> pl.sync(() -> {
+            pl.harvest.release();
+            if (e == null) pl.say(Bukkit.getPlayer(player), "stock.deposited", "amount", n, "item", new Unit(item, n));
+            else pl.getLogger().severe("Deposit " + op + " of " + player + " could not be booked: " + n + " " + item);
+        }));
     }
 
     /** The amount first moves to a personal mailbox entry and from there to the inventory. */
@@ -93,6 +105,7 @@ public final class Transfers {
             IslandState s = pl.own(p.getUniqueId());
             IslandState.Mail m = s.mail.get(id);
             if (m == null) return;
+            if (!pl.store.available()) throw new Reject("storage");
             int room = room(p, Material.valueOf(m.item()));
             if (room <= 0) throw new Reject("inventory-full");
             long n = Math.min(room, m.amount());
@@ -100,8 +113,9 @@ public final class Transfers {
             line("G", op, s.id.toString(), p.getUniqueId().toString(), m.item(), "" + n);
             pl.harvest.hold();
             pl.change(s.id, op, "mail", p.getUniqueId(), t -> Game.takeMail(t, id, n)).whenComplete((v, e) -> pl.sync(() -> {
-                if (e != null) { pl.harvest.release(); pl.fail(p, e); return; }
-                if (!p.isOnline()) { giveBack(s.id, p.getUniqueId(), op, m.item(), n); return; }
+                if (e instanceof Store.Unavailable) undelivered(s.id, p.getUniqueId(), op, m.item(), n);
+                else if (e == null && !p.isOnline()) giveBack(s.id, p.getUniqueId(), op, m.item(), n);
+                if (e != null || !p.isOnline()) { pl.harvest.release(); if (e != null) pl.fail(p, e); return; }
                 ItemStack stack = new ItemStack(Material.valueOf(v.item()), (int) v.amount());
                 p.getInventory().addItem(stack).values().forEach(x -> giveBack(s.id, p.getUniqueId(), op + ":rest", v.item(), x.getAmount()));
                 p.saveData();
@@ -114,7 +128,14 @@ public final class Transfers {
     }
 
     private void giveBack(UUID island, UUID player, String op, String item, long n) {
-        pl.store.change(island, "return:" + op, "mail-return", null, t -> { t.s.mail.put("return:" + op.hashCode() + ":" + t.now, new IslandState.Mail(player.toString(), item, n)); return null; }).whenComplete((v, e) -> pl.sync(pl.harvest::release));
+        pl.harvest.hold();
+        pl.settle(island, "return:" + op, "mail-return", null, t -> t.s.mail.put("return:" + op.hashCode() + ":" + t.now, new IslandState.Mail(player.toString(), item, n))).whenComplete((v, e) -> pl.sync(pl.harvest::release));
+    }
+
+    /** The items never reached the player. They go back only when the mailbox really lost them. */
+    private void undelivered(UUID island, UUID player, String op, String item, long n) {
+        pl.harvest.hold();
+        pl.insist(() -> pl.store.known(op)).whenComplete((k, e) -> pl.sync(() -> { if (Boolean.TRUE.equals(k)) giveBack(island, player, op, item, n); pl.harvest.release(); }));
     }
 
     /** Finishes transfers cut by a crash: confirmed deposits are booked, undelivered items return to the mailbox. */
@@ -127,11 +148,8 @@ public final class Transfers {
             if (c[0].equals("D")) {
                 if (!ok) { pl.getLogger().warning("Deposit " + c[1] + " was cut before the items left the inventory, nothing was booked"); continue; }
                 pl.harvest.hold();
-                pl.store.change(island, c[1], "deposit", null, t -> { Game.addStock(t, c[4], n); t.ledger(c[4], n, "deposit"); return null; }).whenComplete((v, e) -> pl.sync(pl.harvest::release));
-            } else if (!ok) {
-                pl.harvest.hold();
-                pl.store.known(c[1]).whenComplete((k, e) -> pl.sync(() -> { if (Boolean.TRUE.equals(k)) giveBack(island, player, c[1], c[4], n); else pl.harvest.release(); }));
-            }
+                book(player, island, c[1], c[4], n);
+            } else if (!ok) undelivered(island, player, c[1], c[4], n);
         }
     }
 }

@@ -5,6 +5,7 @@ import java.util.UUID;
 import net.omnessempire.skyblock.OmnessSkyBlock;
 import net.omnessempire.skyblock.data.IslandState;
 import net.omnessempire.skyblock.data.Reject;
+import net.omnessempire.skyblock.data.Store;
 import net.omnessempire.skyblock.data.Store.Job;
 import net.omnessempire.skyblock.game.Game;
 import net.omnessempire.skyblock.msg.Messages.Unit;
@@ -51,20 +52,25 @@ public final class Vault {
             if (n <= 0 || n > 1_000_000_000L) throw new Reject("bad-number");
             IslandState s = pl.own(p.getUniqueId());
             Job j = new Job("vault:" + UUID.randomUUID(), s.id, "VAULT", p.getUniqueId().toString(), "deposit", "RESERVED", n, "", System.currentTimeMillis());
-            pl.act(p, j.id(), "vault-start", t -> { t.job(j); return null; }, v -> {
+            pl.change(s.id, j.id(), "vault-start", p.getUniqueId(), t -> { t.job(j); return null; }).whenComplete((v, e) -> pl.sync(() -> {
+                if (e != null) {
+                    pl.fail(p, e);
+                    if (e instanceof Store.Unavailable) pl.insist(() -> pl.store.job(j.with("CANCELLED"))); // no money was taken yet
+                    return;
+                }
                 Answer a = take(eco, p, n);
                 switch (a) {
                     case PAID -> finish(j, p, done);
-                    case REFUSED -> { pl.store.job(j.with("CANCELLED")); pl.fail(p, new Reject("vault-refused")); }
-                    case UNKNOWN -> { pl.store.job(j.with("UNCLEAR")); pl.store.audit(p.getUniqueId(), "vault transfer " + j.id() + " of " + n + " is unclear"); pl.fail(p, new Reject("vault-unclear")); }
+                    case REFUSED -> { pl.insist(() -> pl.store.job(j.with("CANCELLED"))); pl.fail(p, new Reject("vault-refused")); }
+                    case UNKNOWN -> { pl.insist(() -> pl.store.job(j.with("UNCLEAR"))); pl.store.audit(p.getUniqueId(), "vault transfer " + j.id() + " of " + n + " is unclear"); pl.fail(p, new Reject("vault-unclear")); }
                 }
-            });
+            }));
         } catch (Reject e) { pl.fail(p, e); }
     }
 
     /** Also used by an administrator who checked that the external account was charged. */
     public void finish(Job j, Player p, Runnable done) {
-        pl.store.change(j.island(), j.id() + ":done", "vault", UUID.fromString(j.target()), t -> { Game.addCoins(t, j.coins(), "vault:" + j.id()); t.job(j.with("DONE")); return null; })
+        pl.settle(j.island(), j.id() + ":done", "vault", UUID.fromString(j.target()), t -> { Game.addCoins(t, j.coins(), "vault:" + j.id()); t.job(j.with("DONE")); })
                 .whenComplete((v, e) -> pl.sync(() -> { if (e != null) { pl.fail(p, e); return; } if (p != null) pl.say(p, "refund-in", "amount", j.coins(), "unit", new Unit("money", j.coins())); done.run(); }));
     }
 }

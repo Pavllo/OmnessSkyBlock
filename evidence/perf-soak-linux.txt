@@ -1,0 +1,16 @@
+Intel(R) Xeon(R) Processor @ 2.10GHz x 4 · 16 GB · Linux 6.18.44-fc-v5796 · server heap 2 GB · view 6, simulation 5 · clients on the same computer
+start: heap 227 MB, rss 1280 MB, load 2.1 1.7 1.8
+OK  PERF-01 players 1 to 4: island and garden while the others play :: islands 3949, 11113, 10710, 9651 ms, inside the garden after 24571, 24694, 37336, 37536 ms
+OK  PERF-01 players 5 to 8: island and garden while the others play :: islands 3144, 3550, 3656, 3988 ms, inside the garden after 19557, 19256, 36332, 36634 ms
+5 min: tps *20.0, *20.0, 20.0, *20.0, 20.0 | 5.0/6.7/9.5/39.4;  5.0/7.0/10.0/61.5 | heap after GC 743 MB, rss 2406 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 57 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | {"swings":2160,"menus":718,"moves":1081,"errors":0}
+10 min: tps *20.0, *20.0, *20.0, 20.0, 19.99 | 5.3/6.4/8.8/42.4;  4.9/6.5/8.6/49.4 | heap after GC 809 MB, rss 2409 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 57 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | {"swings":3859,"menus":1283,"moves":1943,"errors":0}
+15 min: tps *20.0, 20.0, 20.0, 19.99, 19.99 | 5.4/7.6/9.8/55.6;  5.1/7.9/10.4/55.6 | heap after GC 741 MB, rss 2410 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 57 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | {"swings":5532,"menus":1840,"moves":2778,"errors":0}
+OK  PERF-01 15 minutes with 8 players: TPS :: 20,20,19.99
+OK  PERF-01 memory after GC does not keep growing :: 743, 809, 741 MB
+OK  PERF-01 nobody was disconnected :: 
+OK  PERF-01 no errors in the server log :: 
+OK  PERF-01 queue empty, nothing reserved
+{"swings":5532,"menus":1840,"moves":2780,"errors":0}
+OK  MSG-01 text style in every opened window :: 16 windows 
+
+8/8 passed

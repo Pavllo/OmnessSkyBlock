@@ -1,0 +1,33 @@
+OK  REC-01 island
+OK  REC-01 garden
+Vesna kicked {"type":"string","value":"Server closed"}
+OK  REC-01 killed 0 ms after the payment, start 1 :: finished before kill: false, plot empty, coins 100000 -> 100000, reserved 0
+OK  REC-01 killed 0 ms after the payment, start 2 :: finished before kill: false, plot empty, coins 100000 -> 100000, reserved 0
+OK  REC-01 killed 150 ms after the payment, start 1 :: finished before kill: false, plot active, coins 100000 -> 99650, reserved 0
+OK  REC-01 killed 150 ms after the payment, start 2 :: finished before kill: false, plot active, coins 100000 -> 99650, reserved 0
+comparison after the crash finished: true, 3504 ms
+OK  REC-01 C1 equals the file :: 0 of 130000 
+OK  REC-01 killed 700 ms after the payment, start 1 :: finished before kill: false, plot active, coins 99650 -> 99300, reserved 0
+OK  REC-01 killed 700 ms after the payment, start 2 :: finished before kill: false, plot active, coins 99650 -> 99300, reserved 0
+comparison after the crash finished: true, 7514 ms
+OK  REC-01 A2 equals the file :: 0 of 130000 
+OK  REC-01 killed 2500 ms after the payment, start 1 :: finished before kill: false, plot active, coins 99300 -> 98950, reserved 0
+OK  REC-01 killed 2500 ms after the payment, start 2 :: finished before kill: false, plot active, coins 99300 -> 98950, reserved 0
+comparison after the crash finished: true, 10509 ms
+OK  REC-01 C2 equals the file :: 0 of 130000 
+Vesna kicked {"type":"string","value":"Server closed"}
+OK  REC-01 after a clean stop and start the queue is empty and nothing was paid twice :: 3 farms, coins 98950
+server warnings:
+2027-01-01T19:47:06.561391312Z ServerMain WARN Advanced terminal features are not available in this environment
+[19:47:14 WARN]: ****************************
+[19:47:14 WARN]: YOU ARE RUNNING THIS SERVER AS AN ADMINISTRATIVE OR ROOT USER. THIS IS NOT ADVISED.
+[19:47:14 WARN]: YOU ARE OPENING YOURSELF UP TO POTENTIAL RISKS WHEN DOING THIS.
+[19:47:14 WARN]: FOR MORE INFORMATION, SEE https://madelinemiller.dev/blog/root-minecraft-server/
+[19:47:14 WARN]: ****************************
+[19:47:15 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[19:47:15 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[19:47:15 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[19:47:15 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+OK  MSG-01 text style in every opened window :: 27 windows 
+
+15/15 passed

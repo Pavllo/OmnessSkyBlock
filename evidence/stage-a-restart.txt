@@ -1,7 +1,7 @@
 OK  RUN-01 player is back on the island after a restart :: 0.5,20,2.5
 Otok
 | Vlasnik: Ana
-| ID: a5ae7f5e-d775-4f9e-985a-23216a27d647
+| ID: 10bd4612-043e-4450-ac2b-c0c9dd0c6e92
 | Članovi: 1
 | Stanje: READY
 | Vrt: NONE

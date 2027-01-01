@@ -1,5 +1,5 @@
-OK  SCHEM-02 Cvita arrives at Y=20 on a separate place without bedrock :: 512.5,20,2.5 1422 blocks 9 water
-OK  SCHEM-02 Iva arrives at Y=20 on a separate place without bedrock :: 512.5,20,514.5 1862 blocks 0 water
+OK  SCHEM-02 Cvita arrives at Y=20 on a separate place without bedrock :: 512.5,20,514.5 1422 blocks 9 water
+OK  SCHEM-02 Iva arrives at Y=20 on a separate place without bedrock :: 0.5,20,2.5 1862 blocks 0 water
 OK  SCHEM-02 Dino arrives at Y=20 on a separate place without bedrock :: 0.5,20,514.5 1568 blocks 0 water
 OK  SCHEM-02 Ema arrives at Y=20 on a separate place without bedrock :: -511.5,20,514.5 1754 blocks 0 water
 OK  SCHEM-02 all five islands were created :: true,true,true,true,true
@@ -11,11 +11,11 @@ Pozivnica u tim
 | Vrijedi: 120 s
 
 OK  PLAY-01 member joined
-OK  PLAY-01 member is on the team island :: 0.5,20,2.5
+OK  PLAY-01 member is on the team island :: 512.5,20,2.5
 OK  PLAY-01 member reads team chat :: OmnessSkyBlock | Tim | Vlasnik Ana: Tajna 123
 OK  PLAY-01 stranger does not
 OK  PLAY-01 locked island refuses a visitor :: OmnessSkyBlock | Taj otok je zatvoren za posjetitelje
-OK  PLAY-01 open island can be visited :: 0.5,20,2.5
+OK  PLAY-01 open island can be visited :: 512.5,20,2.5
 OK  PLAY-01 owner builds
 OK  PLAY-01 visitor cannot build :: Dobro došli kući
 OK  PLAY-01 visitor cannot break
@@ -24,7 +24,7 @@ OK  PLAY-04 one block outside is refused
 OK  PLAY-05 piston does not reach over the border
 OK  PLAY-05 water stays inside
 OK  PLAY-05 explosion only touches its own island
-OK  PLAY-05 hopper does not feed over the border :: 33, 30, 15 has the following block data: []
+OK  PLAY-05 hopper does not feed over the border :: 545, 30, 15 has the following block data: []
 OK  PLAY-04 cobblestone forms on the third block
 # Misije (45)
 10 grass_block: Otok | Skupina misija | Statistika | | Misije: 6 | | Nagrade čekaju: 0 | Klikni za otvaranje
@@ -50,7 +50,7 @@ OK  PLAY-04 third spawner is refused at the limit of 2 :: OmnessSkyBlock | Doseg
 Dodano igraču
 | Igrač: Ana
 | Iznos: +5.000 novčića
-| Zapis: admin:48c4695c-b808-4b05-a4af-48dc4935a819
+| Zapis: admin:c9d7661d-86d4-42f4-8cab-a2c3a4d2e41b
 # Nadogradnje otoka (27)
 10 map: Površina otoka | Prostor za gradnju | Statistika | | Razina: 0/4 | | Trenutno: 65 × 65 blokova | | Sljedeće: 97 × 97 blokova | Cijena | | Novčići: 1.000 | Klikni za nadogradnju
 12 player_head: Veličina tima | Najviše članova | Statistika | | Razina: 0/3 | | Trenutno: do 4 članova | | Sljedeće: do 6 članova | Cijena | | Novčići: 1.500 | Klikni za nadogradnju
@@ -71,12 +71,12 @@ Nadogradnja kupljena
 
 OK  GUI-02 fast double click buys one level :: Otok
 | Vlasnik: Ana
-| ID: cbb5a102-e071-4619-adc9-675e6f9bf9b5
+| ID: 046d5111-1a44-4a2d-b1f3-3e987357f952
 | Članovi: 2
 | Stanje: READY
 | Vrt: NONE
 | Svijet: omness_islands
-| Položaj: 0 20 0
+| Položaj: 512 20 0
 | Površina: 97 × 97
 | Novčići: 4.000
 | Rezervirano: 0
@@ -89,12 +89,12 @@ OK  PLAY-01 kicked member loses the open menu :: OmnessSkyBlock | Više nisi čl
 OK  PLAY-01 and team chat :: OmnessSkyBlock | Još nemaš otok
 Otok
 | Vlasnik: Ana
-| ID: cbb5a102-e071-4619-adc9-675e6f9bf9b5
+| ID: 046d5111-1a44-4a2d-b1f3-3e987357f952
 | Članovi: 1
 | Stanje: READY
 | Vrt: NONE
 | Svijet: omness_islands
-| Položaj: 0 20 0
+| Položaj: 512 20 0
 | Površina: 97 × 97
 | Novčići: 4.000
 | Rezervirano: 0

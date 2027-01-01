@@ -1,0 +1,23 @@
+Intel(R) Xeon(R) Processor @ 2.10GHz x 4 · 16 GB · Linux 6.18.44-fc-v5796 · server heap 4 GB · view 6, simulation 5 · clients on the same computer
+start: heap 229 MB, rss 1252 MB, load 1.5 1.3 2.4
+OK  PERF-01 players 1 to 4: island and garden while the others play :: islands 12947, 4455, 9720, 11341 ms, inside the garden after 26902, 40347, 40548, 27007 ms
+4 players: tps *20.0, *20.0, 20.0, 19.99, 20.0 | 2.7/4.5/6.7/35.0;  2.2/4.2/6.2/41.4 | rss 1919 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 39 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 10 | computer load 0.6 1.2 2.2
+OK  PERF-01 4 players, last minute :: TPS 20, tick median 4.2 ms, 95 % 6.2 ms, max 41.4 ms
+OK  PERF-01 players 5 to 8: island and garden while the others play :: islands 2722, 2722, 3134, 3449 ms, inside the garden after 34057, 34169, 18113, 18024 ms
+8 players: tps 20.0, *20.0, *20.0, *20.0, 20.0 | 5.7/7.8/10.5/61.3;  4.4/7.6/11.0/81.4 | rss 2481 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 39 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | computer load 1.2 1.2 2.0
+OK  PERF-01 8 players, last minute :: TPS 20, tick median 7.6 ms, 95 % 11 ms, max 81.4 ms
+OK  PERF-01 players 9 to 12: island and garden while the others play :: islands 2615, 2717, 3147, 3248 ms, inside the garden after 18918, 18820, 36963, 37063 ms
+12 players: tps 20.0, 20.0, *20.0, 20.0, 20.0 | 7.5/10.2/14.6/75.5;  7.5/10.9/14.8/85.5 | rss 3107 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 52 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | computer load 1.1 1.1 1.8
+OK  PERF-01 12 players, last minute :: TPS 20, tick median 10.9 ms, 95 % 14.8 ms, max 85.5 ms
+OK  PERF-01 players 13 to 16: island and garden while the others play :: islands 2868, 2750, 3254, 3355 ms, inside the garden after 24305, 24305, 47921, 48122 ms
+16 players: tps *20.0, *20.0, *20.0, *20.0, 20.0 | 12.2/15.9/21.4/93.5;  10.4/14.7/19.4/102.4 | rss 3801 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 52 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | computer load 1.3 1.4 1.8
+OK  PERF-01 16 players, last minute :: TPS 20, tick median 14.7 ms, 95 % 19.4 ms, max 102.4 ms
+OK  PERF-01 players 17 to 20: island and garden while the others play :: islands 2722, 2822, 3214, 3316 ms, inside the garden after 31009, 62258, 61809, 31210 ms
+20 players: tps 20.0, *20.0, *20.0, 20.0, *20.0 | 12.6/17.6/23.2/123.6;  12.1/19.0/24.7/139.1 | rss 4323 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 72 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | computer load 2.3 1.9 1.9
+OK  PERF-01 20 players, last minute :: TPS 20, tick median 19 ms, 95 % 24.7 ms, max 139.1 ms
+OK  PERF-01 no errors in the server log :: 
+OK  PERF-01 queue empty, nothing reserved
+{"swings":9100,"menus":3026,"moves":4590,"errors":0}
+OK  MSG-01 text style in every opened window :: 40 windows 
+
+13/13 passed

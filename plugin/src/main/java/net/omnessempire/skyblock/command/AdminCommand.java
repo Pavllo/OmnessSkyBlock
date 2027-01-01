@@ -233,7 +233,7 @@ public final class AdminCommand implements TabExecutor {
         if (item && !pl.cfg.stockItems().contains(currency)) throw new Reject("not-stock");
         UUID actor = to instanceof Player p ? p.getUniqueId() : null;
         String op = "admin:" + UUID.randomUUID(), reason = "admin:" + why;
-        pl.change(s.id, op, "admin", actor, t -> {
+        pl.change(to, s.id, op, "admin", actor, t -> {
             if (item) {
                 if (n < 0 && t.s.stockFree(currency) < -n) throw new Reject("missing", "quantity", -n - t.s.stockFree(currency), "unit", currency);
                 if (n > 0 && t.s.stock(currency) + n > Game.capacity(t.s, pl.cfg)) throw new Reject("stock-full");
@@ -249,13 +249,12 @@ public final class AdminCommand implements TabExecutor {
                 t.s.xpSaldo += n; t.ledger(Game.XP, n, reason);
             }
             return t.s;
-        }).whenComplete((v, e) -> pl.sync(() -> {
-            if (e != null) { pl.fail(to, e); return; }
+        }, v -> {
             audit(to, "balance " + s.id + " " + currency + " " + n + " " + why);
             String key = item ? currency : currency.equals(Game.COINS) ? "money" : "xp";
             pl.say(to, n > 0 ? "admin.given" : "admin.taken", "amount", Math.abs(n), "unit", new Unit(key, Math.abs(n)), "player", who, "id", new Raw(op));
             if (currency.equals(Game.XP) && n > 0) for (Player p : pl.members(v)) pl.say(p, "xp", "amount", n, "xp", new Unit("xp", n), "available", v.xpFree());
-        }));
+        });
     }
 
     private void migrate(CommandSender to, String target, String mode) {

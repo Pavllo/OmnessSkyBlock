@@ -1,0 +1,33 @@
+OK  DB-03 island stored in MySQL
+OK  DB-03 farm ordered, the price is reserved :: 350
+OK  DB-03 first action without the database: a clear message and no confirmation :: OmnessSkyBlock | Baza nije odgovorila. Potvrda stiže ako je promjena spremljena
+OK  DB-03 the overview says that the storage is down :: Stanje: baza nije dostupna
+OK  DB-03 purchase is refused at once :: 1469 ms with menus
+OK  DB-03 known outage: handed items stay with the player :: 16 -> 16 planks
+OK  DB-03 wheat cannot be picked and stays ripe :: OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno
+OK  DB-03 islands stay protected :: grass at (2, 19, 2): true true, with bypass false
+OK  DB-03 the farm stands, but nobody hears that it is finished :: Parcela B3: BUILDING, potato
+OK  DB-03 the database is back: the farm is finished by itself :: 5747 ms after the start of MySQL
+OK  DB-03 paid exactly once :: 10000 -> 9650, reserved 0
+OK  DB-03 items handed in at the start of the outage are booked once :: 48 waiting, stock 132
+OK  DB-03 the outage is in the log once, with its end :: 1
+OK  DB-03 lost answer, payment: booked once and confirmed after the outage :: 9650 -> 9657, confirmed 1
+OK  DB-03 lost answer, items handed in: booked once :: 132 -> 142, 0 left in the inventory
+OK  DB-03 lost answer, wheat: booked once :: 1 picked, stock 0 -> 1
+OK  DB-03 lost answer, farm order: building starts after the outage, paid once :: 9657 -> 9307, reserved 0, Parcela C3: ACTIVE, potato
+OK  DB-03 lost answer, new island: one island is built after the outage :: 2 islands, (512.5, 20, 2.5)
+OK  DB-03 lost answer, removal of an island: the countdown goes on and the island is removed :: code 6495, 1 islands
+OK  DB-03 killed 250 ms into 250 payments: exactly the confirmed ones are there :: confirmed 24, balance +24, in MySQL 9331, operations 24 -> 49
+OK  DB-03 killed 250 ms into 250 payments: picked wheat is booked once :: 1 picked, stock 1 -> 2
+OK  DB-03 killed 440 ms into 250 payments: exactly the confirmed ones are there :: confirmed 66, balance +66, in MySQL 9397, operations 49 -> 117
+OK  DB-03 killed 440 ms into 250 payments: picked wheat is booked once :: 6 picked, stock 2 -> 8
+OK  DB-03 killed 630 ms into 250 payments: exactly the confirmed ones are there :: confirmed 130, balance +130, in MySQL 9527, operations 117 -> 249
+OK  DB-03 killed 630 ms into 250 payments: picked wheat is booked once :: 8 picked, stock 8 -> 16
+OK  DB-03 killed 820 ms into 250 payments: exactly the confirmed ones are there :: confirmed 183, balance +183, in MySQL 9710, operations 249 -> 434
+OK  DB-03 killed 820 ms into 250 payments: picked wheat is booked once :: 11 picked, stock 16 -> 27
+OK  DB-03 server killed during the outage: wheat and items come back once :: 1 of 3 picked, stock 27 -> 28; planks handed in true, in the inventory 0 then 0, stock 126 -> 158
+[20:14:12 INFO]: [OmnessSkyBlock] Recovered harvest harvest:a5308735-e182-4a87-b0be-3f956072b195
+OK  DB-03 after that restart every building is checked and the storage stays available :: 0 errors
+OK  MSG-01 text style in every opened window :: 31 windows 
+
+30/30 passed

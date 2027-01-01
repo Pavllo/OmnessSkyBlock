@@ -6,7 +6,7 @@ const ticks = async what => { const o = (await cmd('spark tps', 1500)).split('\n
 const open = async (p, plot) => { let w = await p.win('/garden menu'); w = await p.press(slotOf(w, new RegExp('Parcela ' + plot)), 0, 0, 400); const u = slotOf(w, /Otključaj/); if (u >= 0) { w = await p.press(u, 0, 0, 400); w = await p.press(slotOf(w, /^Potvrdi/), 0, 0, 700) } w = await p.press(slotOf(w, /Izgradi|Zamijeni/), 0, 0, 400); w = await p.press(2, 0, 0, 500); if (/Licenca usjeva/.test(require('./lib').show(w))) w = await p.press(slotOf(w, /^Potvrdi/), 0, 0, 700); return w }
 const PLOTS = ['A1', 'C1', 'A2', 'C2', 'B3', 'A3', 'C3']
 ;(async () => {
-  note(execSync('sysctl -n machdep.cpu.brand_string hw.memsize; sw_vers -productVersion').toString().trim().replace(/\n/g, ' · ') + ' · server heap 2 GB · view 6, simulation 5'); await sleep(10000); await ticks('idle, nobody online')
+  const os = require('os'); note([os.cpus()[0].model + ' x ' + os.cpus().length, Math.round(os.totalmem() / 2 ** 30) + ' GB', os.type() + ' ' + os.release()].join(' · ') + ' · server heap 2 GB · view 6, simulation 5'); await sleep(10000); await ticks('idle, nobody online')
   const owners = []
   const ROUNDS = process.argv[2] === 'farms' ? 1 : 3 // farms: only one garden, then the farm part
   for (let r = 0; r < ROUNDS; r++) {

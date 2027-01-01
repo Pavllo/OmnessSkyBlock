@@ -27,7 +27,7 @@ OK  TER-05 garden finished
 OK  TER-05 later parts did not restore the ripe start :: 12
 T0 kicked {"type":"string","value":"Server closed"}
 OK  TER-05 same after a restart :: 12
-OK  TER-03 kelp built 200 blocks per tick :: 32990 ms
+OK  TER-03 kelp built 200 blocks per tick :: 33743 ms
 OK  TER-03 kelp pool, glass and water equal the file after building :: 0 of 135252 
 OK  TER-03 nothing fell or was dropped in the garden after building :: falling_block 0, item 0
 T0 kicked {"type":"string","value":"Server closed"}
@@ -57,7 +57,7 @@ Nadogradnja kupljena
 1 lime_dye: +2.000 novčića | Uplata | | Razlog: Administrator | | Igrač: sustav | | Prije: 0 h 0 min
 2 red_dye: −98.492 novčića | Trošak | | Razlog: Administrator | | Igrač: sustav | | Prije: 0 h 0 min
 3 lime_dye: +192 novčića | Uplata | | Razlog: Prodaja | | Igrač: T0 | | Prije: 0 h 0 min
-4 red_dye: −1.500 novčića | Trošak | | Razlog: Gradnja farme | | Igrač: T0 | | Prije: 0 h 0 min
+4 red_dye: −1.500 novčića | Trošak | | Razlog: Gradnja farme | | Igrač: T0 | | Prije: 0 h 1 min
 5 lime_dye: +100.000 novčića | Uplata | | Razlog: Administrator | | Igrač: sustav | | Prije: 0 h 1 min
 45 arrow: Natrag
 49 barrier: Zatvori

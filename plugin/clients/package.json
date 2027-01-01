@@ -1,0 +1,7 @@
+{
+  "name": "omness-clients",
+  "private": true,
+  "dependencies": {
+    "mineflayer": "^4.39.1"
+  }
+}

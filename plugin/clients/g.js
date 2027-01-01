@@ -1,14 +1,13 @@
 // Stage E: SQLite -> MySQL -> new SQLite on a live server, loss of the database, backup restored into another folder.
 // Needs clients/mysql.sh start. OSB_RUN is the first server, <OSB_RUN>-restored is created from the backup.
 const fs = require('fs'), path = require('path'), { execSync } = require('child_process'); const { sleep, check, cmd, until, join, slotOf, show, note, finish, make, RUN, logText } = require('./lib')
-const SQL = __dirname + '/../../.tools/mysql/mysql-8.4.7-macos15-arm64/bin/mysql --no-defaults -uroot -S /tmp/osb-mysql.sock'
 process.env.OSB_RUN = process.env.OSB_RUN || 'run'; process.env.OMNESS_DB_USER = 'root'; process.env.OMNESS_DB_PASSWORD = ''
 const sh = c => execSync(c, { env: process.env, stdio: ['ignore', 'pipe', 'pipe'] }).toString().trim(), srv = (a, run) => sh(`OSB_RUN=${run || process.env.OSB_RUN} python3 ${__dirname}/server.py ${a}`)
 const CFG = RUN + '/plugins/OmnessSkyBlock/', edit = x => fs.writeFileSync(CFG + 'config.yml', x(fs.readFileSync(CFG + 'config.yml', 'utf8')))
 const newest = () => { const l = fs.readdirSync(CFG + 'backups').filter(d => /^\d/.test(d)).sort(); return CFG + 'backups/' + l[l.length - 1] }
 async function restore (last, money, kind, change) { // data.db of a backup is always SQLite, whatever storage was in use
   const R2 = process.env.OSB_RUN + '-restored', D = path.join(__dirname, '..', R2); fs.rmSync(D, { recursive: true, force: true }); fs.mkdirSync(D + '/plugins/OmnessSkyBlock/data', { recursive: true })
-  for (const f of ['server.properties', 'eula.txt', 'bukkit.yml', 'spigot.yml', 'config', 'cache', 'libraries', 'versions']) if (fs.existsSync(RUN + '/' + f)) sh(`cp -Rc ${RUN}/${f} ${D}/`)
+  for (const f of ['server.properties', 'eula.txt', 'bukkit.yml', 'spigot.yml', 'config', 'cache', 'libraries', 'versions']) if (fs.existsSync(RUN + '/' + f)) sh(`cp -Rc ${RUN}/${f} ${D}/ 2>/dev/null || cp -R ${RUN}/${f} ${D}/`)
   sh(`cp ${RUN}/plugins/OmnessSkyBlock-*.jar ${D}/plugins/`); const layout = fs.existsSync(RUN + '/omness_islands') ? '' : fs.readdirSync(RUN).filter(x => fs.existsSync(RUN + '/' + x + '/dimensions')).map(x => x + '/dimensions/minecraft')[0]; fs.mkdirSync(D + '/' + layout, { recursive: true }); sh(`cp -R ${last}/worlds/* ${D}/${layout}/`)
   for (const f of fs.readdirSync(last)) if (!['worlds', 'data.db'].includes(f)) sh(`cp -R ${last}/${f} ${D}/plugins/OmnessSkyBlock/`); fs.copyFileSync(last + '/data.db', D + '/plugins/OmnessSkyBlock/data/omness.db')
   if (change) fs.writeFileSync(D + '/plugins/OmnessSkyBlock/config.yml', change(fs.readFileSync(D + '/plugins/OmnessSkyBlock/config.yml', 'utf8')))
@@ -22,12 +21,13 @@ async function restore (last, money, kind, change) { // data.db of a backup is a
   a.chat('/garden'); await until(async () => /Vrt: READY/.test(await cmd('osb inspect Vesna')), 60000, 1000)
   await cmd('osb coins Vesna 12345 test'); await cmd('osb farming-xp Vesna 777 test'); await cmd('osb stock Vesna OAK_PLANKS 321 test'); await a.say('/is setwarp trg')
   let w = await a.win('/garden menu'); w = await a.press(slotOf(w, /Parcela B3/)); w = await a.press(slotOf(w, /Otključaj/)); w = await a.press(slotOf(w, /^Potvrdi/), 0, 0, 900); w = await a.press(slotOf(w, /Izgradi/)); w = await a.press(1); w = await a.press(slotOf(w, /^Potvrdi/), 0, 0, 900); const n = a.chatLog.length; await a.press(slotOf(w, /^Potvrdi/), 0, 0, 0); await a.heard(/Farma izgrađena/, 30000, n); await a.shut()
-  const see = async () => (await cmd('osb inspect Vesna', 700)).replace(/OmnessSkyBlock \| /g, ''); const first = await see(); note(first)
+  const see = async () => (await cmd('osb inspect Vesna', 700)).replace(/OmnessSkyBlock \| /g, '').split('\n').filter(l => /^(Otok|\| )/.test(l)).join('\n'); const first = await see(); note(first)
   // --- to MySQL
-  sh(`${SQL} -e "DROP DATABASE IF EXISTS osb_live; CREATE DATABASE osb_live"`)
+  sh(`zsh ${__dirname}/mysql.sh sql "DROP DATABASE IF EXISTS osb_live; CREATE DATABASE osb_live"`)
   a.quit(); b.quit(); srv('stop'); edit(t => t.replace(/host: localhost/, 'host: 127.0.0.1').replace(/port: 3306/, 'port: 33099').replace(/database: omness\b/, 'database: osb_live').replace(/tls: true/, 'tls: false')); srv('start'); await sleep(1000)
   const c1 = await cmd('osb migrate mysql check', 3000); check('MIG-01', 'empty target accepted', !/ne mo|nije|gre[sš]/i.test(c1), c1); const r1 = await cmd('osb migrate mysql run', 9000); check('MIG-01', 'copied and compared', /storage.type: mysql/.test(r1), r1)
   const frozen = await cmd('osb coins Vesna 1 test'); check('MIG-01', 'changes stay closed until the restart', !/\+1/.test(frozen) && (await see()) === first, frozen)
+  const twice = await cmd('osb migrate mysql run', 3000), still = await cmd('osb coins Vesna 1 test'); check('MIG-01', 'a second run after success is refused and changes stay closed', !/storage.type/.test(twice) && !/\+1/.test(still) && (await see()) === first, twice + ' / ' + still)
   srv('stop'); edit(t => t.replace(/type: sqlite/, 'type: mysql')); srv('start'); await sleep(800); check('MIG-01', 'same island on MySQL', (await see()) === first, await see())
   const from = logText().length; await cmd('osb migrate sqlite check', 500); const again = await until(() => (logText().slice(from).match(/.*not empty.*/i) || [])[0], 20000, 300); check('MIG-01', 'non-empty target refused', again, again)
   note(await cmd('osb backup', 8000)); const onMysql = newest(); check('REC-02', 'backup made while MySQL is in use', fs.existsSync(onMysql + '/data.db') && fs.existsSync(onMysql + '/worlds'), fs.readdirSync(onMysql).join(' '))

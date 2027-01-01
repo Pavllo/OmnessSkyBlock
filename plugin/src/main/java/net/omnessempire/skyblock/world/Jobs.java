@@ -160,6 +160,9 @@ public final class Jobs {
         }
         /** Runs on the main thread after all earlier blocks. The job waits for the returned future. */
         public Task then(Supplier<CompletableFuture<?>> r) { steps.add(r); return this; }
+        /** Like then, for a result that has to be stored: it waits as long as the storage is down. */
+        public Task store(Supplier<CompletableFuture<?>> r) { return then(() -> { patient = true; return r.get(); }); }
+        private boolean patient;
         public CompletableFuture<Void> done() { return done; }
         public int percent() { return total == 0 ? 0 : finished * 100 / total; }
         /** Everything added so far belongs to the first stage, used for its own progress. */
@@ -225,7 +228,7 @@ public final class Jobs {
             try { n = step(t, Math.min(left, 128), until); }
             catch (Throwable e) { finish(t, e); continue; }
             if (n == 0) idle++; else { idle = 0; left -= n; used += n; t.progressAt = System.currentTimeMillis(); }
-            if (System.currentTimeMillis() - t.progressAt > c.jobsTimeout * 1000L) finish(t, new IllegalStateException("Job " + t.id + " made no progress for " + c.jobsTimeout + " s"));
+            if (!t.patient && System.currentTimeMillis() - t.progressAt > c.jobsTimeout * 1000L) finish(t, new IllegalStateException("Job " + t.id + " made no progress for " + c.jobsTimeout + " s"));
         }
         long spent = System.nanoTime() - start;
         busyNanos += spent; worstNanos = Math.max(worstNanos, spent); peakBlocks = Math.max(peakBlocks, used);
@@ -248,6 +251,7 @@ public final class Jobs {
             if (!t.waiting.isDone()) return 0;
             CompletableFuture<?> w = t.waiting;
             t.waiting = null;
+            t.patient = false;
             w.join();
             t.progressAt = System.currentTimeMillis();
         }
