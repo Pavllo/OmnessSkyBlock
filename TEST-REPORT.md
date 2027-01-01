@@ -59,7 +59,7 @@ Vrste dokaza:
 | MIG-01 | Baza, Paper | SQLite → MySQL → SQLite, puna meta se odbija | | PROŠAO | [podaci](evidence/stage-e-data.txt) |
 | REC-01 | Paper | Server prekinut 0, 150, 700 i 2.500 ms nakon plaćanja, svaki put dva starta. Isto i usred reda od sedam farmi: svaka plaćena jednom, 0 razlika. Nakon urednog gašenja red je prazan | | PROŠAO | [prekidi](evidence/rec-01.txt), [red farmi](evidence/rec-01-queue.txt) |
 | REC-02 | Paper | Obnova u novoj mapi, igrač i parcela B3 odgovaraju. Vrijedi za kopiju sa SQLitea i za kopiju napravljenu dok radi MySQL | | PROŠAO | [podaci](evidence/stage-e-data.txt) |
-| PERF-01, PERF-02 | Paper | Vidi mjerenja | | PROŠAO | Linux: [otoci, vrtovi i farme](evidence/perf-islands-linux.txt), [do 20 igrača](evidence/perf-players-linux.txt). Mac, prethodni JAR: [otoci, vrtovi i farme](evidence/perf-islands.txt), [do 20 igrača](evidence/perf-players.txt), [dulji rad](evidence/perf-soak.txt) |
+| PERF-01, PERF-02 | Paper | Vidi mjerenja | | PROŠAO | Linux: [otoci, vrtovi i farme](evidence/perf-islands-linux.txt), [do 20 igrača](evidence/perf-players-linux.txt), [dulji rad](evidence/perf-soak-linux.txt). Mac, prethodni JAR: [otoci, vrtovi i farme](evidence/perf-islands.txt), [do 20 igrača](evidence/perf-players.txt), [dulji rad](evidence/perf-soak.txt) |
 | TER-01 | Kod | Dva pokretanja bez predmemorije: svih 32 `.schem` jednako | | PROŠAO | [popis](dist/SCHEMATICS-VERIFY.md) |
 | TER-02 | Paper | Probni predložak s oznakama kutova na −512 i 512: 0 razlika, i nakon restarta | | PROŠAO | [teren](evidence/stage-e-terrain.txt) |
 | TER-03 | Paper | Sand po 40 blokova u ticku, bazen za alge po 200: 0 razlika, 0 otpalih predmeta | | PROŠAO | [teren](evidence/stage-e-terrain.txt) |
@@ -74,7 +74,7 @@ Vrste dokaza:
 | MSG-02 | Paper | Prodaja, odbijena kupnja i nadogradnja jednake su promjeni salda i povijesti. Brzi zamasi: najviše jedna poruka u sekundi, zbroj jednak promjeni zalihe | | PROŠAO | [teren](evidence/stage-e-terrain.txt), [vrt](evidence/stage-e-garden.txt) |
 | OSB-03 | Paper | Novi Default: dolazak na Y=20 ispred vrata, 0 razlika prema datoteci, bez bedrocka, hodom kroz vrata, kulu i zidine, 5 zastava, škrinja, mjesto za generator. Otok sa starog JAR-a ostaje isti, na ljestvici je, a reset daje novi | | PROŠAO | [otok](evidence/osb-03-nether-end.txt) |
 
-Zbroj na ovom JAR-u: 445 od 445 provjera u igri sa SQLiteom, 150 od 150 s MySQL-om, 21 od 21 u mjerenju brzine i 13 od 13 u mjerenju s 20 igrača. JUnit: 62 od 62.
+Zbroj na ovom JAR-u: 445 od 445 provjera u igri sa SQLiteom, 150 od 150 s MySQL-om, 21 od 21 u mjerenju brzine, 8 od 8 u duljem radu i 13 od 13 u mjerenju s 20 igrača. JUnit: 62 od 62.
 
 Na prethodnom JAR-u u logu je jednom ostao zapis `Palette index out of bounds` iz Paperova računanja svjetla (`StarLightEngine`). U njemu nema koda plugina, a plugin blokove postavlja samo službenim Bukkit pozivima. Može ostaviti krivo osvjetljenje u jednom chunku. Na ovom JAR-u nije se pojavio.
 
@@ -104,7 +104,7 @@ Igrači dolaze po četiri, odmah stvaraju otok i vrt, a ostali beru, hodaju i ot
 
 Novi otok uz druge igrače: 2,6 do 3,4 s, a odmah nakon pokretanja servera 4,5 do 12,9 s. Kad četiri igrača istodobno prvi put ulaze u vrt, čekaju 18 do 62 s, jer se grade najviše dva vrta odjednom.
 
-Dulji rad, 30 minuta s 8 igrača (Mac, prethodni JAR): TPS 20, memorija nakon čišćenja između 728 i 784 MB bez rasta, nitko nije ispao.
+Dulji rad s 8 igrača i 2 GB memorije, 15 minuta: TPS 20, memorija nakon čišćenja 743, 809 i 741 MB, nitko nije ispao. Prethodni JAR radio je na Macu 30 minuta, između 728 i 784 MB bez rasta.
 
 Gradnja ne prelazi 2.000 blokova po ticku ni 12 učitanih chunkova. Najduži korak bio je 72 ms uz postavku od 2 ms, a u to ulaze i Javine pauze.
 
@@ -167,7 +167,7 @@ U službenom klijentu 1.21.11, oko 10 minuta:
 ## Preostali rizici
 
 - Osim Vaulta i EssentialsX-a nisu isprobani drugi pluginovi ni proxy.
-- Više od 20 igrača i višesatni rad nisu mjereni. Klijenti su radili na istom računalu kao server.
+- Više od 20 igrača i višesatni rad nisu mjereni. Na ovom JAR-u dulji je rad trajao 15 minuta. Klijenti su radili na istom računalu kao server.
 - MySQL je isprobavan samo na istom računalu, bez mrežnog kašnjenja.
 
 ## Ponavljanje
