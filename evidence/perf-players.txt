@@ -1,0 +1,24 @@
+Apple M5 · 10 · 26.6 · server heap 2 GB · view 6, simulation 5 · clients on the same computer
+start: heap 442 MB, rss 1791 MB, load { 2.08 1.56 1.73 }
+OK  PERF-01 players 1 to 4: island and garden while the others play :: islands 3242, 4265, 4465, 4770 ms, inside the garden after 16551, 28851, 16551, 28751 ms
+4 players: tps 19.97, *20.0, 20.0, 20.0, 20.0 | 1.2/3.9/6.3/18.9;  0.5/3.9/6.3/22.8 | rss 2130 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 10 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | computer load { 1.06 1.45 1.66 }
+OK  PERF-01 4 players, last minute :: TPS 20, tick median 3.9 ms, 95 % 6.3 ms, max 22.8 ms
+OK  PERF-01 players 5 to 8: island and garden while the others play :: islands 2510, 2611, 2912, 3011 ms, inside the garden after 14663, 14763, 26459, 26358 ms
+8 players: tps 20.0, *20.0, 20.0, 20.0, *20.0 | 1.6/6.6/10.7/25.0;  1.3/5.6/9.8/29.5 | rss 2590 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 18 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | computer load { 2.23 1.81 1.78 }
+OK  PERF-01 8 players, last minute :: TPS 20, tick median 5.6 ms, 95 % 9.8 ms, max 29.5 ms
+OK  PERF-01 players 9 to 12: island and garden while the others play :: islands 2512, 2611, 2912, 3013 ms, inside the garden after 14814, 27715, 14814, 27513 ms
+12 players: tps 20.0, 20.0, 19.95, 19.99, 20.0 | 2.6/5.2/11.8/27.4;  2.5/4.5/10.9/354.7 | rss 2931 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 18 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | computer load { 2.54 2.18 1.94 }
+OK  PERF-01 12 players, last minute :: TPS 19.95, tick median 4.5 ms, 95 % 10.9 ms, max 354.7 ms
+OK  PERF-01 players 13 to 16: island and garden while the others play :: islands 2611, 2611, 3018, 3119 ms, inside the garden after 30435, 15865, 30435, 15764 ms
+16 players: tps *20.0, *20.0, 19.95, 19.98, 19.99 | 3.7/5.1/9.1/26.4;  3.4/5.2/9.7/413.8 | rss 2943 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 18 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | computer load { 1.45 1.92 1.87 }
+OK  PERF-01 16 players, last minute :: TPS 19.95, tick median 5.2 ms, 95 % 9.7 ms, max 413.8 ms
+OK  PERF-01 players 17 to 20: island and garden while the others play :: islands 2618, 2718, 3026, 3128 ms, inside the garden after 18063, 33644, 18063, 33440 ms
+20 players: tps *20.0, 20.0, *20.0, 19.98, 19.99 | 4.9/6.5/9.0/19.5;  4.6/6.3/10.7/19.5 | rss 2951 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 18 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | computer load { 2.16 2.06 1.94 }
+OK  PERF-01 20 players, last minute :: TPS 20, tick median 6.3 ms, 95 % 10.7 ms, max 19.5 ms
+FAIL PERF-01 no errors in the server log :: [06:23:28 ERROR]: [ca.spottedleaf.concurrentutil.executor.thread.BalancedPrioritisedThreadPool] Exception thrown from thread 'Paper Common Worker #1
+java.lang.IllegalArgumentException: Palette index out of bounds
+OK  PERF-01 queue empty, nothing reserved
+{"swings":6435,"menus":2132,"moves":3246,"errors":0}
+OK  MSG-01 text style in every opened window :: 40 windows 
+
+12/13 passed

@@ -1,0 +1,40 @@
+OK  GARDEN-03 island
+OK  GARDEN-03 garden
+OK  GARDEN-03 berries on B3, carrots on A1, C1 stays empty :: Parcela A1: ACTIVE, carrot Parcela B1: ACTIVE, wheat Parcela C1: EMPTY, - Parcela B3: ACTIVE, sweet_berries
+OK  GARDEN-03 Vesna: digging, placing and pouring change nothing on 7 kinds of ground :: square B2, path, outer edge, locked plot C3, empty plot C1, active farm A1, starter farm B1
+OK  GARDEN-03 Vesna: a bucket takes no water :: Vesna has the following entity data: [{Slot: 0b, id: "minecraft:bucket", count: 1}]
+OK  GARDEN-03 Vesna: falling on farmland tramples nothing :: landed at 100.94,100.94,100.94
+OK  GARDEN-03 Branko: digging, placing and pouring change nothing on 7 kinds of ground :: square B2, path, outer edge, locked plot C3, empty plot C1, active farm A1, starter farm B1
+OK  GARDEN-03 Branko: a bucket takes no water :: Branko has the following entity data: [{Slot: 0b, id: "minecraft:bucket", count: 1}]
+OK  GARDEN-03 Branko: falling on farmland tramples nothing :: landed at 100.94,100.94,100.94
+OK  GARDEN-03 pistons and water move nothing in the garden :: true,true,true,true
+OK  GARDEN-03 an unripe plant stays :: Mrkva još nije zrelo
+OK  NPC-01 Vesna: mara opens the right menu, no trading, cannot be hurt or pushed :: # Narudžbe (45) health 20.0f moved 0.00
+OK  NPC-01 Vesna: vid opens the right menu, no trading, cannot be hurt or pushed :: # Napredak vrta (27) health 20.0f moved 0.00
+OK  NPC-01 Vesna: luka opens the right menu, no trading, cannot be hurt or pushed :: # Karta vrta (54) health 20.0f moved 0.00
+OK  NPC-01 Vesna: iva opens the right menu, no trading, cannot be hurt or pushed :: # Izgled kućice (27) health 20.0f moved 0.00
+OK  NPC-01 Branko: mara opens the right menu, no trading, cannot be hurt or pushed :: # Narudžbe (45) health 20.0f moved 0.00
+OK  NPC-01 Branko: vid opens the right menu, no trading, cannot be hurt or pushed :: # Napredak vrta (27) health 20.0f moved 0.00
+OK  NPC-01 Branko: luka opens the right menu, no trading, cannot be hurt or pushed :: # Karta vrta (54) health 20.0f moved 0.00
+OK  NPC-01 Branko: iva opens the right menu, no trading, cannot be hurt or pushed :: # Izgled kućice (27) health 20.0f moved 0.00
+OK  NPC-01 a lead does not attach :: 1550 characters of data
+OK  TOOL-01 right click picks berries with the tool and by hand, the bush stays :: 0 -> 2 -> 4
+OK  TOOL-01 no berries on the ground :: Test failed
+OK  TOOL-02 both hands and both buttons on one plant give one yield :: 0 -> 2, held diamond_hoe: Ubrano +2 mrkva
+OK  TOOL-02 full stock: the plant stays and a message explains why :: 16384 Zaliha je puna, prodaj dio ili povećaj Žitnicu Dobro došli kući Dobro došli u vrt Ovdje to nije dopušteno Ovdje to nije dopušteno Ovdje to nije dopušteno Ovdje to nije dopušteno Ovdje to nije dopušteno Ovdje to nije dopušteno Ovdje to nije dopušteno Ovdje to nije dopušteno Ovdje to nije dopušteno Ovdje to nije dopušteno Ovdje to nije dopušteno Ovdje to nije dopušteno Ovdje to nije dopušteno Ovdje to nije dopušteno Ovdje to nije dopušteno Mrkva još nije zrelo Ubrano +2 slatka bobica Ubrano +2 slatka bobica Ubrano +2 mrkva
+OK  TOOL-02 replacing the plot during a harvest: every carrot is counted once, none after the change :: stock 0 -> 62, messages 62
+OK  TOOL-02 the new farm equals its file :: 0 of 130000 
+OK  TOOL-03 the tool changes nothing on a stall :: 0 -> 0 of 486 
+OK  TOOL-03 a click on a far chunk that is not loaded loads and gives nothing :: loaded before false
+OK  TOOL-04 full inventory: no tool, nothing lost or dropped, a message :: OmnessSkyBlock | Nema mjesta u inventaru
+OK  TOOL-04 one free place is enough :: OmnessSkyBlock | OmniTool je u inventaru, prijašnja kopija više ne vrijedi
+OK  MSG-02 quick swings: at most one message a second, their sum is the stock change, chat stays empty :: 42 plants in 4686 ms, 6 messages, sum 84, stock 0 -> 84
+OK  SKIN-01 a player inside is moved to the safe arrival place :: (0.5, 101, 14.5)
+Stranac error write EPIPE
+OK  SKIN-01 server killed during the change to classic, and once more right after the repair: whole cottage, four gardeners :: job seen true, after the first start true, after the second true, 0 blocks differ
+OK  SKIN-01 server killed during the change to harvest, and once more right after the repair: whole cottage, four gardeners :: job seen true, after the first start true, after the second true, 0 blocks differ
+server problems:
+
+OK  MSG-01 text style in every opened window :: 32 windows 
+
+35/35 passed

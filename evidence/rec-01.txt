@@ -3,27 +3,33 @@ OK  REC-01 garden
 Vesna kicked {"type":"string","value":"Server closed"}
 OK  REC-01 killed 0 ms after the payment, start 1 :: finished before kill: false, plot active, coins 100000 -> 99650, reserved 0
 OK  REC-01 killed 0 ms after the payment, start 2 :: finished before kill: false, plot active, coins 100000 -> 99650, reserved 0
+comparison after the crash finished: true, 2508 ms
 OK  REC-01 A1 equals the file :: 0 of 130000 
 OK  REC-01 killed 150 ms after the payment, start 1 :: finished before kill: false, plot active, coins 99650 -> 99300, reserved 0
 OK  REC-01 killed 150 ms after the payment, start 2 :: finished before kill: false, plot active, coins 99650 -> 99300, reserved 0
+comparison after the crash finished: true, 5516 ms
 OK  REC-01 C1 equals the file :: 0 of 130000 
 OK  REC-01 killed 700 ms after the payment, start 1 :: finished before kill: false, plot active, coins 99300 -> 98950, reserved 0
 OK  REC-01 killed 700 ms after the payment, start 2 :: finished before kill: false, plot active, coins 99300 -> 98950, reserved 0
+comparison after the crash finished: true, 9520 ms
 OK  REC-01 A2 equals the file :: 0 of 130000 
 OK  REC-01 killed 2500 ms after the payment, start 1 :: finished before kill: false, plot active, coins 98950 -> 98600, reserved 0
 OK  REC-01 killed 2500 ms after the payment, start 2 :: finished before kill: false, plot active, coins 98950 -> 98600, reserved 0
+comparison after the crash finished: true, 13533 ms
 OK  REC-01 C2 equals the file :: 0 of 130000 
+Vesna kicked {"type":"string","value":"Server closed"}
+OK  REC-01 after a clean stop and start the queue is empty and nothing was paid twice :: 4 farms, coins 98600
 server warnings:
-2026-12-30T10:29:17.204272Z ServerMain WARN Advanced terminal features are not available in this environment
-[11:29:24 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[11:29:24 WARN]: The server will make no attempt to authenticate usernames. Beware.
-[11:29:24 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
-[11:29:24 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
-[11:29:31 WARN]: *************************************************************************************
-[11:29:31 WARN]: You are running the latest build for your Minecraft version (1.21.11)
-[11:29:31 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
-[11:29:31 WARN]: It is recommended that you update as soon as possible
-[11:29:31 WARN]: https://papermc.io/downloads/paper
+2027-01-01T04:42:03.838434Z ServerMain WARN Advanced terminal features are not available in this environment
+[05:42:10 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[05:42:10 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[05:42:10 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[05:42:10 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[05:42:12 WARN]: *************************************************************************************
+[05:42:12 WARN]: You are running the latest build for your Minecraft version (1.21.11)
+[05:42:12 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
+[05:42:12 WARN]: It is recommended that you update as soon as possible
+[05:42:12 WARN]: https://papermc.io/downloads/paper
 OK  MSG-01 text style in every opened window :: 27 windows 
 
-15/15 passed
+16/16 passed

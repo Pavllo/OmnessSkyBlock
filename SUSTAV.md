@@ -16,13 +16,13 @@ Koordinate su relativne središtu otoka. Površina je y=0, sjever je −Z. Nerav
 
 | Datoteka u islands/ | Referenca | Gradnja |
 |---|---|---|
-| default.schem | 01-default | **Mali dvorac OmnessEmpire** na travnatom otoku oko 21 × 19. Zidine od kamenih opeka s kruništem, lijeva kula 5 × 5 i stubište, tirkizni krov od voskom zaštićenog oksidiranog bakra, ljubičasti barjak sa zlatnim rombom, prohodna vrata i dvije svjetiljke. |
+| default.schem | 01-default | **Mali dvorac OmnessEmpire** na travnatom otoku oko 26 × 23. Zidine od kamenih opeka s kruništem, lijeva kula 5 × 5 i stubište, tirkizni krov od voskom zaštićenog oksidiranog bakra, ljubičasti barjak sa zlatnim rombom, prohodna vrata i dvije svjetiljke pred ulazom. Potpornji, prozori s rešetkama, staza oko dvorca, klupa uz jezerce, stijene i grmlje. |
 | sand.schem | 02-sand | Oaza oko 17 × 15, pješčenjak i terakota pod svakim blokom pijeska, palma, mala voda, trska i kaktus izvan prolaza. |
 | ice.schem | 03-ice | Otok oko 17 × 15, smreka, snježni slojevi, plavi i nabijeni led u šiljcima. Stabilan put i prostor za generator bez zamrzavanja vode. |
 | bedrock.schem | 04-bedrock | Oko 17 × 15, dubinski škriljevac, tuf, ametist, drveni nosač, jedan blok bedrocka u samom vrhu donjeg šiljka. Pod je razgradiv. |
 | nether.schem | 05-nether | Oko 17 × 15, crveni nylium, bazalt, crni kamen, ogromna grimizna gljiva i shroomlight. Siguran dolazak bez vatre, aktivne lave ili portala. |
 
-Za Default smjesti dvorac unutar x=−9…+2, z=−8…−2, ulaz prema jugu. Spawn u dvorištu (0.5, 1, 2.5) prema vratima. Hrast na (+6, 0, −2), škrinja na (+5, 1, 0), jezerce 2 × 2 na zapadu. Oslobodi jugoistok za generator. Vizualni motiv krova i zastave ponovi na južnom ulazu u Garden. Početne ukrase i njihove vrijednosti izuzmi iz početne rang-liste.
+Za Default smjesti dvorac unutar x=−9…+2, z=−8…−2, ulaz prema jugu. Kopno se širi na sjever i zapad (sredina oko x=−2, z=−3), pa oko dvorca ostaje travnati pojas. Spawn u dvorištu (0.5, 1, 2.5) prema vratima. Hrast na (+6, 0, −2), škrinja na (+5, 1, 0), jezerce 2 × 2 na zapadu. Oslobodi jugoistok za generator. Vizualni motiv krova i zastave ponovi na južnom ulazu u Garden. Početne ukrase i njihove vrijednosti izuzmi iz početne rang-liste.
 
 ## 2 · Otok i tim
 

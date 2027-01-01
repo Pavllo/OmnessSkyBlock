@@ -186,6 +186,7 @@ public final class OmnessSkyBlock extends JavaPlugin {
         if (!ready) return;
         islands.second();
         garden.second();
+        garden.showProgress();
         harvest.second();
         ranking.second();
         protection.second();

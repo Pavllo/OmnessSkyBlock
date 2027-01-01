@@ -1,0 +1,22 @@
+[05:38:57 INFO]: [Vault] Enabling Vault v1.7.3-b131
+[05:38:57 INFO]: [Vault] [Economy] Essentials Economy found: Waiting
+[05:38:57 INFO]: [Essentials] Enabling Essentials v2.22.1
+[05:38:58 INFO]: [Vault] [Economy] Essentials Economy hooked.
+OK  ECO-01 island
+Vault version 1.7.3-b131
+Vault is a Permissions & Economy API to allow plugins to more easily hook into these systems without needing to hook each individual system themselves.
+Website: https://dev.bukkit.org/projects/vault
+Authors: cereal, Sleaker, and mung3r
+Essentials version 2.22.1
+Provides an essential, core set of commands for Bukkit.
+Website: https://essentialsx.net/
+Authors: Zenexer, ementalo, Aelux, Brettflan, KimKandor, snowleo, ceulemans, Xeology, KHobbits, md_5, Iaccidentally, drtshock, vemacs, SupaHam, mdcfe, JRoy, and pop4959
+OK  ECO-01 real payment moves the money once, also on a double click :: Essentials 1000 -> 750, bank 0 -> 250 :: OmnessSkyBlock | Uplaćeno +250 novčića
+OK  ECO-01 too little money: the provider refuses, both sides unchanged :: OmnessSkyBlock | Uplata je odbijena, ništa nije naplaćeno
+OK  ECO-01 negative, zero, text and fraction are refused :: OmnessSkyBlock | To nije valjan iznos
+OK  ECO-01 the exact rest can be paid :: OmnessSkyBlock | Uplaćeno +750 novčića
+OK  ECO-01 nothing open or unclear :: | ISLAND default: PLACED | 0 % | island:fb72855d-aee0-49e6-9638-de0cb524d1b6
+
+OK  MSG-01 text style in every opened window :: 6 windows 
+
+7/7 passed

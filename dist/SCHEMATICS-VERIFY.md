@@ -4,7 +4,7 @@ Svi redci dolaze iz ponovno učitanih .schem datoteka.
 
 | Datoteka | Veličina | Blokova | Stanja | Oranica / navodnjeno | Biljaka | Status |
 |---|---|---:|---:|---:|---:|---|
-| schematics/islands/default.schem | 23 × 32 × 22 | 2607 | 55 | 0 / 0 | 0 | PROŠAO |
+| schematics/islands/default.schem | 29 × 33 × 27 | 3640 | 63 | 0 / 0 | 0 | PROŠAO |
 | schematics/islands/sand.schem | 19 × 24 × 17 | 1422 | 22 | 0 / 0 | 0 | PROŠAO |
 | schematics/islands/ice.schem | 19 × 30 × 17 | 1862 | 19 | 0 / 0 | 0 | PROŠAO |
 | schematics/islands/bedrock.schem | 19 × 25 × 17 | 1568 | 29 | 0 / 0 | 0 | PROŠAO |

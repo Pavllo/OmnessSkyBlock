@@ -1,6 +1,12 @@
 probe 19 x 30 x 17, offset -9,-17,-8
+*************************************************************************************
+You are running the latest build for your Minecraft version (1.21.11)
+However, you are 6 release(s) behind the latest stable release (26.3)!
+It is recommended that you update as soon as possible
+https://papermc.io/downloads/paper
+*************************************************************************************
 OmnessSkyBlock | Konfiguracija je učitana | Misije: 14
-OK  SCHEM-02 default at 0,0 equals the file built 40 blocks per tick :: 0 of 76832 
+OK  SCHEM-02 default at 0,0 equals the file built 40 blocks per tick :: 0 of 79233 
 OK  TER-03 sand at 512,0 equals the file built 40 blocks per tick :: 0 of 57624 
 OK  TER-02 ice at 512,512 equals the file built 40 blocks per tick :: 0 of 72030 
 OK  SCHEM-02 bedrock at 0,512 equals the file built 40 blocks per tick :: 0 of 60025 
@@ -8,7 +14,7 @@ OK  SCHEM-02 nether at -512,512 equals the file built 40 blocks per tick :: 0 of
 OK  TER-02 ice at -512,0 equals the file built 40 blocks per tick :: 0 of 72030 
 OK  TER-03 sand at -512,-512 equals the file built 40 blocks per tick :: 0 of 57624 
 OK  TER-03 no falling blocks or dropped items built 40 blocks per tick :: falling_block 0, item 0
-OK  SCHEM-02 default at 0,0 equals the file after a restart :: 0 of 76832 
+OK  SCHEM-02 default at 0,0 equals the file after a restart :: 0 of 79233 
 OK  TER-03 sand at 512,0 equals the file after a restart :: 0 of 57624 
 OK  TER-02 ice at 512,512 equals the file after a restart :: 0 of 72030 
 OK  SCHEM-02 bedrock at 0,512 equals the file after a restart :: 0 of 60025 
@@ -21,7 +27,7 @@ OK  TER-05 garden finished
 OK  TER-05 later parts did not restore the ripe start :: 12
 T0 kicked {"type":"string","value":"Server closed"}
 OK  TER-05 same after a restart :: 12
-OK  TER-03 kelp built 200 blocks per tick :: 37248 ms
+OK  TER-03 kelp built 200 blocks per tick :: 32990 ms
 OK  TER-03 kelp pool, glass and water equal the file after building :: 0 of 135252 
 OK  TER-03 nothing fell or was dropped in the garden after building :: falling_block 0, item 0
 T0 kicked {"type":"string","value":"Server closed"}

@@ -67,8 +67,8 @@ public final class IslandService {
         if (!creating.add(u)) return;
         pl.say(p, "island.creating");
         pl.store.lastHistory(u, "create").thenCompose(last -> {
-            long wait = last + pl.cfg.recreateHours * 3_600_000L - System.currentTimeMillis();
-            if (last > 0 && wait > 0) throw new Reject("recreate", "minutes", Math.ceilDiv(wait, 60_000L));
+            long wait = recreateWait(last);
+            if (wait > 0) throw new Reject("recreate", "minutes", Math.ceilDiv(wait, 60_000L));
             IslandState s = new IslandState();
             s.id = UUID.randomUUID(); s.owner = u; s.name = p.getName(); s.type = type;
             Job j = new Job("island:" + s.id, s.id, "ISLAND", type, null, "RESERVED", 0, "", System.currentTimeMillis());
@@ -94,8 +94,9 @@ public final class IslandService {
                 Set<Long> lost = lostChunks(t.s(), c, x, z);
                 if (lost.isEmpty()) { pl.store.job(j.with("DONE")); return; }
                 pl.getLogger().warning("Island " + s.id + ": restoring " + lost.size() + " chunks that were not saved before the crash");
-                task.paste(w, t, x, y, z, false, 0, true, null, (cx, cz) -> lost.contains(key(cx, cz)) ? 1 : -1);
-                if (lost.contains(key(x + a.chestX() >> 4, z + a.chestZ() >> 4))) task.then(() -> { fillChest(w, x + a.chestX(), y + a.chestY(), z + a.chestZ()); return pl.store.job(j.with("DONE")); });
+                task.later().paste(w, t, x, y, z, false, 0, true, null, (cx, cz) -> lost.contains(key(cx, cz)) ? 1 : -1);
+                if (lost.contains(key(x + a.chestX() >> 4, z + a.chestZ() >> 4))) task.then(() -> { fillChest(w, x + a.chestX(), y + a.chestY(), z + a.chestZ()); return CompletableFuture.completedFuture(null); });
+                // The job stays PLACED, so a second crash before the next save is noticed too.
                 pl.jobs.submit(task);
             }));
             return;
@@ -192,10 +193,21 @@ public final class IslandService {
             IslandState s = pl.own(p.getUniqueId());
             if (!s.owner.equals(p.getUniqueId())) throw new Reject("no-permission");
             if (kind.equals("reset") && !pl.cfg.on("reset")) throw new Reject("feature-off");
-            String code = String.valueOf(1000 + new java.security.SecureRandom().nextInt(9000));
-            codes.put(p.getUniqueId(), new Code(kind, code, s.id, System.currentTimeMillis() + 60_000, type));
-            pl.say(p, "island.code", "code", code, "command", "/is confirm " + code, "seconds", 60L);
+            // A new island has a waiting time. It is checked before anything is deleted, not after.
+            pl.store.lastHistory(p.getUniqueId(), "create").whenComplete((last, e) -> pl.sync(() -> {
+                if (e != null) { pl.fail(p, e); return; }
+                long wait = kind.equals("reset") ? recreateWait(last) : 0;
+                if (wait > 0) pl.fail(p, new Reject("recreate", "minutes", Math.ceilDiv(wait, 60_000L))); else giveCode(p, kind, type, s);
+            }));
         } catch (Reject e) { pl.fail(p, e); }
+    }
+
+    private long recreateWait(long last) { return last <= 0 ? 0 : Math.max(0, last + pl.cfg.recreateHours * 3_600_000L - System.currentTimeMillis()); }
+
+    private void giveCode(Player p, String kind, String type, IslandState s) {
+        String code = String.valueOf(1000 + new java.security.SecureRandom().nextInt(9000));
+        codes.put(p.getUniqueId(), new Code(kind, code, s.id, System.currentTimeMillis() + 60_000, type));
+        pl.say(p, "island.code", "code", code, "command", "/is confirm " + code, "seconds", 60L);
     }
 
     public void confirmCode(Player p, String code) {

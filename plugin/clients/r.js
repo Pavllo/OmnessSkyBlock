@@ -1,0 +1,12 @@
+// ECO-01 with the real Vault plugin and EssentialsX as the economy. Both JARs come from their official GitHub releases into the test server only.
+const { sleep, check, cmd, join, show, slotOf, note, finish, make, logText } = require('./lib')
+;(async () => {
+  note(logText().split('\n').filter(l => /Vault|Essentials/.test(l) && /Enabling|hooked|Economy|economy/.test(l)).slice(0, 8).join('\n')); const a = await join('Vesna'); check('ECO-01', 'island', await make(a, /Dvorac/)); note(await cmd('version Vault', 800) + '\n' + await cmd('version Essentials', 800))
+  const bank = async () => +(await cmd('osb inspect Vesna', 500)).match(/Novčići: ([\d.]+)/)[1].replace(/\./g, ''), purse = async () => { const t = await cmd('balance Vesna', 700); return +(t.match(/[$€]?([\d.,]+)\s*$/m) || [0, 'NaN'])[1].replace(/,/g, '') }
+  const pay = async (n, twice) => { await a.shut(); let w = await a.win('/is bank'); const s = slotOf(w, /Uplata novca/); if (s < 0) return 'no button\n' + show(w); await a.press(s, 0, 0, 500); const k = a.chatLog.length; await a.say(String(n), 800); w = a.currentWindow; if (!w) return a.chatLog.slice(k).join(' / '); const y = slotOf(w, /^Potvrdi/); a.press(y, 0, 0, 0); if (twice) a.press(y, 0, 0, 0); await sleep(1500); return a.chatLog.slice(k).join(' / ') }
+  await cmd('eco give Vesna 1000', 800); const p0 = await purse(), b0 = await bank(); let t = await pay(250, true); const p1 = await purse(), b1 = await bank(); check('ECO-01', 'real payment moves the money once, also on a double click', p0 - p1 === 250 && b1 - b0 === 250, `Essentials ${p0} -> ${p1}, bank ${b0} -> ${b1} :: ${t}`)
+  t = await pay(5000); check('ECO-01', 'too little money: the provider refuses, both sides unchanged', await purse() === p1 && await bank() === b1 && /odbijena/.test(t), t)
+  for (const bad of ['-5', '0', 'abc', '1.5']) { t = await pay(bad); if (await purse() !== p1 || await bank() !== b1) check('ECO-01', 'bad amount ' + bad, false, t) } check('ECO-01', 'negative, zero, text and fraction are refused', await purse() === p1 && await bank() === b1, t)
+  t = await pay(750); check('ECO-01', 'the exact rest can be paid', await purse() === p1 - 750 && await bank() === b1 + 750, t); check('ECO-01', 'nothing open or unclear', !/vault/.test(await cmd('osb jobs')), await cmd('osb jobs'))
+  a.quit(); note(logText().split('\n').filter(l => /ERROR|Exception/.test(l)).slice(0, 6).join('\n')); finish('eco-01-vault')
+})().catch(e => { note('CRASH ' + e.stack); finish('eco-01-vault') })

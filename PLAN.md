@@ -18,8 +18,10 @@ Plugin za Paper 1.21.11 i Javu 21, paket `net.omnessempire.skyblock`, izvor u `p
 | OSB-B | B | Ostali otoci, tim, chat, granice, ekonomija, misije, nadogradnje | Gotovo |
 | OSB-C | C | Vrt, NPC, OmniTool, prva narudžba, gradnja krumpira, prekidi | Provjereno na Paperu |
 | OSB-D | D | 30 predložaka i 2 pregleda, sve kulture, administracija | Provjereno na Paperu |
-| OSB-E | E | MySQL, migracija, moduli, opterećenje, oporavak | Provjereno, pravi Vault i službeni klijent nisu |
+| OSB-E | E | MySQL, migracija, moduli, opterećenje, oporavak | Provjereno na Paperu, i pravi Vault. Službeni klijent nije |
 | OSB-02 | – | Novi stil svih tekstova: zlatna, bijela i siva, odjeljci u loreu. Mijenja se samo izgled. Primjeri poslani 30. 12. 2026. | Upisano i provjereno na Paperu |
+| OSB-03 | – | Default otok: kopno 26 × 23 pa je dvorac bliže sredini, više detalja. Dolazak, škrinja i mjesto za generator isti. | Spojeno i provjereno na Paperu |
+| OSB-04 | – | Dovršavanje: brži prvi ulazak u vrt i traka napretka, stavke „Nije provjereno”, ispravci iz TEST-REPORT.md | Gotovo |
 
 ## Zahtjev → izvedba → provjera
 
@@ -33,6 +35,10 @@ Plugin za Paper 1.21.11 i Javu 21, paket `net.omnessempire.skyblock`, izvor u `p
 | Predlošci | `src/generator`, `schem/*` | `verifySchematics`, `TerrainTest` (TER-01, SCHEM-01, GARDEN-01/02) |
 | Otoci, tim, zaštita | `world/IslandService`, `listener/*` | `clients/a.js`, `clients/b.js` |
 | Vrt, NPC, alat | `world/GardenService`, `world/HarvestService` | `clients/c.js`, `clients/d.js` |
-| Prekid rada | `world/Jobs`, `data/HarvestJournal` | `clients/rec.js` (REC-01) |
+| Prekid rada | `world/Jobs`, `data/HarvestJournal` | `clients/rec.js`, `clients/q.js` (REC-01), `clients/k.js` (SKIN-01) |
+| Nether, End, zamjena JAR-a, novi dvorac | `world/IslandService`, `world/Worlds` | `clients/h.js` (RUN-02, OSB-03) |
+| Zaštita vrta, vrtlari, rijetki slučajevi alata | `listener/GardenListener`, `world/HarvestService` | `clients/k.js` |
+| Prekidači u igri | `config/Settings` | `clients/s.js` (RUN-02) |
+| Vault | `world/Vault` | `clients/r.js` (ECO-01) |
 | Teren, spora gradnja, usporedba blokova | `world/Jobs`, `schem/*` | `clients/e.js` (TER-02, TER-03, TER-05) |
-| Opterećenje | `world/Jobs` | `clients/perf.js` (PERF-01, PERF-02) |
+| Opterećenje | `world/Jobs` | `clients/perf.js`, `clients/n.js` (PERF-01, PERF-02) |

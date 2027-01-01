@@ -76,7 +76,9 @@ Your own templates go to `plugins/OmnessSkyBlock/schematics/` under the same pat
 | `poruke.yml`, `menus.yml` | All texts, colours, button places and icons |
 | `worth.yml` | Points for the ranking |
 
-`jobs.global-max-blocks-per-tick` and `global-budget-ms` limit building. Lower them if the server lags. Vault is off by default. It only deposits server money into the island bank.
+`jobs.global-max-blocks-per-tick` and `global-budget-ms` limit building. Lower them if the server lags. Vault is off by default. It only deposits server money into the island bank. Enter a whole amount such as `1500` or `1.500`; `1.5` is refused. Tested with Vault 1.7.3 and EssentialsX 2.22.1.
+
+`/is reset` is off by default (`features.reset`). Once on, it works only after `starter.recreate-cooldown-hours` since the island was created. Nether and End are switched on under `worlds` in `config.yml` with a restart, then they also appear in the main menu.
 
 Text style: gold for headings and values, white for text, gray for bars and subtitles, green for available, red for locked. In `poruke.yml` a line `~` marks where the plugin inserts its data. A one-line message gets the prefix, a longer one gets an empty line before and after.
 

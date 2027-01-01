@@ -90,6 +90,7 @@ hr:
   garden:
     building: "Vrt se priprema, ulaziš čim prva pšenica bude gotova"
     progress: "Vrt se gradi: {percent:number} %"
+    progress-enter: "Ulazak u vrt: {percent:number} %"
     open: "&6&lVrt je otvoren\n&7| &fPovratak: {command:action}"
     arrived: "Dobro došli u vrt"
     complete: "Cijeli vrt je dovršen, sve parcele su dostupne"
@@ -153,6 +154,7 @@ hr:
     empty: "Nema zapisa"
     overview: "&6&lOmnessSkyBlock\n&7| &fInačica: &6{version:plain}\n&7| &fBaza: &6{storage:plain}\n&7| &fStanje: {state:item}"
     overview-counts: "&7| &fOtoci: {islands:number}\n&7| &fAktivni poslovi: {jobs:number}\n&7| &fNeuspjeli: {failures:number}\n&7| &fNajduži korak: &6{milliseconds:number} ms"
+    overview-work: "&7| &fNajviše blokova u ticku: {blocks:number}\n&7| &fNajviše chunkova: {chunks:number}"
     commands: "&7| &fNaredbe: &6{text:plain}"
     invalid: "&6&lPogreške u konfiguraciji\n&7| &fUkupno: {count:number}"
     valid: "&6&lKonfiguracija je ispravna\n&7| &fMisije: {missions:number}\n&7| &fUsjevi: {crops:number}\n&7| &fNarudžbe: {orders:number}"
@@ -340,6 +342,8 @@ hr:
       upgrades: "&6&lNadogradnje\n&7Poboljšanja otoka\n\n&aKlikni za otvaranje"
       bank: "&6&lBlagajna i zalihe\n&7Novac i predmeti\n\n&6&lStatistika\n&7| &fU sandučiću: {mail:number}\n\n&aKlikni za otvaranje"
       visits: "&6&lPosjeti\n&7Otoci drugih timova\n\n&aKlikni za otvaranje"
+      nether: "&6&lNether\n&7Dimenzija tvog otoka\n\n&aKlikni za ulazak"
+      end: "&6&lEnd\n&7Dimenzija tvog otoka\n\n&aKlikni za ulazak"
       rank: "&6&lRang-lista\n&7Najvrjedniji otoci\n\n&aKlikni za otvaranje"
       settings: "&6&lPostavke\n&7Prava, dom i jezik\n\n&aKlikni za otvaranje"
     guide:
@@ -601,6 +605,7 @@ en:
   garden:
     building: "The garden is being prepared, you enter once the first wheat is ready"
     progress: "Building the garden: {percent:number} %"
+    progress-enter: "Entering the garden: {percent:number} %"
     open: "&6&lThe garden is open\n&7| &fCome back: {command:action}"
     arrived: "Welcome to the garden"
     complete: "The whole garden is complete, all plots are available"
@@ -664,6 +669,7 @@ en:
     empty: "No records"
     overview: "&6&lOmnessSkyBlock\n&7| &fVersion: &6{version:plain}\n&7| &fStorage: &6{storage:plain}\n&7| &fState: {state:item}"
     overview-counts: "&7| &fIslands: {islands:number}\n&7| &fActive jobs: {jobs:number}\n&7| &fFailed: {failures:number}\n&7| &fLongest step: &6{milliseconds:number} ms"
+    overview-work: "&7| &fMost blocks in a tick: {blocks:number}\n&7| &fMost chunks: {chunks:number}"
     commands: "&7| &fCommands: &6{text:plain}"
     invalid: "&6&lConfiguration errors\n&7| &fTotal: {count:number}"
     valid: "&6&lConfiguration is valid\n&7| &fMissions: {missions:number}\n&7| &fCrops: {crops:number}\n&7| &fOrders: {orders:number}"
@@ -851,6 +857,8 @@ en:
       upgrades: "&6&lUpgrades\n&7Island improvements\n\n&aClick to open"
       bank: "&6&lBank and stock\n&7Money and items\n\n&6&lStatistics\n&7| &fIn the mailbox: {mail:number}\n\n&aClick to open"
       visits: "&6&lVisits\n&7Islands of other teams\n\n&aClick to open"
+      nether: "&6&lNether\n&7Dimension of your island\n\n&aClick to enter"
+      end: "&6&lEnd\n&7Dimension of your island\n\n&aClick to enter"
       rank: "&6&lRanking\n&7Most valuable islands\n\n&aClick to open"
       settings: "&6&lSettings\n&7Rights, home and language\n\n&aClick to open"
     guide:

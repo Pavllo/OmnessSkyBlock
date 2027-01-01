@@ -250,6 +250,8 @@ public final class Menus implements Listener {
             put(m, "bank", c -> bank(p), "mail", mail(p, s).size());
             if (pl.cfg.on("visits")) put(m, "visits", c -> visits(p, 0));
             if (pl.cfg.on("ranking")) put(m, "rank", c -> rank(p));
+            if (pl.worlds.nether != null) put(m, "nether", c -> { p.closeInventory(); pl.islands.dimension(p, pl.worlds.nether); });
+            if (pl.worlds.end != null) put(m, "end", c -> { p.closeInventory(); pl.islands.dimension(p, pl.worlds.end); });
             put(m, "settings", c -> settings(p));
             nav(m, null);
             open(m);
@@ -333,8 +335,25 @@ public final class Menus implements Listener {
 
     private ItemStack head(Player p, UUID id, String key, List<Component> more, Object... kv) {
         ItemStack i = item(p, Material.PLAYER_HEAD, key, more, kv);
-        i.editMeta(SkullMeta.class, m -> m.setOwningPlayer(Bukkit.getOfflinePlayer(id)));
+        com.destroystokyo.paper.profile.PlayerProfile f = face(id);
+        if (f != null) i.editMeta(SkullMeta.class, m -> m.setPlayerProfile(f));
         return i;
+    }
+
+    private record Face(com.destroystokyo.paper.profile.PlayerProfile profile, long at) {}
+    private final Map<UUID, Face> faces = new HashMap<>();
+
+    /** Skin of a player, asked at most once an hour. A head without a known skin would be looked up again in every menu. */
+    private com.destroystokyo.paper.profile.PlayerProfile face(UUID id) {
+        Player on = Bukkit.getPlayer(id);
+        if (on != null && on.getPlayerProfile().hasTextures()) return on.getPlayerProfile();
+        Face f = faces.get(id);
+        if (f == null || System.currentTimeMillis() - f.at > 3_600_000) {
+            faces.put(id, new Face(f == null ? null : f.profile, System.currentTimeMillis()));
+            // Accounts of servers without Mojang sign-in have no skin to ask for.
+            if (id.version() == 4) Bukkit.createProfile(id).update().whenComplete((q, e) -> pl.sync(() -> { if (q != null && q.hasTextures()) faces.put(id, new Face(q, System.currentTimeMillis())); }));
+        }
+        return f == null ? null : f.profile;
     }
 
     public void team(Player p) {
@@ -603,7 +622,8 @@ public final class Menus implements Listener {
     }
 
     private long number(Player p, String t) {
-        try { long n = Long.parseLong(t.replaceAll("[ .,]", "")); if (n > 0 && n <= 1_000_000_000L) return n; } catch (NumberFormatException ignored) { }
+        // Separators are accepted only between groups of three digits, so 1.5 is refused and never read as 15.
+        if (t.trim().matches("\\d{1,10}|\\d{1,3}([ .,]\\d{3}){1,3}")) { long n = Long.parseLong(t.replaceAll("[ .,]", "")); if (n > 0 && n <= 1_000_000_000L) return n; }
         pl.fail(p, new Reject("bad-number"));
         return -1;
     }

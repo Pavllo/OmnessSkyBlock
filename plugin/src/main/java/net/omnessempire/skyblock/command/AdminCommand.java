@@ -78,6 +78,7 @@ public final class AdminCommand implements TabExecutor {
         List<net.kyori.adventure.text.Component> l = new java.util.ArrayList<>();
         l.add(pl.line(to, "admin.overview", "version", new Raw(pl.getPluginMeta().getVersion()), "storage", new Raw(pl.cfg.storageType), "state", pl.frozen ? "state-frozen" : pl.ready && pl.store.available() ? "state-ok" : "state-down"));
         if (pl.ready) l.add(pl.line(to, "admin.overview-counts", "islands", pl.store.all().size(), "jobs", pl.jobs.tasks().size(), "failures", pl.garden.failures.size(), "milliseconds", pl.jobs.worstNanos / 1_000_000));
+        if (pl.ready) l.add(pl.line(to, "admin.overview-work", "blocks", pl.jobs.peakBlocks, "chunks", pl.jobs.peakChunks));
         l.add(pl.line(to, "admin.commands", "text", new Raw(String.join(", ", SUBS.stream().filter(s -> may(to, s)).toList()))));
         to.sendMessage(pl.msg.block(l));
     }

@@ -1,0 +1,18 @@
+OK  RUN-02 island
+OK  RUN-02 sounds: sound of a harvest :: on 1 | off 0 | on 1
+OK  RUN-02 particles: particles of a harvest :: on 1 | off 0 | on 1
+OK  RUN-02 garden-auto-replant: a picked cell is planted again or stays empty :: on wheat | off air | on wheat
+OK  RUN-02 garden-manual-sowing: right click plants an empty cell only when on :: off air | on wheat
+OK  RUN-02 garden-harvest-xp: experience for 64 plants :: on 4 | off 0 | on 4
+OK  RUN-02 garden-selling: coins for sold wheat :: on 3 | off 0 | on 3
+OK  RUN-02 coins: coins for sold wheat, balance in the bank :: on 3/true | off 0/false | on 3/true
+OK  RUN-02 garden-farming-xp: price of a plot in experience :: on true | off false | on true
+OK  RUN-02 resource-costs: planks for a wheat farm :: on 8 | off 0 | on 8
+OK  RUN-02 garden-npcs: gardeners on the square :: on 4 | off 0 | on 4
+OK  RUN-02 border-display: personal border :: on 65 | off 59999968 | on 65
+OK  RUN-02 ore-generator: block made by the generator (weights set to iron only) :: on iron_ore | off cobblestone | on iron_ore
+OK  RUN-02 spawner-limit: four spawners placed, limit 2 :: on 2 | off 4 | on 2
+OK  RUN-02 void-rescue: falling under the island :: on home | off dead | on home
+OK  MSG-01 text style in every opened window :: 34 windows 
+
+16/16 passed

@@ -86,9 +86,13 @@ Vlastite predloške stavi u `plugins/OmnessSkyBlock/schematics/` na istu putanju
 | `poruke.yml`, `menus.yml` | Svi tekstovi, boje, mjesta gumba i ikone |
 | `worth.yml` | Bodovi za rang-listu |
 
-Gradnju ograničavaju `jobs.global-max-blocks-per-tick` i `global-budget-ms`. Ako server zaostaje, smanji ih. Veće vrijednosti skraćuju čekanje.
+Gradnju ograničavaju `jobs.global-max-blocks-per-tick` i `global-budget-ms`. Ako server zaostaje, smanji ih. Veće vrijednosti skraćuju čekanje. Otoci i farme na koje igrač čeka idu prije ostatka tuđih vrtova.
 
-Vault je isključen (`features.vault-bridge`). Kad ga uključiš, služi samo za uplatu serverskog novca u blagajnu otoka.
+Vault je isključen (`features.vault-bridge`). Kad ga uključiš, služi samo za uplatu serverskog novca u blagajnu otoka. Upisuje se cijeli iznos, npr. `1500` ili `1.500`. Iznos `1.5` se odbija. Isprobano s Vaultom 1.7.3 i EssentialsX 2.22.1.
+
+`/is reset` je isključen (`features.reset`). Kad ga uključiš, vrijedi tek nakon `starter.recreate-cooldown-hours` od stvaranja otoka.
+
+Nether i End uključuju se pod `worlds` u `config.yml`, uz ponovno pokretanje. Tada se pojave i u glavnom izborniku.
 
 ### Stil teksta
 

@@ -50,7 +50,7 @@ OK  PLAY-04 third spawner is refused at the limit of 2 :: OmnessSkyBlock | Doseg
 Dodano igraču
 | Igrač: Ana
 | Iznos: +5.000 novčića
-| Zapis: admin:6492ec1c-878f-453c-8d65-86d85c736872
+| Zapis: admin:48c4695c-b808-4b05-a4af-48dc4935a819
 # Nadogradnje otoka (27)
 10 map: Površina otoka | Prostor za gradnju | Statistika | | Razina: 0/4 | | Trenutno: 65 × 65 blokova | | Sljedeće: 97 × 97 blokova | Cijena | | Novčići: 1.000 | Klikni za nadogradnju
 12 player_head: Veličina tima | Najviše članova | Statistika | | Razina: 0/3 | | Trenutno: do 4 članova | | Sljedeće: do 6 članova | Cijena | | Novčići: 1.500 | Klikni za nadogradnju
@@ -71,7 +71,7 @@ Nadogradnja kupljena
 
 OK  GUI-02 fast double click buys one level :: Otok
 | Vlasnik: Ana
-| ID: f48f69f4-4064-43c0-aede-cae65b63ceb7
+| ID: cbb5a102-e071-4619-adc9-675e6f9bf9b5
 | Članovi: 2
 | Stanje: READY
 | Vrt: NONE
@@ -82,14 +82,14 @@ OK  GUI-02 fast double click buys one level :: Otok
 | Rezervirano: 0
 | Ukupno XP: 0
 | Dostupno XP: 0
-| Bodovi: 715
+| Bodovi: 710
 | Spawneri: 2
 OK  PLAY-04 the border moved after the upgrade
 OK  PLAY-01 kicked member loses the open menu :: OmnessSkyBlock | Više nisi član tima
 OK  PLAY-01 and team chat :: OmnessSkyBlock | Još nemaš otok
 Otok
 | Vlasnik: Ana
-| ID: f48f69f4-4064-43c0-aede-cae65b63ceb7
+| ID: cbb5a102-e071-4619-adc9-675e6f9bf9b5
 | Članovi: 1
 | Stanje: READY
 | Vrt: NONE
@@ -100,7 +100,7 @@ Otok
 | Rezervirano: 0
 | Ukupno XP: 0
 | Dostupno XP: 0
-| Bodovi: 715
+| Bodovi: 710
 | Spawneri: 2
 OK  MSG-01 text style in every opened window :: 14 windows 
 

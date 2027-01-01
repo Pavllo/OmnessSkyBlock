@@ -1,4 +1,4 @@
-JUnit na završnom kodu, 30. 12. 2026. MySQL testovi na pravom MySQL-u 8.4.7.
+JUnit na završnom kodu, 1. 1. 2027. MySQL testovi na pravom MySQL-u 8.4.7.
 
 ConfigTest: 10 testova, 0 preskočeno, 0 palo
   badNumbersAreRefused()

@@ -43,7 +43,7 @@ public final class Jobs {
     /** One chunk of a template. Coordinates are template local, origin is added once. */
     private final class Part {
         final World w; final int cx, cz; final Template t; final int ox, oy, oz; final boolean clear, compare; final Filter f; final int clearTo;
-        CompletableFuture<Chunk> chunk; volatile int[] cells; Chunk loaded; int at; int tries;
+        CompletableFuture<Chunk> chunk; CompletableFuture<Integer> check; volatile int[] cells; Chunk loaded; int at; int tries;
         Part(World w, int cx, int cz, Template t, int ox, int oy, int oz, boolean clear, int clearTo, boolean compare, Filter f) {
             this.w = w; this.cx = cx; this.cz = cz; this.t = t; this.ox = ox; this.oy = oy; this.oz = oz; this.clear = clear; this.clearTo = clearTo; this.compare = compare; this.f = f;
         }
@@ -55,7 +55,7 @@ public final class Jobs {
                 Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> { try { cells = prepare(); r.complete(c); } catch (Throwable e) { r.completeExceptionally(e); } });
                 return r;
             });
-            chunk.whenComplete((c, e) -> sync(() -> { inFlight--; if (c != null && !closed) { c.addPluginChunkTicket(plugin); loaded = c; peakChunks = Math.max(peakChunks, ++held); } }));
+            chunk.whenComplete((c, e) -> sync(() -> { inFlight--; if (c != null && !closed) { hold(c, 1); loaded = c; peakChunks = Math.max(peakChunks, ++held); } }));
         }
 
         /** Bottom up, supports before water before plants. */
@@ -125,7 +125,7 @@ public final class Jobs {
             return r;
         }
 
-        void release() { if (loaded != null) { loaded.removePluginChunkTicket(plugin); loaded = null; held--; } cells = null; }
+        void release() { if (loaded != null) { hold(loaded, -1); loaded = null; held--; } cells = null; }
     }
 
     private static boolean natural(Material want, Material is) {
@@ -138,11 +138,16 @@ public final class Jobs {
         private final Deque<Object> steps = new ArrayDeque<>();
         private final CompletableFuture<Void> done = new CompletableFuture<>();
         private final Deque<Part> open = new ArrayDeque<>();
+        /** Finished chunks whose comparison with the plan is still running. */
+        private final Deque<Part> checking = new ArrayDeque<>();
+        private int gate;
         private CompletableFuture<?> waiting;
         private long progressAt = System.currentTimeMillis();
         public final long created = System.currentTimeMillis();
         public long started;
         private int total, finished;
+        /** Blocks that really had to be changed. */
+        public long changes;
         Task(String id, UUID island, String label) { this.id = id; this.island = island; this.label = label; }
 
         public Task paste(World w, Template t, int ox, int oy, int oz, boolean clear, int clearTo, boolean compare, Filter f, Comparable2 order) {
@@ -157,10 +162,27 @@ public final class Jobs {
         public Task then(Supplier<CompletableFuture<?>> r) { steps.add(r); return this; }
         public CompletableFuture<Void> done() { return done; }
         public int percent() { return total == 0 ? 0 : finished * 100 / total; }
+        /** Everything added so far belongs to the first stage, used for its own progress. */
+        public Task stage() { gate = total; return this; }
+        private boolean low, yield;
+        /** Nobody waits for this job, for example a check after a crash. */
+        public Task later() { low = true; return this; }
+        /** The rest of a garden, once its owner is inside, lets new islands and farms go first. */
+        private boolean background() { return low || gate > 0 && finished >= gate; }
+        public int stagePercent() { return gate == 0 ? percent() : Math.min(100, finished * 100 / gate); }
     }
 
     /** Order of chunks, negative values are skipped. */
     public interface Comparable2 { double rank(int cx, int cz); }
+
+    private record Place(UUID world, int x, int z) {}
+    /** Two steps can hold the same chunk, the ticket stays until the last one is done. */
+    private final java.util.Map<Place, Integer> tickets = new java.util.HashMap<>();
+    private void hold(Chunk c, int by) {
+        Place k = new Place(c.getWorld().getUID(), c.getX(), c.getZ());
+        int n = tickets.merge(k, by, Integer::sum);
+        if (n <= 0) { tickets.remove(k); c.removePluginChunkTicket(plugin); } else if (by > 0 && n == 1) c.addPluginChunkTicket(plugin);
+    }
 
     private static final BlockData AIR = Material.AIR.createBlockData();
     private final Plugin plugin;
@@ -189,12 +211,11 @@ public final class Jobs {
 
     private void tick() {
         Settings c = cfg.get();
-        // One job per island at a time, islands without a running job go first.
-        for (Iterator<Task> i = pending.iterator(); i.hasNext() && active.size() < c.jobsActive; ) {
-            Task t = i.next();
-            if (active.stream().anyMatch(a -> a.island.equals(t.island))) continue;
-            i.remove(); active.add(t); t.started = t.progressAt = System.currentTimeMillis();
-        }
+        // One job per island at a time and in order. Jobs a player waits for go before the background ones.
+        start(c, false);
+        start(c, true);
+        if (active.size() >= c.jobsActive && active.stream().noneMatch(t -> t.yield) && next(false) != null)
+            active.stream().filter(Task::background).findFirst().ifPresent(t -> t.yield = true);
         if (active.isEmpty()) return;
         long start = System.nanoTime(), until = start + c.jobsMs * 1_000_000L;
         int left = c.jobsBlocks, idle = 0, used = 0;
@@ -210,6 +231,17 @@ public final class Jobs {
         busyNanos += spent; worstNanos = Math.max(worstNanos, spent); peakBlocks = Math.max(peakBlocks, used);
     }
 
+    private Task next(boolean background) {
+        java.util.Set<UUID> taken = new java.util.HashSet<>();
+        for (Task a : active) taken.add(a.island);
+        for (Task t : pending) if (taken.add(t.island) && t.background() == background) return t;
+        return null;
+    }
+
+    private void start(Settings c, boolean background) {
+        for (Task t; active.size() < c.jobsActive && (t = next(background)) != null; ) { pending.remove(t); active.add(t); t.started = t.progressAt = System.currentTimeMillis(); }
+    }
+
     @SuppressWarnings("unchecked")
     private int step(Task t, int max, long until) {
         if (t.waiting != null) {
@@ -219,14 +251,28 @@ public final class Jobs {
             w.join();
             t.progressAt = System.currentTimeMillis();
         }
+        // Comparisons run beside the next chunks. A chunk with a difference is placed again, at most twice.
+        for (Part c; (c = t.checking.peek()) != null && c.check.isDone(); ) {
+            t.checking.poll();
+            t.progressAt = System.currentTimeMillis();
+            int bad;
+            try { bad = c.check.join(); } catch (RuntimeException e) { c.release(); throw e; }
+            if (bad == 0) { c.release(); t.finished++; continue; }
+            if (c.tries >= 2) { c.release(); throw new IllegalStateException(bad + " blocks differ from the plan in chunk " + c.cx + "," + c.cz); }
+            c.tries++; c.at = 0;
+            t.open.addFirst(c);
+        }
+        // A background job that has to make room finishes its open chunks and goes back to the front of the queue.
+        if (t.yield && t.open.isEmpty() && t.checking.isEmpty()) { t.yield = false; active.remove(t); pending.addFirst(t); return 0; }
         // Keep a few chunks ahead, never past a barrier step.
         Iterator<Object> it = t.steps.iterator();
-        while (it.hasNext() && t.open.size() < 3 && inFlight < cfg.get().jobsChunks) {
+        while (!t.yield && it.hasNext() && t.open.size() < 3 && t.open.size() + t.checking.size() < cfg.get().jobsChunks && inFlight < cfg.get().jobsChunks) {
             if (!(it.next() instanceof Part p)) break;
             it.remove(); p.request(); t.open.add(p);
         }
         Part p = t.open.peek();
         if (p == null) {
+            if (t.yield || !t.checking.isEmpty()) return 0;
             Object s = t.steps.poll();
             if (s == null) { finish(t, null); return 0; }
             if (s instanceof Part q) { ((ArrayDeque<Object>) t.steps).addFirst(q); return 0; }
@@ -235,30 +281,22 @@ public final class Jobs {
         }
         if (p.chunk.isCompletedExceptionally()) p.chunk.join();
         if (p.loaded == null) return 0;
+        long before = changed;
         int n = p.run(max, until);
+        t.changes += changed - before;
         if (p.finished()) {
             p.entities();
             t.open.poll();
-            CompletableFuture<Integer> v = p.verify();
-            t.waiting = v.thenAccept(bad -> { });
-            v.thenAccept(bad -> sync(() -> { }));
-            t.steps.addFirst((Supplier<CompletableFuture<?>>) () -> {
-                int bad = v.join();
-                if (bad == 0 || p.tries >= 2) {
-                    p.release(); t.finished++;
-                    if (bad > 0) throw new IllegalStateException(bad + " blocks differ from the plan in chunk " + p.cx + "," + p.cz);
-                } else { p.tries++; p.at = 0; t.open.addFirst(p); }
-                return CompletableFuture.completedFuture(null);
-            });
-            // Barrier steps run only when no chunk is open, so run this one directly once verified.
-            Object barrier = t.steps.pollFirst();
-            t.waiting = v.thenCompose(b -> { CompletableFuture<Void> r = new CompletableFuture<>(); sync(() -> { try { ((Supplier<CompletableFuture<?>>) barrier).get(); r.complete(null); } catch (Throwable e) { r.completeExceptionally(e); } }); return r; });
+            p.check = p.verify();
+            t.checking.add(p);
         }
         return n;
     }
 
     private void finish(Task t, Throwable e) {
         active.remove(t);
+        t.open.addAll(t.checking);
+        t.checking.clear();
         for (Part p : t.open) p.chunk.whenComplete((c, x) -> sync(() -> sync(p::release)));
         t.open.clear();
         if (e == null) t.done.complete(null); else t.done.completeExceptionally(e);
@@ -345,7 +383,7 @@ public final class Jobs {
     public void close() {
         closed = true;
         ticker.cancel();
-        for (Task t : tasks()) for (Part p : t.open) p.release();
+        for (Task t : tasks()) { for (Part p : t.open) p.release(); for (Part p : t.checking) p.release(); }
         active.clear(); pending.clear();
     }
 }

@@ -1,6 +1,6 @@
-Zadatak: OSB-01 izraditi i testirati OmnessSkyBlock. OSB-02 novi stil svih tekstova.
-Gotovo: Etape A do E, novi stil, upute, TEST-REPORT, dist s JAR-om i 32 sheme.
-Preostalo: Proba službenim klijentom, pravi Vault, stavke „Nije provjereno” iz TEST-REPORT.
-Testovi: 51 JUnit i 316 provjera na Paperu prošlo.
+Zadatak: OSB-01 dovršiti plugin i sve poslati na GitHub. OSB-03 novi Default otok.
+Gotovo: Kod, novi dvorac, dist, upute, izvješće. Poslano uz ovaj commit.
+Preostalo: Pregled u službenom klijentu, popis je u TEST-REPORT.md.
+Testovi: 51 JUnit prošlo, 414 provjera u igri prošlo, brzina 21, dulji rad 8.
 Blokada: Nema.
-Sljedeće: Vlasnik isprobava JAR u igri.
+Sljedeće: Čekati dojam vlasnika. Nerazjašnjen je rijedak zastoj od 0,4 s.

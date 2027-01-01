@@ -89,6 +89,26 @@ public final class GardenService {
         pl.say(p, "garden.progress", "percent", t == null ? 0 : t.percent());
     }
 
+    private final Map<UUID, net.kyori.adventure.bossbar.BossBar> bars = new HashMap<>();
+    /** Progress above the screen, for players who wait for the garden and for members inside while the rest is built. */
+    public void showProgress() {
+        Map<UUID, Jobs.Task> now = new HashMap<>();
+        for (Jobs.Task t : pl.jobs.tasks()) {
+            IslandState s = t.label.equals("GARDEN") ? pl.store.island(t.island) : null;
+            if (s == null || s.garden.equals("READY")) continue;
+            for (Player p : pl.members(s)) if (waiting.getOrDefault(s.id, Set.of()).contains(p.getUniqueId()) || pl.worlds.zone(p.getLocation()) == s && p.getWorld().equals(world())) now.put(p.getUniqueId(), t);
+        }
+        bars.entrySet().removeIf(e -> { if (now.containsKey(e.getKey())) return false; Player p = Bukkit.getPlayer(e.getKey()); if (p != null) p.hideBossBar(e.getValue()); return true; });
+        now.forEach((u, t) -> {
+            Player p = Bukkit.getPlayer(u);
+            boolean first = pl.store.island(t.island).garden.equals("BUILDING");
+            int n = first ? t.stagePercent() : t.percent();
+            var bar = bars.computeIfAbsent(u, k -> net.kyori.adventure.bossbar.BossBar.bossBar(net.kyori.adventure.text.Component.empty(), 0, net.kyori.adventure.bossbar.BossBar.Color.YELLOW, net.kyori.adventure.bossbar.BossBar.Overlay.PROGRESS));
+            bar.name(pl.line(p, first ? "garden.progress-enter" : "garden.progress", "percent", n)).progress(n / 100f);
+            p.showBossBar(bar);
+        });
+    }
+
     private void arrive(Player p, IslandState s) { pl.islands.travel(p, arrival(s), s, false, () -> { pl.bar(p, "garden.arrived"); }); }
 
     public void toPlot(Player p, IslandState s, String plot) {
@@ -132,6 +152,12 @@ public final class GardenService {
         }, j -> { IslandState s = pl.store.island(j.island()); for (Player m : pl.members(s)) pl.say(m, "garden.building"); buildGarden(s, j, false); });
     }
 
+    /**
+     * A finished job stays PLACED until its blocks are surely on the disk: after a clean stop, or when a check after a
+     * crash finds nothing to repair. A repaired build could be lost again by the next crash, so it is checked again.
+     */
+    private static String checked(boolean check, long changes) { return check && changes == 0 ? "DONE" : "PLACED"; }
+
     private Template load(String id) { try { return pl.templates.get(id); } catch (IOException e) { throw new Reject("template-broken"); } }
 
     /** The wheat template with all plants ripe, used once per garden. */
@@ -157,12 +183,13 @@ public final class GardenService {
                 PlotState st = pl.store.island(s.id) == null ? PlotState.LOCKED : pl.store.island(s.id).plot(p).state();
                 return !p.equals(GardenGrid.STARTER) && (st == PlotState.LOCKED || st == PlotState.EMPTY);
             };
-            Jobs.Comparable2 near = (cx, cz) -> { int a = cx * 16 + 8 - x, b = cz * 16 + 8 - z; return a >= -76 && a < 76 && b >= -176 && b < 76 ? Math.hypot(a, b) : -1; };
+            Jobs.Comparable2 near = (cx, cz) -> { int a = cx * 16 + 8 - x, b = cz * 16 + 8 - z; return a >= -64 && a < 64 && b >= -168 && b < 64 ? Math.hypot(a, b) : -1; };
             Jobs.Task task = pl.jobs.create(j.id(), s.id, "GARDEN");
+            if (check) task.later();
             if (starter) {
                 task.paste(world(), t[0], x, y, z, false, 0, true, f, near);
                 task.paste(world(), t[1], x, y, z, false, 0, true, null, null);
-                task.paste(world(), t[2], x - 50, y, z - 154, false, 0, true, null, null);
+                task.paste(world(), t[2], x - 50, y, z - 154, false, 0, true, null, null).stage();
                 task.then(() -> pl.store.change(s.id, j.id() + ":starter", "garden-starter", null, tx -> {
                     tx.s.garden = "STARTER";
                     tx.s.plots.put(GardenGrid.STARTER, new Plot(PlotState.ACTIVE, crop, null, 1, null));
@@ -171,7 +198,7 @@ public final class GardenService {
             }
             task.paste(world(), t[0], x, y, z, false, 0, true, f, (cx, cz) -> near.rank(cx, cz) >= 0 && starter ? -1 : Math.hypot(cx * 16 + 8 - x, cz * 16 + 8 - z));
             if (check) task.paste(world(), t[1], x, y, z, true, 17, true, null, null);
-            task.then(() -> pl.store.change(s.id, j.id() + ":ready:" + (check ? UUID.randomUUID() : ""), "garden-ready", null, tx -> { tx.s.garden = "READY"; tx.job(j.with(check ? "DONE" : "PLACED")); return tx.s; }));
+            task.then(() -> pl.store.change(s.id, j.id() + ":ready:" + (check ? UUID.randomUUID() : ""), "garden-ready", null, tx -> { tx.s.garden = "READY"; tx.job(j.with(checked(check, task.changes))); return tx.s; }));
             pl.jobs.submit(task);
             task.done().whenComplete((v, x2) -> pl.sync(() -> {
                 if (x2 != null) gardenFailed(s, j, x2);
@@ -299,9 +326,10 @@ public final class GardenService {
         IslandState s = pl.store.island(j.island());
         moveFromCottage(s);
         Jobs.Task task = pl.jobs.create(j.id(), j.island(), "SKIN");
+        if (check) task.later();
         try { task.then(() -> { moveFromCottage(s); return CompletableFuture.completedFuture(null); }).paste(world(), load("garden/cottages/" + (check ? s.skin : j.target())), ox(s), pl.worlds.ground, oz(s), true, 17, true, null, null); }
         catch (Reject e) { pl.getLogger().severe("Cottage template " + j.target() + " cannot be used"); return; }
-        task.then(() -> pl.store.job(j.with(check ? "DONE" : "PLACED")));
+        task.then(() -> pl.store.job(j.with(checked(check, task.changes))));
         pl.jobs.submit(task);
         task.done().whenComplete((v, e) -> pl.sync(() -> {
             if (e == null) { if (!check) for (Player p : pl.members(pl.store.island(j.island()))) { pl.say(p, "garden.skin-changed", "skin", "skin-" + j.target()); pl.sound(p, true); } return; }
@@ -324,7 +352,7 @@ public final class GardenService {
             case "SKIN" -> startSkin(j, check);
             default -> {
                 Plot p = s.plot(j.target());
-                if (check) { if (p.state() == PlotState.ACTIVE && j.detail().equals(p.crop())) repairFarm(s, j.target()).whenComplete((v, e) -> { if (e == null) pl.store.job(j.with("DONE")); else { failures.put(j.id(), String.valueOf(e)); pl.getLogger().log(java.util.logging.Level.SEVERE, "Farm check " + j.id() + " is not finished. Use /osb repair <player> " + j.target(), e); } }); else pl.store.job(j.with("DONE")); }
+                if (check) { if (p.state() == PlotState.ACTIVE && j.detail().equals(p.crop())) repairFarm(s, j.target()).whenComplete((v, e) -> { if (e == null) pl.store.job(j.with(checked(true, v))); else { failures.put(j.id(), String.valueOf(e)); pl.getLogger().log(java.util.logging.Level.SEVERE, "Farm check " + j.id() + " is not finished. Use /osb repair <player> " + j.target(), e); } }); else pl.store.job(j.with("DONE")); }
                 else if (j.id().equals(p.job())) startFarm(j, null);
                 else pl.store.job(j.with("DONE"));
             }
@@ -332,11 +360,11 @@ public final class GardenService {
     }
 
     /** Restores soil, water and supports of an active farm and replants only cells without their crop. */
-    public CompletableFuture<Void> repairFarm(IslandState s, String plot) {
+    public CompletableFuture<Long> repairFarm(IslandState s, String plot) {
         String crop = s.plot(plot).crop();
         int x = ox(s) + GardenGrid.minX(plot), y = pl.worlds.ground, z = oz(s) + GardenGrid.minZ(plot);
         FarmLayout f = FarmLayout.of(crop);
-        CompletableFuture<Void> done = new CompletableFuture<>();
+        CompletableFuture<Long> done = new CompletableFuture<>();
         pl.jobs.capture(world(), x, y, z, x + 99, y + FARM_TOP, z + 99).thenCombineAsync(CompletableFuture.supplyAsync(() -> load("farms/" + crop)), (now, t) -> {
             // Living plants of this crop stay, everything else follows the plan, also what an earlier meadow or crop left behind.
             Set<String> plants = new HashSet<>(Set.of(crop + "_stem"));
@@ -351,10 +379,10 @@ public final class GardenService {
             return Map.entry(t, keep);
         }).whenComplete((r, e) -> pl.sync(() -> {
             if (e != null) { done.completeExceptionally(e); return; }
-            Jobs.Task task = pl.jobs.create("repair:" + UUID.randomUUID(), s.id, "REPAIR");
+            Jobs.Task task = pl.jobs.create("repair:" + UUID.randomUUID(), s.id, "REPAIR").later();
             task.paste(world(), r.getKey(), x, y, z, true, FARM_TOP, true, (bx, by, bz, ph) -> by == 0 || !r.getValue().contains(bx | bz << 7 | by << 14), null);
             pl.jobs.submit(task);
-            task.done().whenComplete((v, x2) -> { if (x2 != null) done.completeExceptionally(x2); else done.complete(null); });
+            task.done().whenComplete((v, x2) -> { if (x2 != null) done.completeExceptionally(x2); else done.complete(task.changes); });
         }));
         return done;
     }

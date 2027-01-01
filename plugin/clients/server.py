@@ -6,7 +6,8 @@ P=R+'/server.pid';F=R+'/in.fifo';L=R+'/console.log'
 PAPER=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/run/paper.jar'
 a=sys.argv[1]
 def alive():
-    try: os.kill(int(open(P).read()),0); return True
+    # The number may belong to another program after a restart of the computer.
+    try: return 'paper.jar' in subprocess.run(['ps','-o','command=','-p',str(int(open(P).read()))],capture_output=True,text=True).stdout
     except Exception: return False
 def wait(text,start,t):
     e=time.time()+t

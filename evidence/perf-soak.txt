@@ -1,0 +1,19 @@
+Apple M5 · 10 · 26.6 · server heap 2 GB · view 6, simulation 5 · clients on the same computer
+start: heap 335 MB, rss 1781 MB, load { 4.11 4.33 4.78 }
+OK  PERF-01 players 1 to 4: island and garden while the others play :: islands 3243, 6286, 6486, 6791 ms, inside the garden after 30601, 18898, 30702, 18898 ms
+OK  PERF-01 players 5 to 8: island and garden while the others play :: islands 2995, 3300, 3408, 3632 ms, inside the garden after 17422, 17220, 29143, 29446 ms
+5 min: tps 19.99, 20.0, 20.0, 20.0, 20.0 | 1.8/5.2/8.9/27.1;  1.7/4.9/9.0/27.1 | heap after GC 763 MB, rss 2286 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 32 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | {"swings":2123,"menus":704,"moves":1074,"errors":0}
+10 min: tps 20.0, 20.0, 20.0, 20.0, 20.0 | 2.0/5.7/9.2/20.6;  1.9/5.3/8.8/27.1 | heap after GC 738 MB, rss 2315 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 32 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | {"swings":3832,"menus":1272,"moves":1931,"errors":0}
+15 min: tps 20.0, 20.0, 20.0, *20.0, *20.0 | 2.2/5.6/9.4/21.7;  1.8/5.3/9.0/22.4 | heap after GC 784 MB, rss 2321 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 32 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | {"swings":5541,"menus":1841,"moves":2781,"errors":0}
+20 min: tps *20.0, 20.0, 20.0, *20.0, *20.0 | 2.1/6.7/9.5/12.9;  1.7/6.1/9.5/26.8 | heap after GC 745 MB, rss 2359 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 32 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | {"swings":7234,"menus":2407,"moves":3631,"errors":0}
+25 min: tps *20.0, *20.0, *20.0, *20.0, 20.0 | 2.0/5.9/8.7/22.3;  1.8/6.3/9.1/23.8 | heap after GC 728 MB, rss 2360 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 32 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | {"swings":8934,"menus":2976,"moves":4483,"errors":0}
+30 min: tps 19.98, 19.99, 20.0, 20.0, 20.0 | 1.9/6.4/9.4/20.0;  1.8/6.0/9.1/22.3 | heap after GC 745 MB, rss 2362 MB | Aktivni poslovi: 0 | Neuspjeli: 0 | Najduži korak: 32 ms | Najviše blokova u ticku: 2.000 | Najviše chunkova: 12 | {"swings":10567,"menus":3520,"moves":5297,"errors":0}
+OK  PERF-01 30 minutes with 8 players: TPS :: 20,20,20,20,20,20
+OK  PERF-01 memory after GC does not keep growing :: 763, 738, 784, 745, 728, 745 MB
+OK  PERF-01 nobody was disconnected :: 
+OK  PERF-01 no errors in the server log :: 
+OK  PERF-01 queue empty, nothing reserved
+{"swings":10567,"menus":3520,"moves":5300,"errors":0}
+OK  MSG-01 text style in every opened window :: 16 windows 
+
+8/8 passed

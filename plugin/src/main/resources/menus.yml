@@ -23,7 +23,10 @@ main:
     upgrades: {slot: 22, icon: ANVIL}
     bank: {slot: 24, icon: CHEST}
     visits: {slot: 29, icon: ENDER_PEARL}
+    # Vidljivo samo kad su dimenzije uključene u config.yml.
+    nether: {slot: 30, icon: NETHERRACK}
     rank: {slot: 31, icon: GOLD_BLOCK}
+    end: {slot: 32, icon: END_STONE}
     settings: {slot: 33, icon: COMPARATOR}
 guide: {size: 27, items: {chest: {slot: 10, icon: CHEST}, generator: {slot: 12, icon: COBBLESTONE}, friend: {slot: 14, icon: PLAYER_HEAD}, harvest: {slot: 16, icon: WHEAT}}}
 settings:

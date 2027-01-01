@@ -1,7 +1,7 @@
 OK  MIG-01 island
 Otok
 | Vlasnik: Vesna
-| ID: a3c0cb84-e40f-42dd-8cf8-5a6389b62dba
+| ID: 9e6d980a-cc61-46ac-b65b-de6d6152ffef
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -29,7 +29,7 @@ Migracija dovršena
 OK  MIG-01 changes stay closed until the restart :: OmnessSkyBlock | Održavanje je u tijeku, pokušaj malo poslije
 OK  MIG-01 same island on MySQL :: Otok
 | Vlasnik: Vesna
-| ID: a3c0cb84-e40f-42dd-8cf8-5a6389b62dba
+| ID: 9e6d980a-cc61-46ac-b65b-de6d6152ffef
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -45,15 +45,19 @@ OK  MIG-01 same island on MySQL :: Otok
 | Parcela B1: ACTIVE, wheat
 | Parcela B3: ACTIVE, potato
 OK  MIG-01 non-empty target refused :: | Razlog: Target is not empty: osb_islands
+OmnessSkyBlock | Sigurnosna kopija je pokrenuta, promjene su zamrznute
+A manual (plugin-induced) save has been detected while server is configured to auto-save. This may affect performance.
+OmnessSkyBlock | Sigurnosna kopija je spremna: backups/20270101-052542
+OK  REC-02 backup made while MySQL is in use :: config.yml data.db farme.yml garden.yml menus.yml misije narudzbe.yml omnitool.yml poruke.yml worlds worth.yml
 OK  DB-03 five purchases without MySQL are each refused with a message :: [["confirmed","OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno"],["confirmed","OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno"],["confirmed","OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno"],["confirmed","OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno"],["confirmed","OmnessSkyBlock | Baza nije dostupna, ništa nije promijenjeno"]]
 OK  DB-03 no parallel SQLite
 OK  DB-03 works again after MySQL returns :: Dodano igraču
 | Igrač: Vesna
 | Iznos: +5 novčića
-| Zapis: admin:8995f5ea-d175-4525-b8f9-a4e3f3a27f89
+| Zapis: admin:b9176dd8-5cc3-4e07-a850-42b31d966d8a
 OK  DB-03 one outcome for the interrupted purchase :: Otok
 | Vlasnik: Vesna
-| ID: a3c0cb84-e40f-42dd-8cf8-5a6389b62dba
+| ID: 9e6d980a-cc61-46ac-b65b-de6d6152ffef
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -71,15 +75,14 @@ OK  DB-03 one outcome for the interrupted purchase :: Otok
 OK  MIG-01 back to a new SQLite file :: Vesna lost connection: Disconnected
 Vesna left the game
 OmnessSkyBlock | Migracija je pokrenuta, promjene su zamrznute
-A manual (plugin-induced) save has been detected while server is configured to auto-save. This may affect performance.
 Migracija dovršena
-| Zapisi: 52
+| Zapisi: 53
 | Tablice: 23
 | Postavi: storage.type: sqlite
 | Zatim: ponovno pokreni server
 OK  MIG-01 same island on the new SQLite :: Otok
 | Vlasnik: Vesna
-| ID: a3c0cb84-e40f-42dd-8cf8-5a6389b62dba
+| ID: 9e6d980a-cc61-46ac-b65b-de6d6152ffef
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -96,15 +99,13 @@ OK  MIG-01 same island on the new SQLite :: Otok
 | Parcela B3: ACTIVE, potato
 OmnessSkyBlock | Sigurnosna kopija je pokrenuta, promjene su zamrznute
 A manual (plugin-induced) save has been detected while server is configured to auto-save. This may affect performance.
-OmnessSkyBlock | Sigurnosna kopija je spremna: backups/20261230-141104
+OmnessSkyBlock | Sigurnosna kopija je spremna: backups/20270101-052634
 OK  REC-02 backup folder has data, worlds and configuration :: config.yml data.db farme.yml garden.yml menus.yml misije narudzbe.yml omnitool.yml poruke.yml worlds worth.yml
-# This is a world configuration file for Paper.
-# This file may start empty but can be filled with settings to override ones in the config/paper-world-defaults.yml
 omness_garden
 omness_islands
-OK  REC-02 restored server shows the state of the backup :: Otok
+OK  REC-02 SQLite backup: restored server shows the state of the backup :: Otok
 | Vlasnik: Vesna
-| ID: a3c0cb84-e40f-42dd-8cf8-5a6389b62dba
+| ID: 9e6d980a-cc61-46ac-b65b-de6d6152ffef
 | Članovi: 2
 | Stanje: READY
 | Vrt: READY
@@ -119,8 +120,28 @@ OK  REC-02 restored server shows the state of the backup :: Otok
 | Spawneri: 0
 | Parcela B1: ACTIVE, wheat
 | Parcela B3: ACTIVE, potato
-OK  REC-02 player returns to the island :: (0.5, 20, 2.5)
-OK  REC-02 plot B3 matches its crop in the world :: 0 of 130000 
+OK  REC-02 SQLite backup: player returns to the island :: (0.5, 20, 2.5)
+OK  REC-02 SQLite backup: plot B3 matches its crop in the world :: 0 of 130000 
+Vesna kicked {"type":"string","value":"Server closed"}
+OK  REC-02 MySQL backup: restored server shows the state of the backup :: Otok
+| Vlasnik: Vesna
+| ID: 9e6d980a-cc61-46ac-b65b-de6d6152ffef
+| Članovi: 2
+| Stanje: READY
+| Vrt: READY
+| Svijet: omness_islands
+| Položaj: 0 20 0
+| Površina: 65 × 65
+| Novčići: 11.995
+| Rezervirano: 0
+| Ukupno XP: 777
+| Dostupno XP: 677
+| Bodovi: 0
+| Spawneri: 0
+| Parcela B1: ACTIVE, wheat
+| Parcela B3: ACTIVE, potato
+OK  REC-02 MySQL backup: player returns to the island :: (0.5, 20, 2.5)
+OK  REC-02 MySQL backup: plot B3 matches its crop in the world :: 0 of 130000 
 OK  MSG-01 text style in every opened window :: 19 windows 
 
-17/17 passed
+21/21 passed
