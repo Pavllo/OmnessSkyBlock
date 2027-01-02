@@ -23,6 +23,8 @@ public final class Worlds {
     private final Supplier<Settings> cfg;
     private final Supplier<Store> store;
     public final World islands, garden, nether, end;
+    /** Dungeon arenas. Not part of any island, guarded by its own listener. Null while dungeons are off at the start. */
+    public final World dungeons;
     private final int spacing;
     /** Soil level of the garden and the optional dimensions. */
     public final int ground;
@@ -37,6 +39,16 @@ public final class Worlds {
         garden = create(c.gardenWorld, World.Environment.NORMAL, Biome.PLAINS);
         nether = c.netherEnabled ? create(c.netherWorld, World.Environment.NETHER, Biome.NETHER_WASTES) : null;
         end = c.endEnabled ? create(c.endWorld, World.Environment.THE_END, Biome.THE_END) : null;
+        dungeons = c.on("dungeons") ? create(c.play.world, World.Environment.NORMAL, Biome.PLAINS) : null;
+        if (dungeons != null) {
+            dungeons.setDifficulty(Difficulty.NORMAL);
+            for (var r : java.util.List.of(GameRules.SPAWN_MOBS, GameRules.SPAWN_MONSTERS, GameRules.SPAWN_WANDERING_TRADERS, GameRules.SPAWN_PATROLS, GameRules.MOB_GRIEFING, GameRules.ADVANCE_WEATHER, GameRules.ADVANCE_TIME, GameRules.MOB_DROPS, GameRules.SPREAD_VINES, GameRules.WATER_SOURCE_CONVERSION)) dungeons.setGameRule(r, false);
+            dungeons.setGameRule(GameRules.KEEP_INVENTORY, true);
+            dungeons.setGameRule(GameRules.RANDOM_TICK_SPEED, 0);
+            dungeons.setStorm(false);
+            dungeons.setThundering(false);
+            dungeons.setTime(18000);
+        }
         islands.setDifficulty(Difficulty.NORMAL);
         islands.setGameRule(GameRules.SPAWN_WANDERING_TRADERS, false);
         islands.setGameRule(GameRules.SPAWN_PATROLS, false);

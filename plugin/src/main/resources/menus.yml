@@ -28,6 +28,12 @@ main:
     rank: {slot: 31, icon: GOLD_BLOCK}
     end: {slot: 32, icon: END_STONE}
     settings: {slot: 33, icon: COMPARATOR}
+    dungeons: {slot: 12, icon: IRON_SWORD}
+    spawners: {slot: 14, icon: SPAWNER}
+    mobcoins: {slot: 19, icon: EMERALD}
+    cubes: {slot: 21, icon: IRON_ORE}
+    weapons: {slot: 23, icon: NETHERITE_SWORD}
+    enchants: {slot: 25, icon: ENCHANTING_TABLE}
 guide: {size: 27, items: {chest: {slot: 10, icon: CHEST}, generator: {slot: 12, icon: COBBLESTONE}, friend: {slot: 14, icon: PLAYER_HEAD}, harvest: {slot: 16, icon: WHEAT}}}
 settings:
   size: 27
@@ -115,3 +121,32 @@ tool:
     mode: {slot: 20, icon: LEVER}
     stats: {slot: 22, icon: PAPER}
     return: {slot: 24, icon: ENDER_CHEST}
+dungeons:
+  size: 45
+  items:
+    undead: {slot: 11, icon: ZOMBIE_HEAD}
+    cave: {slot: 12, icon: COBWEB}
+    desert: {slot: 13, icon: SANDSTONE}
+    nether: {slot: 14, icon: NETHERRACK}
+    water: {slot: 15, icon: PRISMARINE}
+    end: {slot: 20, icon: END_STONE}
+    illager: {slot: 21, icon: CROSSBOW}
+    farm: {slot: 23, icon: HAY_BLOCK}
+    lab: {slot: 24, icon: BREWING_STAND}
+    run: {slot: 31, icon: IRON_SWORD}
+    party: {slot: 31, icon: PLAYER_HEAD}
+dungeon-list: {size: 54, items: {}}
+party: {size: 54, items: {about: {slot: 4, icon: PAPER}, cancel: {slot: 38, icon: RED_CONCRETE}, refresh: {slot: 40, icon: CLOCK}, start: {slot: 42, icon: LIME_CONCRETE}}}
+party-invite: {size: 27, items: {decline: {slot: 11, icon: RED_CONCRETE}, about: {slot: 13, icon: PAPER}, ready: {slot: 15, icon: LIME_CONCRETE}}}
+spawner-shop: {size: 54, items: {limit: {slot: 47, icon: SPAWNER}, waiting: {slot: 51, icon: BARREL}}}
+# Mjesto prve od četiri količine.
+spawner-buy: {size: 27, items: {amount: {slot: 10, icon: SPAWNER}}}
+spawner: {size: 27, items: {about: {slot: 10, icon: SPAWNER}, add-one: {slot: 12, icon: LIME_DYE}, add-all: {slot: 13, icon: LIME_CONCRETE}, take-one: {slot: 14, icon: GRAY_DYE}, take-number: {slot: 15, icon: PAPER}, take-all: {slot: 16, icon: CHEST}}}
+# first je mjesto prve kocke, prvog oružja ili prvog enchanta, ostali idu redom.
+cubes: {size: 45, items: {first: {slot: 10, icon: PAPER}, buy-3: {slot: 30, icon: IRON_ORE}, buy-5: {slot: 32, icon: DIAMOND_ORE}}}
+cube: {size: 27, items: {place: {slot: 10, icon: COMPASS}, lift: {slot: 10, icon: PISTON}, quality: {slot: 12, icon: DIAMOND}, tempo: {slot: 14, icon: CLOCK}, storage: {slot: 16, icon: BARREL}}}
+cube-storage: {size: 54, items: {empty: {slot: 22, icon: PAPER}, sell-all: {slot: 50, icon: GOLD_INGOT}}}
+mobcoins: {size: 27, items: {balance: {slot: 10, icon: EMERALD}, weapons: {slot: 12, icon: NETHERITE_SWORD}, history: {slot: 14, icon: BOOK}, about: {slot: 16, icon: PAPER}}}
+mobcoin-history: {size: 54, items: {}}
+weapons: {size: 27, items: {first: {slot: 10, icon: IRON_SWORD}}}
+enchants: {size: 45, items: {item: {slot: 11, icon: ANVIL}, points: {slot: 15, icon: EXPERIENCE_BOTTLE}, first: {slot: 19, icon: ENCHANTED_BOOK}}}

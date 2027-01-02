@@ -83,7 +83,7 @@ public final class PlayListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true) public void onSpawner(BlockPlaceEvent e) {
-        if (e.getBlock().getType() != Material.SPAWNER || !pl.worlds.ours(e.getBlock().getWorld()) || !pl.cfg.on("spawner-limit")) return;
+        if (e.getBlock().getType() != Material.SPAWNER || !pl.worlds.ours(e.getBlock().getWorld()) || !pl.cfg.on("spawner-limit") || pl.cfg.on("spawner-stacks")) return;
         IslandState s = pl.worlds.zone(e.getBlock());
         if (s != null && pl.ranking.spawners(s) >= Game.spawnerLimit(s, pl.cfg)) { e.setCancelled(true); pl.fail(e.getPlayer(), new Reject("spawner-limit", "limit", Game.spawnerLimit(s, pl.cfg))); }
     }
@@ -174,13 +174,17 @@ public final class PlayListener implements Listener {
 
     // ------------------------------------------------------------------ presence
 
-    @EventHandler public void onJoin(PlayerJoinEvent e) { pl.islands.joined(e.getPlayer()); }
-    @EventHandler public void onQuit(PlayerQuitEvent e) { pl.menus.quit(e.getPlayer()); pl.islands.quit(e.getPlayer()); pl.harvest.quit(e.getPlayer().getUniqueId()); }
+    @EventHandler public void onJoin(PlayerJoinEvent e) { pl.dungeons.joined(e.getPlayer()); pl.islands.joined(e.getPlayer()); pl.arrived(e.getPlayer()); }
+    @EventHandler public void onQuit(PlayerQuitEvent e) { pl.dungeons.quit(e.getPlayer()); pl.cubes.quit(e.getPlayer().getUniqueId()); pl.gear.quit(e.getPlayer().getUniqueId()); pl.menus.quit(e.getPlayer()); pl.islands.quit(e.getPlayer()); pl.harvest.quit(e.getPlayer().getUniqueId()); }
     @EventHandler public void onWorld(PlayerChangedWorldEvent e) { pl.islands.border(e.getPlayer(), e.getPlayer().getLocation()); }
 
     // ------------------------------------------------------------------ OmniTool item
 
-    @EventHandler(priority = EventPriority.HIGH) public void onDeath(PlayerDeathEvent e) {
+    /** Things that belong to one player: the OmniTool and the MobCoin weapons. */
+    private boolean bound(ItemStack i) { return pl.harvest.isTool(i) || pl.gear.isWeapon(i); }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true) public void onDeath(PlayerDeathEvent e) {
+        if (!e.getKeepInventory()) for (ItemStack i : List.copyOf(e.getDrops())) if (pl.gear.isWeapon(i)) { e.getDrops().remove(i); e.getItemsToKeep().add(i); }
         if (e.getDrops().removeIf(pl.harvest::isTool)) pl.harvest.lostOnDeath.add(e.getPlayer().getUniqueId());
         for (ItemStack i : List.copyOf(e.getItemsToKeep())) if (pl.harvest.isTool(i)) pl.harvest.lostOnDeath.remove(e.getPlayer().getUniqueId());
     }
@@ -190,14 +194,18 @@ public final class PlayListener implements Listener {
         if (s != null && s.status.equals("READY") && !e.isBedSpawn() && !e.isAnchorSpawn()) org.bukkit.Bukkit.getScheduler().runTask(pl, () -> pl.islands.home(p));
         org.bukkit.Bukkit.getScheduler().runTask(pl, () -> pl.harvest.respawned(p));
     }
-    @EventHandler(ignoreCancelled = true) public void onToolDrop(PlayerDropItemEvent e) { if (pl.harvest.isTool(e.getItemDrop().getItemStack())) e.setCancelled(true); }
-    @EventHandler(ignoreCancelled = true) public void onToolEntity(PlayerInteractEntityEvent e) { if (pl.harvest.isTool(e.getPlayer().getInventory().getItem(e.getHand()))) e.setCancelled(true); }
-    @EventHandler(ignoreCancelled = true) public void onToolStand(PlayerArmorStandManipulateEvent e) { if (pl.harvest.isTool(e.getPlayerItem())) e.setCancelled(true); }
+    @EventHandler(ignoreCancelled = true) public void onToolDrop(PlayerDropItemEvent e) { if (bound(e.getItemDrop().getItemStack())) e.setCancelled(true); }
+    @EventHandler(ignoreCancelled = true) public void onToolEntity(PlayerInteractEntityEvent e) {
+        ItemStack i = e.getPlayer().getInventory().getItem(e.getHand());
+        if (pl.harvest.isTool(i) || pl.gear.isWeapon(i) && (e.getRightClicked() instanceof org.bukkit.entity.ItemFrame || e.getRightClicked() instanceof org.bukkit.entity.Allay)) e.setCancelled(true);
+    }
+    @EventHandler(ignoreCancelled = true) public void onThrown(PlayerPickupArrowEvent e) { if (pl.gear.isWeapon(e.getArrow().getItemStack()) && !e.getPlayer().getUniqueId().equals(e.getArrow().getOwnerUniqueId())) e.setCancelled(true); }
+    @EventHandler(ignoreCancelled = true) public void onToolStand(PlayerArmorStandManipulateEvent e) { if (bound(e.getPlayerItem())) e.setCancelled(true); }
 
     private static final java.util.Set<InventoryType> OWN = java.util.Set.of(InventoryType.PLAYER, InventoryType.CREATIVE);
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true) public void onToolClick(InventoryClickEvent e) {
         ItemStack hot = e.getClick() == ClickType.NUMBER_KEY ? e.getWhoClicked().getInventory().getItem(e.getHotbarButton()) : e.getClick() == ClickType.SWAP_OFFHAND ? e.getWhoClicked().getInventory().getItemInOffHand() : null;
-        boolean cursor = pl.harvest.isTool(e.getCursor()), clicked = pl.harvest.isTool(e.getCurrentItem()), key = pl.harvest.isTool(hot);
+        boolean cursor = bound(e.getCursor()), clicked = bound(e.getCurrentItem()), key = bound(hot);
         if (!cursor && !clicked && !key) return;
         boolean own = e.getClickedInventory() != null && OWN.contains(e.getClickedInventory().getType());
         boolean bundle = e.getCursor().getType().name().endsWith("BUNDLE") || e.getCurrentItem() != null && e.getCurrentItem().getType().name().endsWith("BUNDLE");
@@ -205,7 +213,7 @@ public final class PlayListener implements Listener {
         if (!own || bundle || e.isShiftClick() && clicked && e.getView().getTopInventory().getType() != InventoryType.CRAFTING || e.getClick() == ClickType.DROP || e.getClick() == ClickType.CONTROL_DROP) e.setCancelled(true);
     }
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true) public void onToolDrag(InventoryDragEvent e) {
-        if (pl.harvest.isTool(e.getOldCursor()) && e.getRawSlots().stream().anyMatch(i -> i < e.getView().getTopInventory().getSize())) e.setCancelled(true);
+        if (bound(e.getOldCursor()) && e.getRawSlots().stream().anyMatch(i -> i < e.getView().getTopInventory().getSize())) e.setCancelled(true);
     }
     @EventHandler public void onPrepareCraft(PrepareItemCraftEvent e) { for (ItemStack i : e.getInventory().getMatrix()) if (pl.harvest.isTool(i)) e.getInventory().setResult(null); }
 }

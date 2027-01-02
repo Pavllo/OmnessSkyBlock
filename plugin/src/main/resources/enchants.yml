@@ -1,0 +1,16 @@
+# Enchanti se plaćaju točnim vanilla XP bodovima. Primjena uvijek uspijeva.
+# on: SWORD, AXE, SPEAR, TRIDENT, MACE, BOW, CROSSBOW, PICKAXE. values: učinak po razini. Cijena po razini je u bodovima, ne u levelima.
+# 100 bodova je oko 8 levela, 550 bodova oko 20 levela, 1395 bodova 30 levela.
+enchants:
+  # Postotak dodatnih MobCoinsa od valjanih ubojstava na otoku.
+  lovac: {name: {hr: "Lovac", en: "Hunter"}, icon: EMERALD, on: [SWORD, AXE, SPEAR, TRIDENT, MACE, BOW, CROSSBOW], values: [10, 20, 30, 40, 50], xp: [150, 300, 550, 900, 1400]}
+  # Polovice srca nakon ubojstva, najviše jednom u cooldown-seconds.
+  krvopija: {name: {hr: "Krvopija", en: "Lifesteal"}, icon: REDSTONE, on: [SWORD, AXE, SPEAR, TRIDENT, MACE], values: [1, 2, 3], xp: [250, 600, 1200], cooldown-seconds: 3}
+  # Postotak dodatne štete mobovima.
+  ostrina_lova: {name: {hr: "Oštrina lova", en: "Hunting Edge"}, icon: IRON_SWORD, on: [SWORD, AXE, SPEAR, TRIDENT, MACE, BOW, CROSSBOW], values: [4, 8, 12, 16, 20], xp: [150, 300, 550, 900, 1400]}
+  # Šansa u postocima za usporavanje na seconds sekundi.
+  usporavanje: {name: {hr: "Usporavanje", en: "Slowing"}, icon: COBWEB, on: [SWORD, AXE, SPEAR, TRIDENT, MACE, BOW, CROSSBOW], values: [8, 14, 20], xp: [200, 450, 900], seconds: 2}
+  # Šansa u postocima za dodatni proizvod iz vlastite rudarske kocke.
+  rudarska_sreca: {name: {hr: "Rudarska sreća", en: "Mining Luck"}, icon: DIAMOND, on: [PICKAXE], values: [6, 12, 18, 24, 30], xp: [150, 300, 550, 900, 1400]}
+  # Razina žurbe na seconds sekundi tijekom rudarenja kocke.
+  zurba: {name: {hr: "Žurba", en: "Haste"}, icon: SUGAR, on: [PICKAXE], values: [1, 2, 3], xp: [250, 600, 1200], seconds: 4}

@@ -36,7 +36,7 @@ public final class VerifyMain {
         Map<String, Object> manifest;
         try (InputStream in = Files.newInputStream(root.resolve("schematics/manifest.json"))) { manifest = (Map<String, Object>) new Yaml().load(in); }
         List<Map<String, Object>> list = (List<Map<String, Object>>) manifest.get("templates");
-        if (list.size() != 32) v.errors.add("Expected 32 files, found " + list.size());
+        if (list.size() != 40) v.errors.add("Expected 40 files, found " + list.size());
         for (Map<String, Object> m : list) {
             Path p = root.resolve((String) m.get("path"));
             if (!GenerateMain.sha(p).equals(m.get("sha256"))) v.errors.add(p + ": checksum differs from the manifest");
@@ -129,6 +129,7 @@ public final class VerifyMain {
                 Set<Long> reach = walk(s, 0, 1, 8);
                 if (!reach.contains(key(0, 1, 0))) err(path, "interior cannot be reached");
             }
+            case "arena" -> arena(path, id, s);
             default -> { }
         }
         report.append("| ").append(path).append(" | ").append(s.width).append(" × ").append(s.height).append(" × ").append(s.length).append(" | ")
@@ -203,6 +204,24 @@ public final class VerifyMain {
         int[] c = new int[2];
         for (int[] p : dry(s, x0, z0, x1, z1, c)) err(path, "dry farmland at " + p[0] + "," + p[1] + "," + p[2]);
         return c;
+    }
+
+    /** Closed shell, free arrival and fighting places, and a way from the arrival to every place. */
+    private void arena(String path, String id, Schematic s) {
+        if (s.width != 49 || s.length != 49 || s.offX != -24 || s.offZ != -24) err(path, "arena is not 49 x 49");
+        for (int x = -24; x <= 24; x++) for (int z = -24; z <= 24; z++) {
+            if (!solid(s, x, 0, z)) err(path, "hole in the floor at " + x + "," + z);
+            if (!solid(s, x, Arenas.ROOF, z)) err(path, "hole in the roof at " + x + "," + z);
+            if (Math.max(Math.abs(x), Math.abs(z)) == 24) for (int y = 1; y < Arenas.ROOF; y++) if (!solid(s, x, y, z)) err(path, "hole in the wall at " + x + "," + y + "," + z);
+        }
+        boolean water = id.equals("water");
+        for (int[] f : Arenas.FREE) for (int x = f[0] - 2; x <= f[0] + 2; x++) for (int z = f[1] - 2; z <= f[1] + 2; z++) {
+            if (water && f[1] == 15) continue;
+            for (int y = 1; y <= 4; y++) { String t = s.type(x, y, z); if (water ? !t.equals("water") : solid(s, x, y, z)) err(path, "fighting place is blocked at " + x + "," + y + "," + z + " by " + t); }
+        }
+        if (water) { for (int x = -2; x <= 2; x++) for (int z = 18; z <= 20; z++) if (!solid(s, x, 6, z) || !s.type(x, 7, z).equals("air") || !s.type(x, 8, z).equals("air")) err(path, "arrival is not free at " + x + "," + z); return; }
+        Set<Long> reach = walk(s, 0, 1, 14);
+        for (int[] f : Arenas.FREE) if (!reach.contains(key(f[0], 1, f[1]))) err(path, "no way to " + f[0] + "," + f[1]);
     }
 
     private void island(String path, String id, Schematic s, Map<String, Object> m) {

@@ -1,0 +1,5 @@
+# Osobna valuta. Po ubojstvu: spawners.yml. Za dungeone: dungeons.yml.
+# Zarada od mobova sprema se skupno.
+save-seconds: 3
+# Naredba /mc radi samo ako je nijedan drugi plugin ne koristi.
+mc-alias: true

@@ -14,7 +14,8 @@ import java.util.stream.Stream;
 
 /** Copies missing default files and reads the current ones. Existing local files are never overwritten. */
 public final class ConfigFiles {
-    public static final List<String> FILES = List.of("config.yml", "farme.yml", "garden.yml", "narudzbe.yml", "omnitool.yml", "poruke.yml", "menus.yml", "worth.yml");
+    public static final List<String> FILES = List.of("config.yml", "farme.yml", "garden.yml", "narudzbe.yml", "omnitool.yml", "poruke.yml", "menus.yml", "worth.yml",
+            "dungeons.yml", "spawners.yml", "stacking.yml", "mobcoins.yml", "weapons.yml", "enchants.yml", "cubes.yml");
     private final Path folder, jar;
 
     public ConfigFiles(Path folder, Path jar) { this.folder = folder; this.jar = jar; }

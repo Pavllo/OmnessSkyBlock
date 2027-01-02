@@ -26,6 +26,15 @@ public final class IslandState {
         public static final Tool NEW = new Tool(0, false, 0, 0, 0, 0, 0, 0);
     }
 
+    public record Unlock(String source, long at) {}
+    /** code is also written into the block, so a block restored by a crash is recognised. */
+    public record Spawner(String species, int amount, String code) {}
+    /** A bought mining cube. It stays owned when it is taken down, spot is its lowest corner. */
+    public record Cube(String spot, int side, int quality, int tempo, boolean placed, Map<String, Long> items) {
+        public long stored() { return items.values().stream().mapToLong(Long::longValue).sum(); }
+        public Cube with(Map<String, Long> n) { return new Cube(spot, side, quality, tempo, placed, n); }
+    }
+
     public UUID id, owner;
     public String name = "", type = "default", skin = "classic";
     /** BUILDING, READY or DELETING. */
@@ -51,6 +60,14 @@ public final class IslandState {
     public Map<UUID, Tool> tools = new LinkedHashMap<>();
     public Map<String, Mail> mail = new TreeMap<>();
 
+    public Map<String, Unlock> unlocks = new TreeMap<>();
+    public Map<String, Spawner> spawners = new TreeMap<>();
+    /** Cube records are immutable, every change replaces one. */
+    public Map<String, Cube> cubes = new TreeMap<>();
+
+    /** Spawner units, not blocks. */
+    public int spawnerUnits() { return spawners.values().stream().mapToInt(Spawner::amount).sum(); }
+
     public IslandState copy() {
         IslandState s = new IslandState();
         s.id = id; s.owner = owner; s.name = name; s.type = type; s.skin = skin; s.status = status; s.garden = garden; s.grid = grid; s.locked = locked;
@@ -61,6 +78,7 @@ public final class IslandState {
         s.upgrades = new TreeMap<>(upgrades); s.stock = new TreeMap<>(stock); s.reserved = new TreeMap<>(reserved); s.counters = new TreeMap<>(counters);
         s.progress = new TreeMap<>(progress); s.claims = new TreeMap<>(claims); s.plots = new TreeMap<>(plots); s.licenses = new TreeSet<>(licenses);
         s.skins = new TreeSet<>(skins); s.orders = new TreeMap<>(orders); s.tools = new LinkedHashMap<>(tools); s.mail = new TreeMap<>(mail);
+        s.unlocks = new TreeMap<>(unlocks); s.spawners = new TreeMap<>(spawners); s.cubes = new TreeMap<>(cubes);
         return s;
     }
 
@@ -85,6 +103,8 @@ public final class IslandState {
         stock.forEach((k, v) -> { if (v < 0 || v < reserved.getOrDefault(k, 0L)) throw new IllegalStateException("stock invariant broken: " + k + " " + v); });
         reserved.forEach((k, v) -> { if (v < 0 || v > stock(k)) throw new IllegalStateException("reservation invariant broken: " + k + " " + v); });
         if (members.values().stream().filter(m -> m.role == Role.OWNER).count() != 1 || role(owner) != Role.OWNER) throw new IllegalStateException("exactly one owner is required");
+        spawners.forEach((k, v) -> { if (v.amount <= 0) throw new IllegalStateException("spawner invariant broken: " + k + " " + v.amount); });
+        cubes.forEach((k, v) -> v.items.forEach((m, n) -> { if (n <= 0) throw new IllegalStateException("cube storage invariant broken: " + k + " " + m + " " + n); }));
     }
 
     // ------------------------------------------------------------------ rows
@@ -115,6 +135,12 @@ public final class IslandState {
         orders.forEach((k, v) -> r.get(Table.ORDERS).put(List.of(i, k), List.of(v.at, v.day, v.count)));
         tools.forEach((k, v) -> r.get(Table.TOOLS).put(List.of(i, k.toString()), List.of((long) v.serial, b(v.issued), (long) v.mode, v.harvests, (long) v.coverage, (long) v.bounty, (long) v.insight, v.insightCount)));
         mail.forEach((k, v) -> r.get(Table.MAIL).put(List.of(i, k), java.util.Arrays.asList(v.player, v.item, v.amount)));
+        unlocks.forEach((k, v) -> r.get(Table.UNLOCKS).put(List.of(i, k), List.of(v.source, v.at)));
+        spawners.forEach((k, v) -> r.get(Table.SPAWNER_BLOCKS).put(List.of(i, k), List.of(v.species, (long) v.amount, v.code)));
+        cubes.forEach((k, v) -> {
+            r.get(Table.CUBES).put(List.of(i, k), List.of(v.spot, (long) v.side, (long) v.quality, (long) v.tempo, b(v.placed)));
+            v.items.forEach((m, n) -> r.get(Table.CUBE_ITEMS).put(List.of(i, k, m), List.of(n)));
+        });
         return r;
     }
 
@@ -147,6 +173,10 @@ public final class IslandState {
             case ORDERS -> orders.put(s(c[1]), new OrderRow(l(c[2]), l(c[3]), l(c[4])));
             case TOOLS -> tools.put(UUID.fromString(s(c[1])), new Tool(n(c[2]), l(c[3]) != 0, n(c[4]), l(c[5]), n(c[6]), n(c[7]), n(c[8]), l(c[9])));
             case MAIL -> mail.put(s(c[1]), new Mail(s(c[2]), s(c[3]), l(c[4])));
+            case UNLOCKS -> unlocks.put(s(c[1]), new Unlock(s(c[2]), l(c[3])));
+            case SPAWNER_BLOCKS -> spawners.put(s(c[1]), new Spawner(s(c[2]), n(c[3]), s(c[4])));
+            case CUBES -> cubes.put(s(c[1]), new Cube(s(c[2]), n(c[3]), n(c[4]), n(c[5]), l(c[6]) != 0, Map.of()));
+            case CUBE_ITEMS -> cubes.computeIfPresent(s(c[1]), (k, v) -> { Map<String, Long> m = new TreeMap<>(v.items); m.put(s(c[2]), l(c[3])); return v.with(m); });
             default -> throw new IllegalArgumentException(t.name());
         }
     }

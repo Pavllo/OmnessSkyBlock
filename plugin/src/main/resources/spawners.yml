@@ -1,0 +1,108 @@
+# Katalog spawnera. Svaka uključena vrsta mora imati izazov iz dungeons.yml u kojem se i pojavljuje.
+# price: novčići otoka za jednu jedinicu. environment: GROUND, WATER, AIR ili LAVA. mobcoins: po aktivnom ubojstvu, 0 = bez nagrade.
+# Neobavezno: max-stack (najveći stack moba), size (veličina sluzavca i kocki). Drop i XP dolaze iz pravila same igre.
+max-spawner-stack: 64
+# Ukupan broj jedinica po razini nadogradnje „Spawneri”. Cijene nadogradnje su u config.yml.
+limit-values: [8, 24, 64, 160]
+production:
+  # Jedinica svakih toliko sekundi stvara jednog moba.
+  interval-seconds: 20
+  player-range: 24
+  spawn-range: 4
+  # Fizički entiteti iste vrste oko jednog spawnera i svi farm mobovi po otoku.
+  max-entities-nearby: 4
+  max-entities-island: 80
+  # Spawneri obrađeni u jednom ticku na cijelom serveru.
+  checks-per-tick: 12
+species:
+  ZOMBIE: {name: {hr: "Zombi", en: "Zombie"}, challenge: kripta_zombija, price: 1500, environment: GROUND, mobcoins: 1}
+  SKELETON: {name: {hr: "Kostur", en: "Skeleton"}, challenge: kripta_kostura, price: 2000, environment: GROUND, mobcoins: 1}
+  STRAY: {name: {hr: "Zalutali kostur", en: "Stray"}, challenge: ledena_kripta, price: 4000, environment: GROUND, mobcoins: 2}
+  BOGGED: {name: {hr: "Močvarni kostur", en: "Bogged"}, challenge: mocvarna_grobnica, price: 4000, environment: GROUND, mobcoins: 2}
+  HUSK: {name: {hr: "Pustinjski zombi", en: "Husk"}, challenge: pjescana_straza, price: 3000, environment: GROUND, mobcoins: 2}
+  PARCHED: {name: {hr: "Isušeni kostur", en: "Parched"}, challenge: suha_grobnica, price: 6000, environment: GROUND, mobcoins: 2}
+  DROWNED: {name: {hr: "Utopljenik", en: "Drowned"}, challenge: potopljena_rusevina, price: 3500, environment: WATER, mobcoins: 2}
+  ZOMBIE_HORSE: {name: {hr: "Zombi konj", en: "Zombie Horse"}, challenge: mrtva_konjica, price: 9000, environment: GROUND, mobcoins: 2}
+  SKELETON_HORSE: {name: {hr: "Kosturski konj", en: "Skeleton Horse"}, challenge: mrtva_konjica, price: 9000, environment: GROUND, mobcoins: 2}
+  CAMEL_HUSK: {name: {hr: "Mrtva deva", en: "Camel Husk"}, challenge: pustinjska_karavana, price: 10000, environment: GROUND, mobcoins: 3}
+  WITHER_SKELETON: {name: {hr: "Wither kostur", en: "Wither Skeleton"}, challenge: crna_straza, price: 18000, environment: GROUND, mobcoins: 4}
+  SPIDER: {name: {hr: "Pauk", en: "Spider"}, challenge: paukova_rupa, price: 2000, environment: GROUND, mobcoins: 1}
+  CAVE_SPIDER: {name: {hr: "Špiljski pauk", en: "Cave Spider"}, challenge: otrovno_gnijezdo, price: 3500, environment: GROUND, mobcoins: 2}
+  SILVERFISH: {name: {hr: "Srebrna ribica", en: "Silverfish"}, challenge: srebrna_zila, price: 2500, environment: GROUND, mobcoins: 1}
+  ENDERMITE: {name: {hr: "Endermit", en: "Endermite"}, challenge: ljubicasti_roj, price: 5000, environment: GROUND, mobcoins: 1}
+  CREEPER: {name: {hr: "Creeper", en: "Creeper"}, challenge: tiha_prijetnja, price: 5000, environment: GROUND, mobcoins: 2}
+  SLIME: {name: {hr: "Sluzavac", en: "Slime"}, challenge: sluzava_spilja, price: 5000, environment: GROUND, mobcoins: 1}
+  WITCH: {name: {hr: "Vještica", en: "Witch"}, challenge: vjesticji_kotao, price: 9000, environment: GROUND, mobcoins: 3}
+  MAGMA_CUBE: {name: {hr: "Magma kocka", en: "Magma Cube"}, challenge: uzarena_jama, price: 7000, environment: GROUND, mobcoins: 2, size: 2}
+  ZOMBIFIED_PIGLIN: {name: {hr: "Zombi piglin", en: "Zombified Piglin"}, challenge: prokleta_legija, price: 9000, environment: GROUND, mobcoins: 2}
+  PIGLIN: {name: {hr: "Piglin", en: "Piglin"}, challenge: zlatna_odaja, price: 6000, environment: GROUND, mobcoins: 2}
+  PIGLIN_BRUTE: {name: {hr: "Piglin ratnik", en: "Piglin Brute"}, challenge: krvavi_bastion, price: 20000, environment: GROUND, mobcoins: 4}
+  HOGLIN: {name: {hr: "Hoglin", en: "Hoglin"}, challenge: lov_na_hoglina, price: 7000, environment: GROUND, mobcoins: 3}
+  ZOGLIN: {name: {hr: "Zoglin", en: "Zoglin"}, challenge: trula_zvijer, price: 9000, environment: GROUND, mobcoins: 3}
+  BLAZE: {name: {hr: "Blaze", en: "Blaze"}, challenge: plamena_tvrdava, price: 15000, environment: AIR, mobcoins: 3}
+  GHAST: {name: {hr: "Ghast", en: "Ghast"}, challenge: plac_ghasta, price: 24000, environment: AIR, mobcoins: 4, max-stack: 64}
+  STRIDER: {name: {hr: "Strider", en: "Strider"}, challenge: hodac_po_lavi, price: 6000, environment: LAVA, mobcoins: 0}
+  ENDERMAN: {name: {hr: "Enderman", en: "Enderman"}, challenge: pogled_u_tamu, price: 16000, environment: GROUND, mobcoins: 3}
+  SHULKER: {name: {hr: "Shulker", en: "Shulker"}, challenge: lebdeci_grad, price: 40000, environment: GROUND, mobcoins: 4}
+  PHANTOM: {name: {hr: "Fantom", en: "Phantom"}, challenge: nocni_lovac, price: 8000, environment: AIR, mobcoins: 2}
+  PILLAGER: {name: {hr: "Pljačkaš", en: "Pillager"}, challenge: pljackaski_tabor, price: 9000, environment: GROUND, mobcoins: 3}
+  VINDICATOR: {name: {hr: "Osvetnik", en: "Vindicator"}, challenge: sjekira_osvete, price: 16000, environment: GROUND, mobcoins: 4}
+  EVOKER: {name: {hr: "Prizivač", en: "Evoker"}, challenge: dvoriste_carobnjaka, price: 60000, environment: GROUND, mobcoins: 5}
+  RAVAGER: {name: {hr: "Razarač", en: "Ravager"}, challenge: opsadna_zvijer, price: 26000, environment: GROUND, mobcoins: 5, max-stack: 64}
+  BREEZE: {name: {hr: "Breeze", en: "Breeze"}, challenge: vjetrena_komora, price: 18000, environment: GROUND, mobcoins: 4}
+  GUARDIAN: {name: {hr: "Čuvar", en: "Guardian"}, challenge: cuvari_dubina, price: 16000, environment: WATER, mobcoins: 3}
+  ELDER_GUARDIAN: {name: {hr: "Drevni čuvar", en: "Elder Guardian"}, challenge: drevni_hram, price: 60000, environment: WATER, mobcoins: 8, max-stack: 64}
+  ZOMBIE_NAUTILUS: {name: {hr: "Zombi nautilus", en: "Zombie Nautilus"}, challenge: trula_olupina, price: 18000, environment: WATER, mobcoins: 4}
+  SULFUR_CUBE: {name: {hr: "Sumporna kocka", en: "Sulfur Cube"}, challenge: sumporni_pokus, price: 12000, environment: GROUND, mobcoins: 3, size: 2}
+  PIG: {name: {hr: "Svinja", en: "Pig"}, challenge: obrana_imanja, price: 1500, environment: GROUND, mobcoins: 0}
+  COW: {name: {hr: "Krava", en: "Cow"}, challenge: obrana_imanja, price: 2000, environment: GROUND, mobcoins: 0}
+  SHEEP: {name: {hr: "Ovca", en: "Sheep"}, challenge: obrana_imanja, price: 1500, environment: GROUND, mobcoins: 0}
+  CHICKEN: {name: {hr: "Kokoš", en: "Chicken"}, challenge: obrana_imanja, price: 1200, environment: GROUND, mobcoins: 0}
+  RABBIT: {name: {hr: "Zec", en: "Rabbit"}, challenge: sumska_staja, price: 2500, environment: GROUND, mobcoins: 0}
+  MOOSHROOM: {name: {hr: "Gljivasta krava", en: "Mooshroom"}, challenge: sumska_staja, price: 4500, environment: GROUND, mobcoins: 0}
+  GOAT: {name: {hr: "Koza", en: "Goat"}, challenge: sumska_staja, price: 3000, environment: GROUND, mobcoins: 0}
+  HORSE: {name: {hr: "Konj", en: "Horse"}, challenge: konjusnica, price: 6000, environment: GROUND, mobcoins: 0}
+  DONKEY: {name: {hr: "Magarac", en: "Donkey"}, challenge: konjusnica, price: 6000, environment: GROUND, mobcoins: 0}
+  MULE: {name: {hr: "Mazga", en: "Mule"}, challenge: konjusnica, price: 6000, environment: GROUND, mobcoins: 0}
+  CAMEL: {name: {hr: "Deva", en: "Camel"}, challenge: konjusnica, price: 7000, environment: GROUND, mobcoins: 0}
+  LLAMA: {name: {hr: "Ljama", en: "Llama"}, challenge: konjusnica, price: 6000, environment: GROUND, mobcoins: 0}
+  CAT: {name: {hr: "Mačka", en: "Cat"}, challenge: kucni_ljubimci, price: 3500, environment: GROUND, mobcoins: 0}
+  OCELOT: {name: {hr: "Ocelot", en: "Ocelot"}, challenge: kucni_ljubimci, price: 3500, environment: GROUND, mobcoins: 0}
+  WOLF: {name: {hr: "Vuk", en: "Wolf"}, challenge: kucni_ljubimci, price: 3500, environment: GROUND, mobcoins: 0}
+  FOX: {name: {hr: "Lisica", en: "Fox"}, challenge: kucni_ljubimci, price: 4000, environment: GROUND, mobcoins: 0}
+  PARROT: {name: {hr: "Papiga", en: "Parrot"}, challenge: kucni_ljubimci, price: 3500, environment: GROUND, mobcoins: 0}
+  BEE: {name: {hr: "Pčela", en: "Bee"}, challenge: divlji_rezervat, price: 7000, environment: AIR, mobcoins: 0}
+  PANDA: {name: {hr: "Panda", en: "Panda"}, challenge: divlji_rezervat, price: 7000, environment: GROUND, mobcoins: 0}
+  TURTLE: {name: {hr: "Kornjača", en: "Turtle"}, challenge: divlji_rezervat, price: 7000, environment: GROUND, mobcoins: 0}
+  ARMADILLO: {name: {hr: "Pasanac", en: "Armadillo"}, challenge: divlji_rezervat, price: 7000, environment: GROUND, mobcoins: 0}
+  FROG: {name: {hr: "Žaba", en: "Frog"}, challenge: divlji_rezervat, price: 7000, environment: GROUND, mobcoins: 0}
+  POLAR_BEAR: {name: {hr: "Polarni medvjed", en: "Polar Bear"}, challenge: rijetke_zvijeri, price: 9000, environment: GROUND, mobcoins: 0}
+  SNIFFER: {name: {hr: "Njuškalo", en: "Sniffer"}, challenge: rijetke_zvijeri, price: 14000, environment: GROUND, mobcoins: 0, max-stack: 64}
+  ALLAY: {name: {hr: "Allay", en: "Allay"}, challenge: rijetke_zvijeri, price: 14000, environment: AIR, mobcoins: 0}
+  COPPER_GOLEM: {name: {hr: "Bakreni golem", en: "Copper Golem"}, challenge: bakrena_radionica, price: 22000, environment: GROUND, mobcoins: 0}
+  IRON_GOLEM: {name: {hr: "Željezni golem", en: "Iron Golem"}, challenge: bakrena_radionica, price: 45000, environment: GROUND, mobcoins: 0, max-stack: 64}
+  SNOW_GOLEM: {name: {hr: "Snježni golem", en: "Snow Golem"}, challenge: bakrena_radionica, price: 8000, environment: GROUND, mobcoins: 0}
+  COD: {name: {hr: "Bakalar", en: "Cod"}, challenge: ribarska_laguna, price: 2000, environment: WATER, mobcoins: 0}
+  SALMON: {name: {hr: "Losos", en: "Salmon"}, challenge: ribarska_laguna, price: 2000, environment: WATER, mobcoins: 0}
+  TROPICAL_FISH: {name: {hr: "Tropska riba", en: "Tropical Fish"}, challenge: ribarska_laguna, price: 2500, environment: WATER, mobcoins: 0}
+  PUFFERFISH: {name: {hr: "Riba napuhača", en: "Pufferfish"}, challenge: ribarska_laguna, price: 2500, environment: WATER, mobcoins: 0}
+  SQUID: {name: {hr: "Lignja", en: "Squid"}, challenge: duboka_tinta, price: 3000, environment: WATER, mobcoins: 0}
+  GLOW_SQUID: {name: {hr: "Svijetleća lignja", en: "Glow Squid"}, challenge: duboka_tinta, price: 4500, environment: WATER, mobcoins: 0}
+  DOLPHIN: {name: {hr: "Dupin", en: "Dolphin"}, challenge: prijatelji_mora, price: 7000, environment: WATER, mobcoins: 0}
+  AXOLOTL: {name: {hr: "Aksolotl", en: "Axolotl"}, challenge: prijatelji_mora, price: 7000, environment: WATER, mobcoins: 0}
+  NAUTILUS: {name: {hr: "Nautilus", en: "Nautilus"}, challenge: prijatelji_mora, price: 10000, environment: WATER, mobcoins: 0}
+  # Namjerno isključene vrste. Bez izazova i cijene ne mogu se uključiti samo promjenom enabled.
+  WITHER: {enabled: false, name: {hr: "Wither", en: "Wither"}, reason: "Nether zvijezde i razaranje blokova"}
+  ENDER_DRAGON: {enabled: false, name: {hr: "Zmaj Enda", en: "Ender Dragon"}, reason: "Vezan uz borbu u Endu, uništava blokove"}
+  WARDEN: {enabled: false, name: {hr: "Warden", en: "Warden"}, reason: "Zvučni napad kroz zidove, bez korisnog dropa"}
+  VILLAGER: {enabled: false, name: {hr: "Seljanin", en: "Villager"}, reason: "Neograničena trgovina smaragdima"}
+  WANDERING_TRADER: {enabled: false, name: {hr: "Putujući trgovac", en: "Wandering Trader"}, reason: "Neograničena trgovina"}
+  TRADER_LLAMA: {enabled: false, name: {hr: "Trgovčeva ljama", en: "Trader Llama"}, reason: "Isto što i ljama, vezana uz trgovca"}
+  ZOMBIE_VILLAGER: {enabled: false, name: {hr: "Zombi seljanin", en: "Zombie Villager"}, reason: "Liječenjem postaje seljanin i daje popuste"}
+  CREAKING: {enabled: false, name: {hr: "Creaking", en: "Creaking"}, reason: "Bez dropa i XP-a, ima vlastiti izazov preživljavanja"}
+  HAPPY_GHAST: {enabled: false, name: {hr: "Sretni ghast", en: "Happy Ghast"}, reason: "Leteće vozilo od 4 × 4 bloka bez dropa, zaobilazi granice"}
+  VEX: {enabled: false, name: {hr: "Vex", en: "Vex"}, reason: "Prolazi kroz blokove i sam nestaje"}
+  GIANT: {enabled: false, name: {hr: "Div", en: "Giant"}, reason: "Neiskorištena vrsta bez ponašanja"}
+  ILLUSIONER: {enabled: false, name: {hr: "Iluzionist", en: "Illusioner"}, reason: "Neiskorištena vrsta bez dropa"}
+  BAT: {enabled: false, name: {hr: "Šišmiš", en: "Bat"}, reason: "Bez dropa i XP-a"}
+  TADPOLE: {enabled: false, name: {hr: "Punoglavac", en: "Tadpole"}, reason: "Sam odrasta u žabu, koja ima svoj spawner"}

@@ -103,12 +103,16 @@ public final class Game {
         IslandState s = t.s;
         s.members.put(s.owner, new Member(ownerName, Role.OWNER, t.now));
         s.licenses.add(c.starterCrop);
+        // A new island has no spawners from before, so nothing is ever recognised as old property.
+        s.counters.put(PlayRules.SCANNED, 1L);
         unlockSkins(s, c);
     }
 
     public static int teamLimit(IslandState s, Settings c) { return (int) c.teamSize.values()[Math.min(level(s, c, "team-size"), c.teamSize.max())]; }
     public static int radius(IslandState s, Settings c) { return (int) c.radius.values()[Math.min(s.upgrade("radius"), c.radius.max())]; }
-    public static int spawnerLimit(IslandState s, Settings c) { return (int) c.spawners.values()[Math.min(level(s, c, "spawners"), c.spawners.max())]; }
+    public static int spawnerLimit(IslandState s, Settings c) { return (int) spawnerLimits(c)[Math.min(level(s, c, "spawners"), spawnerLimits(c).length - 1)]; }
+    /** Units with stacking, single blocks without it. */
+    public static long[] spawnerLimits(Settings c) { return c.on("spawner-stacks") ? c.play.spawnerLimits : c.spawners.values(); }
     public static Map<String, Integer> generator(IslandState s, Settings c) { return c.generator.weights().get(Math.min(level(s, c, "generator"), c.generator.weights().size() - 1)); }
     private static int level(IslandState s, Settings c, String k) { return c.on("island-upgrades") ? s.upgrade(k) : 0; }
 

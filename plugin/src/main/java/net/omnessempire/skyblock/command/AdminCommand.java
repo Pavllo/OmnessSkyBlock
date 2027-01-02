@@ -29,7 +29,7 @@ import org.bukkit.entity.Player;
 
 /** /osb. Every subcommand has its own permission, every change is stored with who, how much and why. */
 public final class AdminCommand implements TabExecutor {
-    public static final List<String> SUBS = List.of("validate", "reload", "inspect", "jobs", "retry", "repair", "stock", "coins", "farming-xp", "mission", "schematic", "backup", "migrate", "audit", "bypass");
+    public static final List<String> SUBS = List.of("validate", "reload", "inspect", "jobs", "retry", "repair", "stock", "coins", "farming-xp", "mission", "schematic", "backup", "migrate", "audit", "bypass", "dungeon", "unlock", "mobcoins", "give", "arena");
     private final OmnessSkyBlock pl;
     public AdminCommand(OmnessSkyBlock pl) { this.pl = pl; }
     public void register() { var c = pl.getCommand("osb"); c.setExecutor(this); c.setTabCompleter(this); }
@@ -60,6 +60,11 @@ public final class AdminCommand implements TabExecutor {
                 case "migrate" -> migrate(to, arg(a, 1, "/osb migrate <sqlite|mysql> <check|run>").toLowerCase(Locale.ROOT), arg(a, 2, "/osb migrate <sqlite|mysql> <check|run>"));
                 case "audit" -> pl.store.auditLog(15).whenComplete((l, e) -> pl.sync(() -> { if (e != null) { pl.fail(to, e); return; } if (l.isEmpty()) pl.say(to, "admin.empty"); else to.sendMessage(pl.msg.block(l.stream().map(r -> pl.line(to, "admin.audit", "player", who((String) r[1]), "text", new Raw((String) r[2]), "minutes", (System.currentTimeMillis() - ((Number) r[3]).longValue()) / 60_000)).toList())); }));
                 case "bypass" -> { if (!(to instanceof Player p)) throw new Reject("players-only"); if (!p.hasPermission("omnessskyblock.bypass")) throw new Reject("no-permission"); boolean on = pl.protection.toggleBypass(p); audit(to, on ? "bypass on" : "bypass off"); pl.say(p, on ? "admin.bypass-on" : "admin.bypass-off", "minutes", 10L); }
+                case "dungeon" -> dungeon(to, a);
+                case "unlock" -> unlock(to, a);
+                case "mobcoins" -> mobcoins(to, a);
+                case "give" -> give(to, a);
+                case "arena" -> arena(to, a);
                 default -> { }
             }
         } catch (Reject e) { pl.fail(to, e); }
@@ -155,7 +160,7 @@ public final class AdminCommand implements TabExecutor {
     }
 
     private void schematics(CommandSender to, String one) {
-        List<String> ids = one != null ? List.of(one) : Stream.of(Stream.of("default", "sand", "ice", "bedrock", "nether").map(s -> "islands/" + s), Stream.of("garden/base"), pl.cfg.styles.keySet().stream().map(s -> "garden/cottages/" + s), pl.cfg.crops.keySet().stream().map(s -> "farms/" + s)).flatMap(s -> s).toList();
+        List<String> ids = one != null ? List.of(one) : Stream.of(Stream.of("default", "sand", "ice", "bedrock", "nether").map(s -> "islands/" + s), Stream.of("garden/base"), net.omnessempire.skyblock.config.Play.ARENAS.stream().map(s -> "arenas/" + s), pl.cfg.styles.keySet().stream().map(s -> "garden/cottages/" + s), pl.cfg.crops.keySet().stream().map(s -> "farms/" + s)).flatMap(s -> s).toList();
         java.util.concurrent.CompletableFuture.runAsync(() -> {
             var fresh = new net.omnessempire.skyblock.world.Templates(pl);
             int ok = 0;
@@ -257,6 +262,110 @@ public final class AdminCommand implements TabExecutor {
         });
     }
 
+    // ------------------------------------------------------------------ dungeons, MobCoins, spawners and cubes
+
+    private UUID person(String name) { var r = pl.menus.known(name); if (r == null) throw new Reject("player-unknown"); return r.id(); }
+    private static int count(String s) { try { int n = Integer.parseInt(s); if (n < 1 || n > 10_000) throw new Reject("bad-number"); return n; } catch (NumberFormatException e) { throw new Reject("bad-number"); } }
+    private void line(List<net.kyori.adventure.text.Component> l, CommandSender to, String text) { l.add(pl.line(to, "admin.line", "text", new Raw(text))); }
+
+    private void dungeon(CommandSender to, String[] a) {
+        String u = "/osb dungeon <runs|list|stop> [id] [reason]";
+        List<net.kyori.adventure.text.Component> l = new java.util.ArrayList<>();
+        switch (arg(a, 1, u).toLowerCase(Locale.ROOT)) {
+            case "runs" -> { for (var r : pl.dungeons.active()) line(l, to, r.id + " " + r.ch.id() + " " + r.phase + " " + (r.wave + 1) + "/" + r.waves() + " [" + String.join(", ", r.names()) + "]"); }
+            case "list" -> { for (var c : pl.cfg.play.challenges.values()) line(l, to, c.id() + " T" + c.tier() + " " + c.arena() + " " + c.mode() + " -> " + String.join(", ", pl.cfg.play.unlocks(c.id()).stream().map(x -> x.id()).toList())); }
+            case "stop" -> { String id = arg(a, 3, u); if (!pl.dungeons.stop(a[2])) throw new Reject("dungeon-none"); audit(to, "dungeon stop " + a[2] + " " + reason(a, 3)); pl.say(to, "admin.done", "id", new Raw(a[2])); return; }
+            default -> throw new Reject("usage", "command", u);
+        }
+        if (l.isEmpty()) pl.say(to, "admin.empty"); else to.sendMessage(pl.msg.block(l));
+    }
+
+    private void unlock(CommandSender to, String[] a) {
+        String u = "/osb unlock <player> <list|add|remove> [item] [reason]";
+        IslandState s = island(arg(a, 1, u));
+        String what = arg(a, 2, u).toLowerCase(Locale.ROOT);
+        if (what.equals("list")) {
+            List<net.kyori.adventure.text.Component> l = new java.util.ArrayList<>();
+            s.unlocks.forEach((k, v) -> line(l, to, k + " <- " + v.source()));
+            if (l.isEmpty()) pl.say(to, "admin.empty"); else to.sendMessage(pl.msg.block(l));
+            return;
+        }
+        boolean add = what.equals("add");
+        if (!add && !what.equals("remove")) throw new Reject("usage", "command", u);
+        arg(a, 4, u);
+        String id = a[3].toUpperCase(Locale.ROOT), why = reason(a, 4);
+        if (add && pl.cfg.play.sale(id) == null) throw new Reject("spawner-gone");
+        pl.change(to, s.id, "unlock:" + UUID.randomUUID(), "admin-unlock", to instanceof Player p ? p.getUniqueId() : null, t -> { net.omnessempire.skyblock.game.PlayRules.admin(t, id, add, why.length() > 40 ? why.substring(0, 40) : why); return null; }, v -> { audit(to, "unlock " + s.id + " " + what + " " + id + " " + why); pl.say(to, "admin.done", "id", new Raw(id)); });
+    }
+
+    private void mobcoins(CommandSender to, String[] a) {
+        String u = "/osb mobcoins <player> [amount] [reason]";
+        UUID who = person(arg(a, 1, u));
+        if (a.length == 2) { to.sendMessage(pl.msg.block(List.of(pl.line(to, "admin.line", "text", new Raw(a[1] + ": " + (pl.store.wallet(who) + pl.payouts.pending(who))))))); return; }
+        arg(a, 3, u);
+        long n;
+        try { n = Long.parseLong(a[2].replace("+", "")); } catch (NumberFormatException e) { throw new Reject("bad-number"); }
+        if (n == 0 || Math.abs(n) > 1_000_000_000L) throw new Reject("bad-number");
+        if (pl.frozen) throw new Reject("maintenance");
+        String op = "admin:" + UUID.randomUUID(), why = reason(a, 3);
+        pl.payouts.flush();
+        pl.store.personal(op, "admin-mobcoins", to instanceof Player p ? p.getUniqueId() : null, w -> { w.add(who, n, "admin"); return null; }).whenComplete((v, e) -> pl.sync(() -> {
+            if (e != null) { pl.fail(to, e); return; }
+            audit(to, "mobcoins " + who + " " + n + " " + why);
+            pl.say(to, n > 0 ? "admin.given" : "admin.taken", "amount", Math.abs(n), "unit", new Unit("mobcoins", Math.abs(n)), "player", a[1], "id", new Raw(op));
+        }));
+    }
+
+    private void give(CommandSender to, String[] a) {
+        String u = "/osb give <player> <weapon|spawner|cube> <id> <amount> <reason>";
+        UUID who = person(arg(a, 1, u));
+        arg(a, 5, u);
+        String id = a[3], why = reason(a, 5), op = "admin:" + UUID.randomUUID();
+        int n = count(a[4]);
+        UUID actor = to instanceof Player p ? p.getUniqueId() : null;
+        if (pl.frozen) throw new Reject("maintenance");
+        Runnable done = () -> { audit(to, "give " + who + " " + a[2] + " " + id + " " + n + " " + why); pl.say(to, "admin.done", "id", new Raw(op)); Player p = Bukkit.getPlayer(who); if (p != null) { pl.gear.check(p); pl.payouts.deliver(p, true); } };
+        switch (a[2].toLowerCase(Locale.ROOT)) {
+            case "weapon" -> {
+                var w = pl.cfg.play.weapons.get(id.toLowerCase(Locale.ROOT));
+                if (w == null || n > w.max()) throw new Reject("usage", "command", u);
+                // The amount is the level. The player takes the item from the weapon menu.
+                pl.store.personal(op, "admin-weapon", actor, x -> { var r = x.weapon(who, w.id()); x.weapon(who, w.id(), new net.omnessempire.skyblock.data.Store.Weapon(n, r == null ? 1 : r.serial(), r == null ? "" : r.enchants())); return null; }).whenComplete((v, e) -> pl.sync(() -> { if (e != null) pl.fail(to, e); else done.run(); }));
+            }
+            case "spawner" -> {
+                String k = id.toUpperCase(Locale.ROOT);
+                if (pl.cfg.play.sale(k) == null) throw new Reject("spawner-gone");
+                pl.store.personal(op, "admin-spawner", actor, x -> { x.deliver(new net.omnessempire.skyblock.data.Store.Delivery(op, who, k, n, x.now)); return null; }).whenComplete((v, e) -> pl.sync(() -> { if (e != null) pl.fail(to, e); else done.run(); }));
+            }
+            case "cube" -> {
+                int side = count(id);
+                IslandState s = pl.store.ofPlayer(who);
+                if (s == null) throw new Reject("no-island");
+                if (!pl.cfg.play.sides.containsKey(side)) throw new Reject("usage", "command", u);
+                pl.change(to, s.id, op, "admin-cube", actor, t -> {
+                    for (int i = 0; i < n; i++) {
+                        if (t.s.cubes.size() >= pl.cfg.play.cubesPerIsland) throw new Reject("cubes-full", "limit", pl.cfg.play.cubesPerIsland);
+                        int k = 1;
+                        while (t.s.cubes.containsKey("k" + k)) k++;
+                        t.s.cubes.put("k" + k, new IslandState.Cube("", side, 0, 0, false, java.util.Map.of()));
+                    }
+                    return null;
+                }, v -> done.run());
+            }
+            default -> throw new Reject("usage", "command", u);
+        }
+    }
+
+    private void arena(CommandSender to, String[] a) {
+        String u = "/osb arena <check|rebuild>";
+        String what = arg(a, 1, u).toLowerCase(Locale.ROOT);
+        if (what.equals("rebuild")) { pl.dungeons.prepare(true); audit(to, "arena rebuild"); pl.say(to, "admin.repair-started", "text", new Raw("arene")); return; }
+        if (!what.equals("check")) throw new Reject("usage", "command", u);
+        List<net.kyori.adventure.text.Component> l = new java.util.ArrayList<>();
+        for (var x : pl.dungeons.arenas()) line(l, to, x.theme + " " + (x.copy + 1) + ": " + (x.busy() ? "BUSY" : x.ready ? "READY" : "BUILDING"));
+        to.sendMessage(pl.msg.block(l));
+    }
+
     private void migrate(CommandSender to, String target, String mode) {
         if (!target.equals("sqlite") && !target.equals("mysql") || !mode.equals("check") && !mode.equals("run")) throw new Reject("usage", "command", "/osb migrate <sqlite|mysql> <check|run>");
         if (target.equals(pl.cfg.storageType)) throw new Reject("same-storage");
@@ -279,6 +388,14 @@ public final class AdminCommand implements TabExecutor {
         return switch (a[0].toLowerCase(Locale.ROOT) + a.length) {
             case "inspect2", "repair2", "stock2", "coins2", "farming-xp2" -> pl.ready ? PlayerCommands.match(a[1], pl.store.all().stream().map(s -> s.members.get(s.owner).name())) : List.of();
             case "repair3" -> PlayerCommands.match(a[2], Stream.concat(Stream.of("garden", "recount"), GardenGrid.farms().stream()));
+            case "unlock2", "mobcoins2", "give2" -> PlayerCommands.match(a[1], Bukkit.getOnlinePlayers().stream().map(Player::getName));
+            case "dungeon2" -> PlayerCommands.match(a[1], Stream.of("runs", "list", "stop"));
+            case "dungeon3" -> PlayerCommands.match(a[2], pl.dungeons.active().stream().map(r -> r.id));
+            case "arena2" -> PlayerCommands.match(a[1], Stream.of("check", "rebuild"));
+            case "unlock3" -> PlayerCommands.match(a[2], Stream.of("list", "add", "remove"));
+            case "unlock4" -> PlayerCommands.match(a[3], pl.cfg.play.species.keySet().stream());
+            case "give3" -> PlayerCommands.match(a[2], Stream.of("weapon", "spawner", "cube"));
+            case "give4" -> PlayerCommands.match(a[3], a[2].equals("weapon") ? pl.cfg.play.weapons.keySet().stream() : a[2].equals("cube") ? Stream.of("3", "5") : pl.cfg.play.species.keySet().stream());
             case "stock3" -> PlayerCommands.match(a[2], pl.cfg.stockItems().stream());
             case "reload2" -> PlayerCommands.match(a[1], Stream.of("missions"));
             case "mission2" -> PlayerCommands.match(a[1], Stream.of("create"));

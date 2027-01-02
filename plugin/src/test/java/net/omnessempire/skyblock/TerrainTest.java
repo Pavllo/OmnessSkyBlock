@@ -62,7 +62,7 @@ class TerrainTest {
             n++;
             try (InputStream in = getClass().getResourceAsStream("/" + m.get("path"))) { assertArrayEquals(raw, in.readAllBytes(), "file inside the plugin " + f); }
         }
-        assertEquals(30, n);
+        assertEquals(38, n);
     }
 
     @Test void writingAndReadingKeepsAnAsymmetricTemplate() throws Exception {

@@ -14,7 +14,7 @@ import java.util.Properties;
 
 /** One connection to SQLite or MySQL 8. Owned by the single storage thread. */
 public final class Database implements AutoCloseable {
-    public static final int SCHEMA = 2;
+    public static final int SCHEMA = 3;
     public final boolean mysql;
     private final String url;
     private final Properties props = new Properties();
@@ -72,6 +72,11 @@ public final class Database implements AutoCloseable {
                 s.execute("CREATE INDEX osb_ledger_island ON osb_ledger (island, at)");
                 s.execute("CREATE INDEX osb_jobs_state ON osb_jobs (state)");
                 s.execute("INSERT INTO osb_schema VALUES (2)");
+            }
+            if (v < 3) {
+                for (Table t : Table.values()) s.execute(t.create(mysql));
+                s.execute("CREATE INDEX osb_wallet_log_player ON osb_wallet_log (player, at)");
+                s.execute("INSERT INTO osb_schema VALUES (3)");
             }
             c.commit();
         } catch (SQLException e) { rollback(); throw e; }

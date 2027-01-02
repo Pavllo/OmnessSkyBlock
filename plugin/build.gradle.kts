@@ -4,16 +4,16 @@ plugins {
 }
 
 group = "net.omnessempire"
-version = "1.0.0"
+version = "1.1.0"
 
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
 }
 
-java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
 
-val paperApi = "io.papermc.paper:paper-api:1.21.11-R0.1-20261212.192922-92"
+val paperApi = "io.papermc.paper:paper-api:26.3.build.278-stable"
 
 /** Pure Java terrain generator. It sees the plugin classes (schematic format, farm layouts) but no resources. */
 val generator: SourceSet by sourceSets.creating {
@@ -28,7 +28,7 @@ dependencies {
     "generatorImplementation"("org.yaml:snakeyaml:2.2")
 
     testImplementation(paperApi)
-    testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.116.3")
+    testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.134.1")
     testImplementation(platform("org.junit:junit-bom:6.0.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testImplementation("net.kyori:adventure-nbt:5.2.0")
@@ -38,13 +38,13 @@ dependencies {
 }
 
 val generated = layout.buildDirectory.dir("generated/schematics")
-val javaLauncher21 = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+val javaLauncher25 = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
 
 fun JavaExec.tool(name: String) {
     group = "terrain"
     classpath = generator.runtimeClasspath
     mainClass = "net.omnessempire.skyblock.generator.$name"
-    javaLauncher = javaLauncher21
+    javaLauncher = javaLauncher25
     jvmArgs("-Xmx3g", "-Djava.awt.headless=true")
 }
 
@@ -86,7 +86,7 @@ tasks.processResources {
 
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
-    options.release = 21
+    options.release = 25
     options.compilerArgs.add("-Xlint:deprecation,unchecked")
 }
 

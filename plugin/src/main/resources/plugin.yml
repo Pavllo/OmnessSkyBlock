@@ -1,7 +1,7 @@
 name: OmnessSkyBlock
 version: '${version}'
 main: net.omnessempire.skyblock.OmnessSkyBlock
-api-version: '1.21.11'
+api-version: '26.3'
 description: Otoci i zajednički vrt za OmnessEmpire.
 softdepend: [Vault]
 commands:
@@ -19,6 +19,9 @@ commands:
     description: Radionica OmniToola.
     aliases: [ot]
     permission: omnessskyblock.garden
+  mobcoins:
+    description: Osobni MobCoinsi i oružja.
+    permission: omnessskyblock.use
   osb:
     description: Administracija OmnessSkyBlocka.
 permissions:
@@ -44,3 +47,8 @@ permissions:
       omnessskyblock.admin.migrate: true
       omnessskyblock.admin.audit: true
       omnessskyblock.admin.bypass: true
+      omnessskyblock.admin.dungeon: true
+      omnessskyblock.admin.unlock: true
+      omnessskyblock.admin.mobcoins: true
+      omnessskyblock.admin.give: true
+      omnessskyblock.admin.arena: true

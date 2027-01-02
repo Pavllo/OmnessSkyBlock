@@ -94,11 +94,14 @@ public final class Ranking {
             if (ch == null) { c.busy = false; return; }
             ChunkSnapshot snap = ch.getChunkSnapshot(false, false, false);
             c.done.add(key(cx, cz));
-            CompletableFuture.supplyAsync(() -> count(snap, w, t)).whenComplete((v, x) -> pl.sync(() -> { if (v != null) { c.worth += v[0]; c.spawners += v[1]; } c.busy = false; }));
+            // Blocks of a mining cube come back for free, so they are never part of the island value.
+            IslandState is = pl.store.island(c.id);
+            List<int[]> cubes = is == null || t[0] != 0 ? List.of() : is.cubes.values().stream().filter(IslandState.Cube::placed).map(q -> { int[] a = net.omnessempire.skyblock.game.PlayRules.corner(q.spot()); return new int[]{a[0], a[1], a[2], q.side()}; }).toList();
+            CompletableFuture.supplyAsync(() -> count(snap, w, t, cubes)).whenComplete((v, x) -> pl.sync(() -> { if (v != null) { c.worth += v[0]; c.spawners += v[1]; } c.busy = false; }));
         }));
     }
 
-    private long[] count(ChunkSnapshot s, World w, long[] t) {
+    private long[] count(ChunkSnapshot s, World w, long[] t, List<int[]> cubes) {
         long worth = 0, sp = 0;
         for (int y = w.getMinHeight(); y < w.getMaxHeight(); y++) {
             int sec = y - w.getMinHeight() >> 4;
@@ -107,6 +110,8 @@ public final class Ranking {
                 if (Math.abs(s.getX() * 16 + x - t[3]) > t[5] || Math.abs(s.getZ() * 16 + z - t[4]) > t[5]) continue;
                 Material m = s.getBlockType(x, y, z);
                 if (m.isAir()) continue;
+                int bx = s.getX() * 16 + x, by = y, bz = s.getZ() * 16 + z;
+                if (!cubes.isEmpty() && cubes.stream().anyMatch(q -> bx >= q[0] && bx < q[0] + q[3] && by >= q[1] && by < q[1] + q[3] && bz >= q[2] && bz < q[2] + q[3])) continue;
                 if (m == Material.SPAWNER) sp++;
                 worth += pl.cfg.worth.getOrDefault(m.name(), 0L);
             }

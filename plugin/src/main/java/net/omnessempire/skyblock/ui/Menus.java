@@ -60,14 +60,14 @@ public final class Menus implements Listener {
 
     // ------------------------------------------------------------------ window basics
 
-    private Menu menu(Player p, String id, Object... kv) { return new Menu(p, id, pl.layout.size(id), pl.msg.title(pl.lang(p), "menu." + id + ".title", kv)); }
+    Menu menu(Player p, String id, Object... kv) { return new Menu(p, id, pl.layout.size(id), pl.msg.title(pl.lang(p), "menu." + id + ".title", kv)); }
 
-    private static Component plain(Component c) { return c.decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE); }
+    static Component plain(Component c) { return c.decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE); }
 
     /** First line of the text is the item name, the others are its description. A line "~" marks the place for more. */
-    private ItemStack item(Player p, Material icon, String key, List<Component> more, Object... kv) { return item(p, icon, key, more, false, kv); }
+    ItemStack item(Player p, Material icon, String key, List<Component> more, Object... kv) { return item(p, icon, key, more, false, kv); }
 
-    private ItemStack item(Player p, Material icon, String key, List<Component> more, boolean question, Object... kv) {
+    ItemStack item(Player p, Material icon, String key, List<Component> more, boolean question, Object... kv) {
         ItemStack i = new ItemStack(icon.isItem() ? icon : Material.PAPER);
         List<Component> t = pl.msg.lines(pl.lang(p), key, kv), l = new ArrayList<>();
         int cut = 0;
@@ -84,17 +84,17 @@ public final class Menus implements Listener {
         return i;
     }
 
-    private void set(Menu m, int slot, ItemStack i, Consumer<ClickType> act) { m.getInventory().setItem(slot, i); if (act != null) m.actions.put(slot, act); else m.actions.remove(slot); }
+    void set(Menu m, int slot, ItemStack i, Consumer<ClickType> act) { m.getInventory().setItem(slot, i); if (act != null) m.actions.put(slot, act); else m.actions.remove(slot); }
 
-    private void put(Menu m, String item, List<Component> more, Consumer<ClickType> act, Object... kv) {
+    void put(Menu m, String item, List<Component> more, Consumer<ClickType> act, Object... kv) {
         MenuLayout.Spot s = pl.layout.spot(m.id, item);
         if (s == null) throw new IllegalStateException("menus.yml misses " + m.id + "." + item);
         set(m, s.slot(), item(m.player, Material.valueOf(s.icon()), "menu." + m.id + "." + item, more, kv), act);
     }
-    private void put(Menu m, String item, Consumer<ClickType> act, Object... kv) { put(m, item, List.of(), act, kv); }
+    void put(Menu m, String item, Consumer<ClickType> act, Object... kv) { put(m, item, List.of(), act, kv); }
 
     /** Lower row: back, previous, close, next and help. */
-    private void nav(Menu m, Runnable back, int page, int pages, Consumer<Integer> turn) {
+    void nav(Menu m, Runnable back, int page, int pages, Consumer<Integer> turn) {
         int size = m.getInventory().getSize();
         String n = "nav" + size;
         for (String k : List.of("back", "previous", "close", "next", "help")) {
@@ -108,13 +108,13 @@ public final class Menus implements Listener {
             set(m, s.slot(), item(m.player, Material.valueOf(s.icon()), "menu.nav." + k, List.of(), "page", page + 1, "pages", Math.max(1, pages)), c -> r.run());
         }
     }
-    private void nav(Menu m, Runnable back) { nav(m, back, 0, 1, null); }
+    void nav(Menu m, Runnable back) { nav(m, back, 0, 1, null); }
 
-    private void open(Menu m) { m.player.openInventory(m.getInventory()); }
+    void open(Menu m) { m.player.openInventory(m.getInventory()); }
 
-    private interface View { void show(IslandState s); }
+    interface View { void show(IslandState s); }
     /** Opens a view for a member or answers with the reason. */
-    private void view(Player p, String feature, View v) {
+    void view(Player p, String feature, View v) {
         try {
             IslandState s = pl.own(p.getUniqueId());
             if (!s.status.equals("READY")) throw new Reject("island-busy");
@@ -123,22 +123,22 @@ public final class Menus implements Listener {
         } catch (Reject e) { pl.fail(p, e); }
     }
 
-    private List<Component> price(Player p, long coins, long xp, Map<String, Long> items) {
+    List<Component> price(Player p, long coins, long xp, Map<String, Long> items) {
         String lang = pl.lang(p);
         List<Component> l = pl.rows(lang, coins, xp, items);
         return section(p, "price", l.isEmpty() ? List.of(pl.msg.line(lang, "menu.free")) : l);
     }
     /** Empty line, bold heading and its rows. */
-    private List<Component> section(Player p, String key, List<Component> rows) {
+    List<Component> section(Player p, String key, List<Component> rows) {
         List<Component> l = new ArrayList<>(List.of(Component.empty(), pl.line(p, "menu." + key)));
         l.addAll(rows);
         return l;
     }
     /** Last line of a description: one action or one condition. */
-    private List<Component> end(Player p, String key, Object... kv) { return List.of(Component.empty(), pl.line(p, "menu." + key, kv)); }
-    private static String afford(IslandState s, long coins, long xp, String then) { return s.coinsFree() < coins ? "need-coins" : s.xpFree() < xp ? "need-xp" : then; }
-    private List<Component> value(Player p, String label, String k, Object v) { return List.of(Component.textOfChildren(pl.line(p, "menu." + label), pl.line(p, "menu.value-" + k, "value", v))); }
-    private static List<Component> both(List<Component> a, List<Component> b) { List<Component> l = new ArrayList<>(a); l.addAll(b); return l; }
+    List<Component> end(Player p, String key, Object... kv) { return List.of(Component.empty(), pl.line(p, "menu." + key, kv)); }
+    static String afford(IslandState s, long coins, long xp, String then) { return s.coinsFree() < coins ? "need-coins" : s.xpFree() < xp ? "need-xp" : then; }
+    List<Component> value(Player p, String label, String k, Object v) { return List.of(Component.textOfChildren(pl.line(p, "menu." + label), pl.line(p, "menu.value-" + k, "value", v))); }
+    static List<Component> both(List<Component> a, List<Component> b) { List<Component> l = new ArrayList<>(a); l.addAll(b); return l; }
 
     /** Neutral question with the exact summary. yes receives an operation id that works once. */
     public void confirm(Player p, Material icon, String key, List<Component> more, Consumer<String> yes, Runnable no, Object... kv) {
@@ -154,6 +154,11 @@ public final class Menus implements Listener {
     @EventHandler(priority = EventPriority.LOWEST) public void onClick(InventoryClickEvent e) {
         if (!(e.getView().getTopInventory().getHolder(false) instanceof Menu m)) return;
         e.setCancelled(true);
+        if (m.own != null && e.getClickedInventory() == e.getView().getBottomInventory() && e.getClick() == ClickType.LEFT && e.getWhoClicked().equals(m.player)) {
+            int k = e.getSlot();
+            Bukkit.getScheduler().runTask(pl, () -> { if (m.player.isOnline() && showing(m.player, m)) m.own.accept(k); });
+            return;
+        }
         if (e.getClickedInventory() != e.getView().getTopInventory() || !e.getWhoClicked().equals(m.player) || Bukkit.getCurrentTick() - m.openedTick < 2) return;
         if (e.getClick() != ClickType.LEFT && e.getClick() != ClickType.RIGHT && e.getClick() != ClickType.SHIFT_LEFT) return;
         Consumer<ClickType> a = m.actions.get(e.getSlot());
@@ -167,9 +172,9 @@ public final class Menus implements Listener {
     public void close(Player p) { asks.remove(p.getUniqueId()); if (p.getOpenInventory().getTopInventory().getHolder(false) instanceof Menu) p.closeInventory(); }
     public void closeAll() { Bukkit.getOnlinePlayers().forEach(this::close); }
     public void quit(Player p) { asks.remove(p.getUniqueId()); tracked.remove(p.getUniqueId()); }
-    private boolean showing(Player p, Menu m) { return p.getOpenInventory().getTopInventory().getHolder(false) == m; }
+    boolean showing(Player p, Menu m) { return p.getOpenInventory().getTopInventory().getHolder(false) == m; }
     /** Shows a view after a change only when the player still looks at this plugin. */
-    private Runnable after(Player p, Runnable r) { return () -> { if (p.isOnline() && p.getOpenInventory().getTopInventory().getHolder(false) instanceof Menu) r.run(); }; }
+    Runnable after(Player p, Runnable r) { return () -> { if (p.isOnline() && p.getOpenInventory().getTopInventory().getHolder(false) instanceof Menu) r.run(); }; }
 
     // ------------------------------------------------------------------ typed answers and chat
 
@@ -253,6 +258,7 @@ public final class Menus implements Listener {
             if (pl.worlds.nether != null) put(m, "nether", c -> { p.closeInventory(); pl.islands.dimension(p, pl.worlds.nether); });
             if (pl.worlds.end != null) put(m, "end", c -> { p.closeInventory(); pl.islands.dimension(p, pl.worlds.end); });
             put(m, "settings", c -> settings(p));
+            pl.play.main(m, p, s);
             nav(m, null);
             open(m);
         });
@@ -333,7 +339,7 @@ public final class Menus implements Listener {
 
     // ------------------------------------------------------------------ team
 
-    private ItemStack head(Player p, UUID id, String key, List<Component> more, Object... kv) {
+    ItemStack head(Player p, UUID id, String key, List<Component> more, Object... kv) {
         ItemStack i = item(p, Material.PLAYER_HEAD, key, more, kv);
         com.destroystokyo.paper.profile.PlayerProfile f = face(id);
         if (f != null) i.editMeta(SkullMeta.class, m -> m.setPlayerProfile(f));
@@ -572,7 +578,7 @@ public final class Menus implements Listener {
 
     private Object value(String k, int lv) {
         return switch (k) {
-            case "radius" -> pl.cfg.radius.values()[lv] * 2 + 1; case "team-size" -> pl.cfg.teamSize.values()[lv]; case "spawners" -> pl.cfg.spawners.values()[lv];
+            case "radius" -> pl.cfg.radius.values()[lv] * 2 + 1; case "team-size" -> pl.cfg.teamSize.values()[lv]; case "spawners" -> Game.spawnerLimits(pl.cfg)[Math.min(lv, Game.spawnerLimits(pl.cfg).length - 1)];
             case "granary" -> pl.cfg.granary.values()[lv]; case "sales" -> pl.cfg.sales.values()[lv]; case "workshop" -> pl.cfg.workshop.values()[lv]; default -> (long) lv;
         };
     }
@@ -621,7 +627,7 @@ public final class Menus implements Listener {
         });
     }
 
-    private long number(Player p, String t) {
+    long number(Player p, String t) {
         // Separators are accepted only between groups of three digits, so 1.5 is refused and never read as 15.
         if (t.trim().matches("\\d{1,10}|\\d{1,3}([ .,]\\d{3}){1,3}")) { long n = Long.parseLong(t.replaceAll("[ .,]", "")); if (n > 0 && n <= 1_000_000_000L) return n; }
         pl.fail(p, new Reject("bad-number"));

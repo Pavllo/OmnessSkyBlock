@@ -1,0 +1,481 @@
+# Dungeoni: opće postavke, arene, težina, nagrade i izazovi. Tekstovi izbornika su u poruke.yml.
+# Zapis vala: "VRSTA x broj za jednog igrača". "MOUNT+JAHAČ x1" stvara mount s jahačem, oba se moraju pobijediti.
+world: omness_dungeons
+# Kopije svake arene. Broj arena = 8 predložaka × copies.
+copies: 2
+max-active: 4
+max-players: 6
+# Najviše živih protivnika u jednom pokušaju. Ostali iz vala čekaju i dolaze kad se oslobodi mjesto.
+max-alive: 24
+invite-seconds: 120
+countdown-seconds: 5
+arena-countdown-seconds: 10
+pause-seconds: 8
+reconnect-seconds: 60
+leave-seconds: 10
+# Meta koja se toliko sekundi ne miče i ne prima štetu vraća se na ulaznu točku vala.
+stuck-seconds: 25
+# Broj = zaokruži_gore(osnova × (1 + (igrači - 1) × count / 100)). Zdravlje = osnova × (1 + (igrači - 1) × health / 100).
+scaling: {count-percent: 50, health-percent: 15, final-health-percent: 35}
+# Osnovno zdravlje završnog protivnika u postocima. Izazov ga može promijeniti istim ključem.
+final-health-percent: 250
+# Zdravlje svake životinje koju treba obraniti. Poraz je kad nijedna ne preživi.
+protect-health: 60
+# Sudionik dobiva nagradu s dovoljno doprinosa: 1 bod za svaki nanesen, primljen ili izliječen bod zdravlja, 5 bodova za ubojstvo.
+# Obrana i preživljavanje daju i 1 bod za svakih 5 s kretanja.
+contribution: {min-points: 20}
+# Ostale naredbe su tijekom borbe blokirane.
+allowed-commands: [is dungeon, island dungeon, tc, msg, r, reply, w, tell, osb]
+tiers:
+  1: {seconds: 420, cooldown-seconds: 300, first: 80, repeat: 20, vanilla-xp: 40}
+  2: {seconds: 480, cooldown-seconds: 420, first: 110, repeat: 28, vanilla-xp: 70}
+  3: {seconds: 540, cooldown-seconds: 600, first: 160, repeat: 40, vanilla-xp: 110}
+  4: {seconds: 600, cooldown-seconds: 900, first: 240, repeat: 60, vanilla-xp: 170}
+  5: {seconds: 720, cooldown-seconds: 1200, first: 340, repeat: 85, vanilla-xp: 260}
+  6: {seconds: 900, cooldown-seconds: 1800, first: 500, repeat: 125, vanilla-xp: 400}
+challenges:
+  kripta_zombija:
+    name: {hr: "Kripta zombija", en: "Zombie Crypt"}
+    branch: undead
+    arena: crypt
+    mode: SLAY
+    tier: 1
+    waves: ["ZOMBIE x4", "ZOMBIE x5", "ZOMBIE x6"]
+    final: "ZOMBIE x1"
+  kripta_kostura:
+    name: {hr: "Kripta kostura", en: "Skeleton Crypt"}
+    branch: undead
+    arena: crypt
+    mode: SLAY
+    tier: 1
+    requires: [kripta_zombija]
+    waves: ["SKELETON x3", "SKELETON x4, ZOMBIE x1", "SKELETON x5"]
+    final: "SKELETON x1"
+  ledena_kripta:
+    name: {hr: "Ledena kripta", en: "Frozen Crypt"}
+    branch: undead
+    arena: crypt
+    mode: SLAY
+    tier: 2
+    requires: [kripta_kostura]
+    waves: ["STRAY x4", "STRAY x4, SKELETON x2", "STRAY x6"]
+    final: "STRAY x1"
+  mocvarna_grobnica:
+    name: {hr: "Močvarna grobnica", en: "Bog Tomb"}
+    branch: undead
+    arena: cave
+    mode: SLAY
+    tier: 2
+    requires: [kripta_kostura]
+    waves: ["BOGGED x4", "BOGGED x4, ZOMBIE x2", "BOGGED x6"]
+    final: "BOGGED x1"
+  mrtva_konjica:
+    name: {hr: "Mrtva konjica", en: "Dead Cavalry"}
+    branch: undead
+    arena: desert
+    mode: SLAY
+    tier: 4
+    requires: [ledena_kripta]
+    waves: ["ZOMBIE_HORSE+ZOMBIE x2", "SKELETON_HORSE+SKELETON x2", "ZOMBIE_HORSE+ZOMBIE x2, SKELETON_HORSE+SKELETON x1"]
+    final: "SKELETON_HORSE+SKELETON x1"
+  pjescana_straza:
+    name: {hr: "Pješčana straža", en: "Sand Guard"}
+    branch: desert
+    arena: desert
+    mode: SLAY
+    tier: 2
+    requires: [kripta_zombija]
+    waves: ["HUSK x4", "HUSK x5", "HUSK x6"]
+    final: "HUSK x1"
+  suha_grobnica:
+    name: {hr: "Suha grobnica", en: "Parched Tomb"}
+    branch: desert
+    arena: desert
+    mode: SLAY
+    tier: 3
+    requires: [pjescana_straza]
+    waves: ["PARCHED x4", "PARCHED x4, HUSK x2", "PARCHED x6"]
+    final: "PARCHED x1"
+  pustinjska_karavana:
+    name: {hr: "Pustinjska karavana", en: "Desert Caravan"}
+    branch: desert
+    arena: desert
+    mode: SLAY
+    tier: 4
+    requires: [suha_grobnica]
+    waves: ["CAMEL_HUSK+HUSK x1, HUSK x2", "CAMEL_HUSK+PARCHED x2", "CAMEL_HUSK+HUSK x2, PARCHED x2"]
+    final: "CAMEL_HUSK+HUSK x1"
+  paukova_rupa:
+    name: {hr: "Paukova rupa", en: "Spider Hole"}
+    branch: cave
+    arena: cave
+    mode: SLAY
+    tier: 1
+    requires: [kripta_zombija]
+    waves: ["SPIDER x4", "SPIDER x5", "SPIDER x6"]
+    final: "SPIDER x1"
+  otrovno_gnijezdo:
+    name: {hr: "Otrovno gnijezdo", en: "Venom Nest"}
+    branch: cave
+    arena: cave
+    mode: SLAY
+    tier: 2
+    requires: [paukova_rupa]
+    waves: ["CAVE_SPIDER x4", "CAVE_SPIDER x5, SPIDER x1", "CAVE_SPIDER x7"]
+    final: "CAVE_SPIDER x1"
+  srebrna_zila:
+    name: {hr: "Srebrna žila", en: "Silver Vein"}
+    branch: cave
+    arena: cave
+    mode: SLAY
+    tier: 2
+    requires: [paukova_rupa]
+    waves: ["SILVERFISH x6", "SILVERFISH x8", "SILVERFISH x10"]
+    final: "SILVERFISH x1"
+  sluzava_spilja:
+    name: {hr: "Sluzava špilja", en: "Slimy Cave"}
+    branch: cave
+    arena: cave
+    mode: SLAY
+    tier: 2
+    requires: [paukova_rupa]
+    waves: ["SLIME x3", "SLIME x4", "SLIME x5"]
+    final: "SLIME x1"
+  tiha_prijetnja:
+    name: {hr: "Tiha prijetnja", en: "Silent Threat"}
+    branch: cave
+    arena: cave
+    mode: SLAY
+    tier: 2
+    requires: [paukova_rupa]
+    waves: ["CREEPER x3", "CREEPER x4", "CREEPER x5"]
+    final: "CREEPER x1"
+  vjesticji_kotao:
+    name: {hr: "Vještičji kotao", en: "Witch Cauldron"}
+    branch: cave
+    arena: cave
+    mode: SLAY
+    tier: 3
+    requires: [otrovno_gnijezdo]
+    waves: ["WITCH x2", "WITCH x2, CAVE_SPIDER x3", "WITCH x4"]
+    final: "WITCH x1"
+  uzarena_jama:
+    name: {hr: "Užarena jama", en: "Molten Pit"}
+    branch: nether
+    arena: nether
+    mode: SLAY
+    tier: 3
+    requires: [kripta_zombija]
+    waves: ["MAGMA_CUBE x3", "MAGMA_CUBE x4", "MAGMA_CUBE x5"]
+    final: "MAGMA_CUBE x1"
+  prokleta_legija:
+    name: {hr: "Prokleta legija", en: "Cursed Legion"}
+    branch: nether
+    arena: nether
+    mode: SLAY
+    tier: 3
+    requires: [kripta_zombija]
+    waves: ["ZOMBIFIED_PIGLIN x4", "ZOMBIFIED_PIGLIN x5", "ZOMBIFIED_PIGLIN x6"]
+    final: "ZOMBIFIED_PIGLIN x1"
+  zlatna_odaja:
+    name: {hr: "Zlatna odaja", en: "Golden Chamber"}
+    branch: nether
+    arena: nether
+    mode: SLAY
+    tier: 3
+    requires: [prokleta_legija]
+    waves: ["PIGLIN x3", "PIGLIN x4", "PIGLIN x5"]
+    final: "PIGLIN x1"
+  lov_na_hoglina:
+    name: {hr: "Lov na hoglina", en: "Hoglin Hunt"}
+    branch: nether
+    arena: nether
+    mode: SLAY
+    tier: 3
+    requires: [prokleta_legija]
+    waves: ["HOGLIN x2", "HOGLIN x3", "HOGLIN x4"]
+    final: "HOGLIN x1"
+  trula_zvijer:
+    name: {hr: "Trula zvijer", en: "Rotten Beast"}
+    branch: nether
+    arena: nether
+    mode: SLAY
+    tier: 4
+    requires: [lov_na_hoglina]
+    waves: ["ZOGLIN x2", "ZOGLIN x3", "ZOGLIN x4"]
+    final: "ZOGLIN x1"
+  plamena_tvrdava:
+    name: {hr: "Plamena tvrđava", en: "Blaze Fortress"}
+    branch: nether
+    arena: nether
+    mode: SLAY
+    tier: 4
+    requires: [uzarena_jama]
+    waves: ["BLAZE x3", "BLAZE x4", "BLAZE x5"]
+    final: "BLAZE x1"
+    ranged: true
+  crna_straza:
+    name: {hr: "Crna straža", en: "Black Guard"}
+    branch: nether
+    arena: nether
+    mode: SLAY
+    tier: 4
+    requires: [plamena_tvrdava]
+    waves: ["WITHER_SKELETON x3", "WITHER_SKELETON x4", "WITHER_SKELETON x5"]
+    final: "WITHER_SKELETON x1"
+  krvavi_bastion:
+    name: {hr: "Krvavi bastion", en: "Blood Bastion"}
+    branch: nether
+    arena: nether
+    mode: SLAY
+    tier: 5
+    requires: [zlatna_odaja]
+    waves: ["PIGLIN_BRUTE x1, PIGLIN x2", "PIGLIN_BRUTE x2", "PIGLIN_BRUTE x3"]
+    final: "PIGLIN_BRUTE x1"
+  plac_ghasta:
+    name: {hr: "Plač ghasta", en: "Ghast Cry"}
+    branch: nether
+    arena: nether
+    mode: SLAY
+    tier: 5
+    requires: [plamena_tvrdava]
+    waves: ["GHAST x1", "GHAST x2", "GHAST x2, BLAZE x2"]
+    final: "GHAST x1"
+    ranged: true
+  hodac_po_lavi:
+    name: {hr: "Hodač po lavi", en: "Lava Walker"}
+    branch: nether
+    arena: nether
+    mode: DEFEND
+    tier: 3
+    requires: [uzarena_jama]
+    waves: ["ZOMBIFIED_PIGLIN x3", "ZOMBIFIED_PIGLIN x4", "MAGMA_CUBE x3"]
+    protect: [STRIDER]
+  potopljena_rusevina:
+    name: {hr: "Potopljena ruševina", en: "Sunken Ruin"}
+    branch: water
+    arena: water
+    mode: SLAY
+    tier: 2
+    requires: [kripta_zombija]
+    waves: ["DROWNED x4", "DROWNED x5", "DROWNED x6"]
+    final: "DROWNED x1"
+  ribarska_laguna:
+    name: {hr: "Ribarska laguna", en: "Fishing Lagoon"}
+    branch: water
+    arena: water
+    mode: DEFEND
+    tier: 2
+    requires: [potopljena_rusevina]
+    waves: ["DROWNED x3", "DROWNED x4", "DROWNED x5"]
+    protect: [COD, SALMON, TROPICAL_FISH, PUFFERFISH]
+  duboka_tinta:
+    name: {hr: "Duboka tinta", en: "Deep Ink"}
+    branch: water
+    arena: water
+    mode: DEFEND
+    tier: 2
+    requires: [potopljena_rusevina]
+    waves: ["DROWNED x3", "DROWNED x4", "DROWNED x5"]
+    protect: [SQUID, GLOW_SQUID]
+  prijatelji_mora:
+    name: {hr: "Prijatelji mora", en: "Friends of the Sea"}
+    branch: water
+    arena: water
+    mode: DEFEND
+    tier: 3
+    requires: [ribarska_laguna]
+    waves: ["DROWNED x4", "DROWNED x5", "DROWNED x6"]
+    protect: [DOLPHIN, AXOLOTL, NAUTILUS]
+  cuvari_dubina:
+    name: {hr: "Čuvari dubina", en: "Deep Guardians"}
+    branch: water
+    arena: water
+    mode: SLAY
+    tier: 4
+    requires: [potopljena_rusevina]
+    waves: ["GUARDIAN x2", "GUARDIAN x3", "GUARDIAN x4"]
+    final: "GUARDIAN x1"
+  trula_olupina:
+    name: {hr: "Trula olupina", en: "Rotten Wreck"}
+    branch: water
+    arena: water
+    mode: SLAY
+    tier: 5
+    requires: [cuvari_dubina]
+    waves: ["ZOMBIE_NAUTILUS+DROWNED x1, DROWNED x2", "ZOMBIE_NAUTILUS+DROWNED x2", "ZOMBIE_NAUTILUS+DROWNED x3"]
+    final: "ZOMBIE_NAUTILUS+DROWNED x1"
+  drevni_hram:
+    name: {hr: "Drevni hram", en: "Ancient Temple"}
+    branch: water
+    arena: water
+    mode: SLAY
+    tier: 6
+    requires: [trula_olupina]
+    waves: ["GUARDIAN x3", "GUARDIAN x4", "GUARDIAN x5"]
+    final: "ELDER_GUARDIAN x1"
+    final-health-percent: 130
+  nocni_lovac:
+    name: {hr: "Noćni lovac", en: "Night Hunter"}
+    branch: end
+    arena: end
+    mode: SLAY
+    tier: 3
+    requires: [kripta_kostura]
+    waves: ["PHANTOM x3", "PHANTOM x4", "PHANTOM x5"]
+    final: "PHANTOM x1"
+    ranged: true
+  ljubicasti_roj:
+    name: {hr: "Ljubičasti roj", en: "Purple Swarm"}
+    branch: end
+    arena: end
+    mode: SLAY
+    tier: 3
+    requires: [srebrna_zila]
+    waves: ["ENDERMITE x6", "ENDERMITE x8", "ENDERMITE x10"]
+    final: "ENDERMITE x1"
+  pogled_u_tamu:
+    name: {hr: "Pogled u tamu", en: "Dark Gaze"}
+    branch: end
+    arena: end
+    mode: SLAY
+    tier: 4
+    requires: [ljubicasti_roj]
+    waves: ["ENDERMAN x2", "ENDERMAN x3", "ENDERMAN x4"]
+    final: "ENDERMAN x1"
+  lebdeci_grad:
+    name: {hr: "Lebdeći grad", en: "Floating City"}
+    branch: end
+    arena: end
+    mode: SLAY
+    tier: 5
+    requires: [pogled_u_tamu]
+    waves: ["SHULKER x3", "SHULKER x4", "SHULKER x4, ENDERMAN x2"]
+    final: "SHULKER x1"
+  pljackaski_tabor:
+    name: {hr: "Pljačkaški tabor", en: "Raider Camp"}
+    branch: illager
+    arena: farm
+    mode: SLAY
+    tier: 3
+    requires: [kripta_kostura]
+    waves: ["PILLAGER x3", "PILLAGER x4", "PILLAGER x5"]
+    final: "PILLAGER x1"
+  sjekira_osvete:
+    name: {hr: "Sjekira osvete", en: "Axe of Revenge"}
+    branch: illager
+    arena: farm
+    mode: SLAY
+    tier: 4
+    requires: [pljackaski_tabor]
+    waves: ["VINDICATOR x2", "VINDICATOR x3", "VINDICATOR x3, PILLAGER x2"]
+    final: "VINDICATOR x1"
+  dvoriste_carobnjaka:
+    name: {hr: "Čarobnjakovo dvorište", en: "Conjurer Court"}
+    branch: illager
+    arena: farm
+    mode: SLAY
+    tier: 5
+    requires: [sjekira_osvete]
+    waves: ["EVOKER x1, PILLAGER x2", "EVOKER x2", "EVOKER x2, VINDICATOR x2"]
+    final: "EVOKER x1"
+  opsadna_zvijer:
+    name: {hr: "Opsadna zvijer", en: "Siege Beast"}
+    branch: illager
+    arena: farm
+    mode: SLAY
+    tier: 5
+    requires: [sjekira_osvete]
+    waves: ["RAVAGER x1", "RAVAGER x1, PILLAGER x3", "RAVAGER x2"]
+    final: "RAVAGER x1"
+    final-health-percent: 200
+  obrana_imanja:
+    name: {hr: "Obrana imanja", en: "Farm Defence"}
+    branch: farm
+    arena: farm
+    mode: DEFEND
+    tier: 1
+    waves: ["ZOMBIE x3", "ZOMBIE x4", "ZOMBIE x4, SPIDER x1"]
+    protect: [PIG, COW, SHEEP, CHICKEN]
+  sumska_staja:
+    name: {hr: "Šumska staja", en: "Forest Barn"}
+    branch: farm
+    arena: farm
+    mode: DEFEND
+    tier: 2
+    requires: [obrana_imanja]
+    waves: ["ZOMBIE x4", "SPIDER x4", "ZOMBIE x3, SPIDER x3"]
+    protect: [RABBIT, MOOSHROOM, GOAT]
+  konjusnica:
+    name: {hr: "Konjušnica", en: "Stables"}
+    branch: farm
+    arena: farm
+    mode: DEFEND
+    tier: 3
+    requires: [obrana_imanja]
+    waves: ["ZOMBIE x4, SPIDER x1", "HUSK x4", "ZOMBIE x4, HUSK x2"]
+    protect: [HORSE, DONKEY, MULE, CAMEL, LLAMA]
+  kucni_ljubimci:
+    name: {hr: "Kućni ljubimci", en: "House Pets"}
+    branch: farm
+    arena: farm
+    mode: DEFEND
+    tier: 2
+    requires: [obrana_imanja]
+    waves: ["ZOMBIE x4", "ZOMBIE x5", "SPIDER x5"]
+    protect: [CAT, OCELOT, WOLF, FOX, PARROT]
+  divlji_rezervat:
+    name: {hr: "Divlji rezervat", en: "Wild Reserve"}
+    branch: farm
+    arena: farm
+    mode: DEFEND
+    tier: 3
+    requires: [sumska_staja]
+    waves: ["SPIDER x5", "PILLAGER x2, ZOMBIE x3", "ZOMBIE x6"]
+    protect: [BEE, PANDA, TURTLE, ARMADILLO, FROG]
+  rijetke_zvijeri:
+    name: {hr: "Rijetke zvijeri", en: "Rare Beasts"}
+    branch: farm
+    arena: farm
+    mode: DEFEND
+    tier: 4
+    requires: [divlji_rezervat]
+    waves: ["STRAY x4", "PILLAGER x3, ZOMBIE x3", "STRAY x4, HUSK x3"]
+    protect: [POLAR_BEAR, SNIFFER, ALLAY]
+  bakrena_radionica:
+    name: {hr: "Bakrena radionica", en: "Copper Workshop"}
+    branch: farm
+    arena: lab
+    mode: DEFEND
+    tier: 5
+    requires: [divlji_rezervat]
+    waves: ["VINDICATOR x2, PILLAGER x2", "ZOMBIE x8", "VINDICATOR x3, PILLAGER x2"]
+    protect: [COPPER_GOLEM, IRON_GOLEM, SNOW_GOLEM]
+  vjetrena_komora:
+    name: {hr: "Vjetrena komora", en: "Wind Chamber"}
+    branch: lab
+    arena: lab
+    mode: SLAY
+    tier: 4
+    requires: [paukova_rupa]
+    waves: ["BREEZE x1", "BREEZE x2", "BREEZE x3"]
+    final: "BREEZE x1"
+    ranged: true
+  sumporni_pokus:
+    name: {hr: "Sumporni pokus", en: "Sulfur Experiment"}
+    branch: lab
+    arena: lab
+    mode: SLAY
+    tier: 4
+    requires: [sluzava_spilja]
+    waves: ["SULFUR_CUBE x2", "SULFUR_CUBE x3", "SULFUR_CUBE x4"]
+    final: "SULFUR_CUBE x1"
+  sapat_hrasta:
+    name: {hr: "Šapat blijedog hrasta", en: "Pale Oak Whisper"}
+    branch: lab
+    arena: lab
+    mode: SURVIVE
+    tier: 4
+    requires: [kripta_kostura]
+    waves: ["CREAKING x2", "CREAKING x3", "CREAKING x4"]
+    hold-seconds: 40

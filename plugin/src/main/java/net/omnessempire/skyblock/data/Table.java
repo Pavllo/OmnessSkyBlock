@@ -28,7 +28,20 @@ public enum Table {
     LOCATIONS(false, 1, "grid L,state S,island S", null),
     PLAYERS(false, 1, "id S,name S,lang S,chat L,track S", null),
     HISTORY(false, 1, "id S,owner S,kind S,at L", null),
-    AUDIT(false, 1, "id S,actor S,action T,at L", null);
+    AUDIT(false, 1, "id S,actor S,action T,at L", null),
+    // Schema 3. Coordinates are "WORLD_KIND:x:y:z".
+    /** Spawner species an island may buy, place and run. */
+    UNLOCKS(true, 2, "island S,species S,source S,at L", null),
+    SPAWNER_BLOCKS(true, 2, "island S,spot S,species S,amount L,code S", null),
+    CUBES(true, 2, "island S,cube S,spot S,side L,quality L,tempo L,placed L", null),
+    CUBE_ITEMS(true, 3, "island S,cube S,item S,amount L", null),
+    /** Personal and independent of islands. */
+    WALLETS(false, 1, "player S,coins L,earned L", null),
+    WALLET_LOG(false, 2, "op S,seq L,player S,amount L,balance L,reason T,at L", null),
+    FIRSTS(false, 2, "player S,challenge S,at L", null),
+    WEAPONS(false, 2, "player S,weapon S,grade L,serial L,enchants T", null),
+    /** Paid special items on their way to a player. */
+    DELIVERIES(false, 1, "id S,player S,species S,amount L,at L", null);
 
     public final boolean island;
     public final int keys;

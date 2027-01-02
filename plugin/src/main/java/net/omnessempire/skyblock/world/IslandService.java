@@ -196,6 +196,7 @@ public final class IslandService {
             IslandState s = pl.own(p.getUniqueId());
             if (!s.owner.equals(p.getUniqueId())) throw new Reject("no-permission");
             if (kind.equals("reset") && !pl.cfg.on("reset")) throw new Reject("feature-off");
+            calm(s);
             // A new island has a waiting time. It is checked before anything is deleted, not after.
             pl.store.lastHistory(p.getUniqueId(), "create").whenComplete((last, e) -> pl.sync(() -> {
                 if (e != null) { pl.fail(p, e); return; }
@@ -205,17 +206,25 @@ public final class IslandService {
         } catch (Reject e) { pl.fail(p, e); }
     }
 
+    /** No removal and no new owner while the team fights or blocks of the island are being changed. */
+    private void calm(IslandState s) {
+        if (pl.dungeons.ofIsland(s.id) != null) throw new Reject("dungeon-running");
+        if (pl.jobs.busy(s.id)) throw new Reject("island-busy");
+    }
+
     private long recreateWait(long last) { return last <= 0 ? 0 : Math.max(0, last + pl.cfg.recreateHours * 3_600_000L - System.currentTimeMillis()); }
 
     private void giveCode(Player p, String kind, String type, IslandState s) {
         String code = String.valueOf(1000 + new java.security.SecureRandom().nextInt(9000));
         codes.put(p.getUniqueId(), new Code(kind, code, s.id, System.currentTimeMillis() + 60_000, type));
+        if (kind.equals("reset")) pl.say(p, "island.reset-preview", "amount", s.coins, "count", s.unlocks.size(), "total", s.spawnerUnits(), "number", s.cubes.size());
         pl.say(p, "island.code", "code", code, "command", "/is confirm " + code, "seconds", 60L);
     }
 
     public void confirmCode(Player p, String code) {
         Code c = codes.remove(p.getUniqueId());
         if (c == null || c.until < System.currentTimeMillis() || !c.code.equals(code)) { pl.fail(p, new Reject("code-wrong")); return; }
+        try { IslandState s = pl.store.island(c.island); if (s != null) calm(s); } catch (Reject e) { pl.fail(p, e); return; }
         long at = System.currentTimeMillis() + pl.cfg.deleteDelay * 1000L;
         pl.change(p, c.island, "disband:" + UUID.randomUUID(), c.kind, p.getUniqueId(), t -> {
             if (!t.s.owner.equals(t.actor)) throw new Reject("no-permission");
@@ -441,6 +450,7 @@ public final class IslandService {
             IslandState s = pl.own(from.getUniqueId());
             if (!s.owner.equals(from.getUniqueId())) throw new Reject("no-permission");
             if (s.role(to) == null || to.equals(s.owner)) throw new Reject("not-member");
+            if (pl.dungeons.ofIsland(s.id) != null) throw new Reject("dungeon-running");
             Player p = Bukkit.getPlayer(to);
             if (p == null) throw new Reject("player-offline");
             transfers.put(to, new Invite(s.id, from.getUniqueId(), System.currentTimeMillis() + 120_000));
@@ -452,6 +462,7 @@ public final class IslandService {
     public void acceptTransfer(Player p) {
         Invite i = transfers.remove(p.getUniqueId());
         if (i == null || i.until < System.currentTimeMillis()) { pl.fail(p, new Reject("invite-invalid")); return; }
+        if (pl.dungeons.ofIsland(i.island) != null) { pl.fail(p, new Reject("dungeon-running")); return; }
         pl.act(p, "transfer", t -> { if (!t.s.id.equals(i.island)) throw new Reject("invite-invalid"); Game.transfer(t, i.from, p.getUniqueId()); return t.s; },
                 s -> { for (Player m : pl.members(s)) pl.say(m, "members.transferred", "player", p.getName()); });
     }

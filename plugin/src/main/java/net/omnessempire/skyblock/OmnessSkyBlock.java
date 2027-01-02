@@ -64,6 +64,13 @@ public final class OmnessSkyBlock extends JavaPlugin {
     public Transfers transfers;
     public Ranking ranking;
     public Menus menus;
+    public net.omnessempire.skyblock.play.Payouts payouts;
+    public net.omnessempire.skyblock.play.Gear gear;
+    public net.omnessempire.skyblock.play.Stacks stacks;
+    public net.omnessempire.skyblock.play.Spawners spawners;
+    public net.omnessempire.skyblock.play.Dungeons dungeons;
+    public net.omnessempire.skyblock.play.Cubes cubes;
+    public net.omnessempire.skyblock.ui.PlayMenus play;
     public Vault vault;
     public Backups backups;
     public ProtectionListener protection;
@@ -79,6 +86,7 @@ public final class OmnessSkyBlock extends JavaPlugin {
 
     @Override public void onEnable() {
         Settings.materialCheck = s -> { Material m = Material.getMaterial(s); return m != null && !m.isLegacy() && m.isItem(); };
+        Settings.entityCheck = s -> { try { var t = org.bukkit.entity.EntityType.valueOf(s); return t.isAlive() && t.isSpawnable(); } catch (IllegalArgumentException e) { return false; } };
         files = new ConfigFiles(getDataFolder().toPath(), getFile().toPath());
         List<String> errors;
         try { files.install(); errors = loadConfig(false); }
@@ -99,10 +107,17 @@ public final class OmnessSkyBlock extends JavaPlugin {
         transfers = new Transfers(this);
         ranking = new Ranking(this);
         menus = new Menus(this);
+        try { payouts = new net.omnessempire.skyblock.play.Payouts(this); } catch (IOException e) { throw new IllegalStateException(e); }
+        gear = new net.omnessempire.skyblock.play.Gear(this);
+        stacks = new net.omnessempire.skyblock.play.Stacks(this);
+        spawners = new net.omnessempire.skyblock.play.Spawners(this);
+        dungeons = new net.omnessempire.skyblock.play.Dungeons(this);
+        cubes = new net.omnessempire.skyblock.play.Cubes(this);
+        play = new net.omnessempire.skyblock.ui.PlayMenus(this, menus);
         vault = new Vault(this);
         backups = new Backups(this);
         protection = new ProtectionListener(this);
-        for (var l : List.of(protection, new GardenListener(this), new PlayListener(this), menus)) getServer().getPluginManager().registerEvents(l, this);
+        for (var l : List.of(protection, new GardenListener(this), new PlayListener(this), menus, gear, stacks, spawners, cubes, new net.omnessempire.skyblock.play.DungeonGuard(this))) getServer().getPluginManager().registerEvents(l, this);
         new PlayerCommands(this).register();
         new AdminCommand(this).register();
         Path running = dataPath("data/running");
@@ -110,6 +125,7 @@ public final class OmnessSkyBlock extends JavaPlugin {
         try { Files.createDirectories(running.getParent()); Files.writeString(running, "1"); } catch (IOException e) { getLogger().warning("Cannot write " + running); }
         openStorage();
         Bukkit.getScheduler().runTaskTimer(this, this::second, 20, 20);
+        Bukkit.getScheduler().runTaskTimer(this, () -> { if (ready) { spawners.tick(); dungeons.tick(); cubes.tick(); } }, 1, 1);
     }
 
     public Path dataPath(String s) { return getDataFolder().toPath().resolve(s); }
@@ -155,6 +171,11 @@ public final class OmnessSkyBlock extends JavaPlugin {
         storageTries = 0;
         ready = true;
         harvest.recover();
+        payouts.recover();
+        stacks.rescan();
+        spawners.repairLoaded();
+        cubes.repairLoaded();
+        dungeons.prepare(false);
         CompletableFuture<?> first = cleanStart ? insist(s::settlePlacedJobs) : CompletableFuture.completedFuture(null);
         first.thenCompose(v -> insist(() -> s.jobs("RESERVED", "PLACED"))).whenComplete((l, e) -> sync(() -> {
             if (e != null) { getLogger().log(Level.SEVERE, "Unfinished jobs could not be read", e); return; }
@@ -171,10 +192,16 @@ public final class OmnessSkyBlock extends JavaPlugin {
             garden.ensureLoaded();
         }));
         getLogger().info("Storage " + cfg.storageType + " is ready, " + s.all().size() + " islands loaded");
-        for (Player p : Bukkit.getOnlinePlayers()) islands.joined(p);
+        for (Player p : Bukkit.getOnlinePlayers()) { islands.joined(p); arrived(p); }
     }
 
+    /** Everything of a player that waited for the storage. */
+    public void arrived(Player p) { if (!ready) return; gear.check(p); payouts.deliver(p, false); }
+
     @Override public void onDisable() {
+        if (dungeons != null) dungeons.close();
+        if (spawners != null) spawners.close();
+        if (payouts != null) payouts.flush();
         if (jobs != null) jobs.close();
         if (menus != null) menus.closeAll();
         if (harvest != null && store != null) harvest.shutdown();
@@ -193,6 +220,10 @@ public final class OmnessSkyBlock extends JavaPlugin {
         harvest.second();
         ranking.second();
         protection.second();
+        payouts.second();
+        spawners.second();
+        cubes.second();
+        dungeons.second();
     }
 
     // ------------------------------------------------------------------ configuration

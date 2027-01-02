@@ -18,6 +18,8 @@ public final class Settings {
     /** Replaced by the server with a real registry lookup. */
     public static volatile Predicate<String> materialCheck = s -> s.matches("[A-Z][A-Z0-9_]*");
     public static boolean isMaterial(String s) { return materialCheck.test(s); }
+    /** Living species of this server, replaced the same way. */
+    public static volatile Predicate<String> entityCheck = s -> s.matches("[A-Z][A-Z0-9_]*");
 
     public record Text(String hr, String en) { public String get(String lang) { return "en".equals(lang) ? en : hr; } }
     public record Upgrade(boolean enabled, long[] values, long[] coins) { public int max() { return values.length - 1; } }
@@ -39,7 +41,8 @@ public final class Settings {
     public static final List<String> OBJECTIVES = List.of("MINE_GENERATED", "HARVEST", "DELIVER_STOCK", "CRAFT", "FISH", "KILL", "ORDER_COMPLETE", "UNLOCK_PLOT", "UPGRADE");
     public static final List<String> FEATURES = List.of("teams", "team-chat", "visits", "warps", "ranking", "mission-system", "island-upgrades", "border-display",
             "ore-generator", "spawner-limit", "garden", "omnitool", "garden-npcs", "cottage-skins", "garden-harvest-xp", "garden-orders", "garden-farming-xp", "garden-upgrades",
-            "garden-auto-replant", "garden-manual-sowing", "garden-selling", "resource-costs", "coins", "vault-bridge", "sounds", "particles", "void-rescue", "generator-rescue", "reset");
+            "garden-auto-replant", "garden-manual-sowing", "garden-selling", "resource-costs", "coins", "vault-bridge", "sounds", "particles", "void-rescue", "generator-rescue", "reset",
+            "dungeons", "spawner-stacks", "mob-stacking", "mobcoins", "weapons", "xp-enchants", "mining-cubes");
 
     public final String serverName, defaultLang, fallbackLang, storageType, sqliteFile, mysqlHost, mysqlDatabase, mysqlUserEnv, mysqlPasswordEnv;
     public final boolean playerLang, mysqlTls, netherEnabled, endEnabled;
@@ -65,6 +68,8 @@ public final class Settings {
     public final Map<String, Long> starterItems;
     public final int recreateHours, regrowSeconds, gardenTickSpeed, deleteDelay;
     public final ZoneId zone;
+    /** Dungeons, spawners, stacks, weapons, enchants and cubes. */
+    public final Play play;
     public final List<String> errors = new ArrayList<>();
 
     /** files maps relative names (config.yml, misije/x.yml ...) to their text. */
@@ -191,6 +196,12 @@ public final class Settings {
         bounty = branch(t, "bounty", t.nums("upgrades.bounty.extra-one-chance-percent", new long[]{0}, true));
         insight = branch(t, "insight", t.nums("upgrades.insight.bonus-xp-per-64", new long[]{0}, true));
 
+        play = new Play(f);
+        if (Set.of(islandWorld, gardenWorld, netherWorld, endWorld).contains(play.world)) c.error("worlds", "world names must differ from the dungeon world");
+        if (on("dungeons") && !on("mobcoins")) c.error("features.dungeons", "dungeon rewards need mobcoins");
+        if (on("weapons") && !on("mobcoins")) c.error("features.weapons", "weapons are paid with mobcoins");
+        if ((on("spawner-stacks") || on("mining-cubes")) && !on("coins")) c.error("features.coins", "spawners and mining cubes are paid with coins");
+        if (on("spawner-stacks") && !on("dungeons")) c.error("features.spawner-stacks", "spawners are unlocked in dungeons");
         if (files.containsKey("worth.yml")) {
             Yml w = f.apply("worth.yml").sub("blocks");
             for (String k : w.keys()) { if (!isMaterial(k)) w.error(k, "unknown material"); else worth.put(k, w.num(k, 0, 0, 1_000_000_000)); }
@@ -221,7 +232,7 @@ public final class Settings {
     }
 
     /** Values that cannot change while the server runs. */
-    public String geometry() { return String.join("|", storageType, sqliteFile, mysqlHost, "" + mysqlPort, mysqlDatabase, islandWorld, gardenWorld, netherWorld, endWorld, "" + netherEnabled, "" + endEnabled, "" + spacing, "" + groundY, "" + islandSpawnY); }
+    public String geometry() { return String.join("|", storageType, sqliteFile, mysqlHost, "" + mysqlPort, mysqlDatabase, islandWorld, gardenWorld, netherWorld, endWorld, "" + netherEnabled, "" + endEnabled, "" + spacing, "" + groundY, "" + islandSpawnY, play.world, "" + play.copies); }
 
     public boolean on(String feature) { return features.getOrDefault(feature, false); }
 
@@ -231,7 +242,7 @@ public final class Settings {
         return s;
     }
 
-    private static String world(Yml y, String k, String d) {
+    static String world(Yml y, String k, String d) {
         String s = y.str(k, d);
         if (!s.matches("[a-z0-9_]{1,48}")) { y.error(k, "use lower case letters, digits and _"); return d; }
         return s;
@@ -239,13 +250,13 @@ public final class Settings {
 
     private static void fixed(Yml y, String k, long v) { if (y.num(k, v, 0, 100000) != v) y.error(k, "templates are built for " + v); }
 
-    private static String material(Yml y, String k) {
+    static String material(Yml y, String k) {
         String s = y.need(k);
         if (!s.isEmpty() && !isMaterial(s)) y.error(k, "unknown material " + s);
         return s;
     }
 
-    private static Text text(Yml y, String k) { return new Text(y.need(k + ".hr"), y.need(k + ".en")); }
+    static Text text(Yml y, String k) { return new Text(y.need(k + ".hr"), y.need(k + ".en")); }
 
     private static String repeat(Yml y) {
         String r = y.str("repeat", "ONCE");

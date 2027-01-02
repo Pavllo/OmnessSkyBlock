@@ -79,7 +79,7 @@ public final class Templates {
 
     public static Template check(String id, Schematic s) throws IOException {
         int[] max = id.startsWith("islands/") ? new int[]{-24, -40, -24, 24, 60, 24} : id.startsWith("farms/") ? new int[]{0, 0, 0, 99, 30, 99}
-                : id.startsWith("garden/cottages/") ? new int[]{-9, 1, -8, 9, 17, 8} : new int[]{-160, -90, -160, 159, 60, 159};
+                : id.startsWith("arenas/") ? new int[]{-24, -4, -24, 24, 22, 24} : id.startsWith("garden/cottages/") ? new int[]{-9, 1, -8, 9, 17, 8} : new int[]{-160, -90, -160, 159, 60, 159};
         if (s.offX < max[0] || s.offY < max[1] || s.offZ < max[2] || s.maxX() > max[3] || s.maxY() > max[4] || s.maxZ() > max[5]) throw new IOException(id + ": template leaves its allowed volume");
         if (id.startsWith("farms/") && (s.width != 100 || s.length != 100)) throw new IOException(id + ": farm must be 100 x 100");
         BlockData[] d = new BlockData[s.palette.size()];

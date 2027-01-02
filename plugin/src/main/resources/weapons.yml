@@ -1,0 +1,59 @@
+# Oružja se kupuju MobCoinsima i vrijede samo za vlasnika. Bonusi djeluju na mobove na otocima i u dungeonima, nikad na igrače.
+# target: ALL, UNDEAD, FLYING, NETHER ili AQUATIC. bonus-percent: dodatna šteta protiv tih meta po razini.
+# ability: SHIELD (otpornost nakon ubojstva), SMITE (jači udarac), SNIPER (veća udaljenost), FIRE (otpornost na vatru), TIDE (disanje i jači udarac pod vodom), EMPEROR (snažan udarac).
+max-bonus-percent: 150
+weapons:
+  cuvarski_mac:
+    name: {hr: "Čuvarski mač", en: "Guardian Sword"}
+    item: IRON_SWORD
+    target: ALL
+    ability: SHIELD
+    power: [1, 1, 2]
+    cooldown-seconds: 15
+    coins: [80, 120, 220]
+    bonus-percent: [15, 22, 30]
+  ostrica_kripte:
+    name: {hr: "Oštrica kripte", en: "Crypt Blade"}
+    item: DIAMOND_SWORD
+    target: UNDEAD
+    ability: SMITE
+    power: [20, 30, 40]
+    cooldown-seconds: 8
+    coins: [350, 300, 450]
+    bonus-percent: [30, 40, 50]
+  lovcev_samostrel:
+    name: {hr: "Lovčev samostrel", en: "Hunter Crossbow"}
+    item: CROSSBOW
+    target: FLYING
+    ability: SNIPER
+    power: [15, 25, 35]
+    cooldown-seconds: 0
+    coins: [400, 300, 450]
+    bonus-percent: [30, 45, 60]
+  plamena_sablja:
+    name: {hr: "Plamena sablja", en: "Flame Sabre"}
+    item: GOLDEN_SWORD
+    target: NETHER
+    ability: FIRE
+    power: [4, 6, 8]
+    cooldown-seconds: 20
+    coins: [550, 400, 600]
+    bonus-percent: [80, 95, 110]
+  koplje_dubina:
+    name: {hr: "Koplje dubina", en: "Spear of the Deep"}
+    item: TRIDENT
+    target: AQUATIC
+    ability: TIDE
+    power: [15, 25, 35]
+    cooldown-seconds: 0
+    coins: [550, 400, 600]
+    bonus-percent: [30, 40, 50]
+  carska_ostrica:
+    name: {hr: "Carska oštrica", en: "Imperial Blade"}
+    item: NETHERITE_SWORD
+    target: ALL
+    ability: EMPEROR
+    power: [40, 50, 60]
+    cooldown-seconds: 10
+    coins: [2000, 1200, 1800]
+    bonus-percent: [30, 38, 45]

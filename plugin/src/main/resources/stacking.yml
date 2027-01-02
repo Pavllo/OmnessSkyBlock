@@ -1,0 +1,9 @@
+# Spajanje mobova na otocima. Mobovi iz dungeona se nikad ne spajaju.
+max-stack: 128
+merge-radius: 8
+# Spajanje prirodno nastalih mobova. Oni nikad ne daju MobCoinse.
+natural: false
+# Smrt od pada, lave i slično: običan drop, nikad MobCoinsi.
+environment-drops: true
+# false isključuje ponašanje mobova iz spawnera. Štedi resurse, ali se mobovi ne miču.
+ai: true

@@ -1,0 +1,35 @@
+# Rudarske kocke otoka. Kupnja i nadogradnje plaćaju se novčićima otoka.
+max-per-island: 3
+# Kocka se obnavlja samo kad je njezin chunk učitan i igrač je u blizini.
+player-range: 48
+regen-blocks-per-tick: 40
+save-seconds: 3
+# Nijedan blok otoka ne smije biti bliže kocki od ovoga.
+margin: 1
+sides:
+  3: {coins: 2500, storage: 512}
+  5: {coins: 12000, storage: 2048}
+quality:
+  coins: [3000, 8000, 20000, 45000]
+  # Zbroj svake razine je 100.
+  weights:
+    - {STONE: 88, COAL_ORE: 12}
+    - {STONE: 74, COAL_ORE: 14, COPPER_ORE: 6, IRON_ORE: 6}
+    - {STONE: 62, COAL_ORE: 13, COPPER_ORE: 7, IRON_ORE: 11, LAPIS_ORE: 4, REDSTONE_ORE: 3}
+    - {STONE: 52, COAL_ORE: 12, COPPER_ORE: 7, IRON_ORE: 14, GOLD_ORE: 6, LAPIS_ORE: 4, REDSTONE_ORE: 5}
+    - {STONE: 44, COAL_ORE: 11, COPPER_ORE: 7, IRON_ORE: 16, GOLD_ORE: 9, LAPIS_ORE: 5, REDSTONE_ORE: 5, DIAMOND_ORE: 2, EMERALD_ORE: 1}
+tempo:
+  coins: [2000, 6000, 15000]
+  # Sekunde do povratka iskopanog bloka.
+  seconds: [45, 30, 20, 12]
+# Proizvod, otkupna cijena u novčićima i vanilla XP bodovi za svaki blok.
+blocks:
+  STONE: {item: COBBLESTONE, sell: 1, xp: 0}
+  COAL_ORE: {item: COAL, sell: 2, xp: 1}
+  COPPER_ORE: {item: RAW_COPPER, sell: 2, xp: 1}
+  IRON_ORE: {item: RAW_IRON, sell: 4, xp: 1}
+  GOLD_ORE: {item: RAW_GOLD, sell: 7, xp: 2}
+  LAPIS_ORE: {item: LAPIS_LAZULI, sell: 4, xp: 3}
+  REDSTONE_ORE: {item: REDSTONE, sell: 3, xp: 2}
+  DIAMOND_ORE: {item: DIAMOND, sell: 40, xp: 5}
+  EMERALD_ORE: {item: EMERALD, sell: 50, xp: 5}

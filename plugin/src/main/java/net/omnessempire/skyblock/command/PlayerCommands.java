@@ -24,7 +24,16 @@ public final class PlayerCommands implements TabExecutor {
     private final OmnessSkyBlock pl;
     public PlayerCommands(OmnessSkyBlock pl) { this.pl = pl; }
 
-    public void register() { for (String c : List.of("island", "garden", "tc", "omnitool")) { var x = pl.getCommand(c); x.setExecutor(this); x.setTabCompleter(this); } }
+    public void register() { for (String c : List.of("island", "garden", "tc", "omnitool", "mobcoins")) { var x = pl.getCommand(c); x.setExecutor(this); x.setTabCompleter(this); }
+        // /mc is popular, so it is only taken when nobody else has it once all plugins are on.
+        Bukkit.getScheduler().runTask(pl, () -> {
+            if (!pl.cfg.play.mcAlias || !pl.cfg.on("mobcoins") || Bukkit.getCommandMap().getCommand("mc") != null) return;
+            Command c = new Command("mc") { @Override public boolean execute(CommandSender to, String label, String[] a) { return onCommand(to, pl.getCommand("mobcoins"), label, a); } };
+            c.setPermission("omnessskyblock.use");
+            Bukkit.getCommandMap().register("omnessskyblock", c);
+            Bukkit.getOnlinePlayers().forEach(Player::updateCommands);
+        });
+    }
 
     @Override public boolean onCommand(CommandSender to, Command cmd, String label, String[] a) {
         if (!(to instanceof Player p)) { pl.say(to, "reject.players-only"); return true; }
@@ -34,6 +43,7 @@ public final class PlayerCommands implements TabExecutor {
                 case "garden" -> garden(p, a);
                 case "tc" -> { if (a.length == 0) pl.menus.toggleChat(p); else pl.menus.teamChat(p, String.join(" ", a)); }
                 case "omnitool" -> tool(p);
+                case "mobcoins" -> pl.play.mobcoins(p);
                 default -> island(p, a);
             }
         } catch (Reject e) { pl.fail(p, e); }
@@ -105,6 +115,21 @@ public final class PlayerCommands implements TabExecutor {
             case "disband" -> pl.islands.askCode(p, "disband", null);
             case "confirm" -> pl.islands.confirmCode(p, arg(a, 1, "/is confirm <code>"));
             case "cancel" -> pl.islands.cancelDelete(p);
+            case "dungeon", "dungeons" -> {
+                switch (a.length > 1 ? a[1].toLowerCase(Locale.ROOT) : "") {
+                    case "" -> pl.play.dungeons(p);
+                    case "ready" -> pl.dungeons.answer(p, true);
+                    case "decline" -> pl.dungeons.answer(p, false);
+                    case "leave" -> pl.play.giveUp(p);
+                    case "party" -> pl.play.party(p);
+                    default -> throw new Reject("usage", "command", "/is dungeon [party|ready|decline|leave]");
+                }
+            }
+            case "spawners" -> pl.play.shop(p, 0);
+            case "cubes" -> pl.play.cubes(p);
+            case "mobcoins" -> pl.play.mobcoins(p);
+            case "weapons" -> pl.play.weapons(p);
+            case "enchants" -> pl.play.enchants(p, -1);
             case "garden" -> garden(p, Arrays.copyOfRange(a, 1, a.length));
             case "nether" -> { if (pl.worlds.nether == null) throw new Reject("feature-off"); pl.islands.dimension(p, pl.worlds.nether); }
             case "end" -> { if (pl.worlds.end == null) throw new Reject("feature-off"); pl.islands.dimension(p, pl.worlds.end); }
@@ -163,6 +188,12 @@ public final class PlayerCommands implements TabExecutor {
         if (pl.cfg.on("mission-system")) l.add("missions");
         if (pl.cfg.on("island-upgrades")) l.add("upgrades");
         if (pl.cfg.on("garden")) l.add("garden");
+        if (pl.cfg.on("dungeons")) l.add("dungeon");
+        if (pl.cfg.on("spawner-stacks")) l.add("spawners");
+        if (pl.cfg.on("mining-cubes")) l.add("cubes");
+        if (pl.cfg.on("mobcoins")) l.add("mobcoins");
+        if (pl.cfg.on("weapons")) l.add("weapons");
+        if (pl.cfg.on("xp-enchants")) l.add("enchants");
         if (pl.worlds.nether != null) l.add("nether");
         if (pl.worlds.end != null) l.add("end");
         if (s.owner.equals(p.getUniqueId())) { l.addAll(List.of("promote", "demote", "transfer", "permissions", "disband", "confirm", "cancel")); if (pl.cfg.on("reset")) l.add("reset"); } else l.add("leave");
@@ -176,6 +207,7 @@ public final class PlayerCommands implements TabExecutor {
         if (a.length != 2) return List.of();
         return switch (a[0].toLowerCase(Locale.ROOT)) {
             case "create" -> match(a[1], pl.cfg.templates.entrySet().stream().filter(java.util.Map.Entry::getValue).map(java.util.Map.Entry::getKey));
+            case "dungeon", "dungeons" -> match(a[1], Stream.of("party", "ready", "decline", "leave"));
             case "lang" -> match(a[1], Stream.of("hr", "en"));
             case "invite", "expel", "ban" -> match(a[1], Bukkit.getOnlinePlayers().stream().filter(p::canSee).map(Player::getName));
             case "accept", "decline" -> match(a[1], pl.islands.invitations(p).stream());

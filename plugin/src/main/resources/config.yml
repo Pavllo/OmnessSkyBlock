@@ -57,6 +57,14 @@ features:
   # Kanta na opsidijan nastao iz izvora lave vraća lavu, jednom u pet minuta.
   generator-rescue: true
   reset: false
+  # Dungeoni, spawneri, mobovi, oružja, enchanti i rudarske kocke. Postavke su u istoimenim datotekama.
+  dungeons: true
+  spawner-stacks: true
+  mob-stacking: true
+  mobcoins: true
+  weapons: true
+  xp-enchants: true
+  mining-cubes: true
 upgrades:
   radius: {enabled: true, values: [32, 48, 80, 128, 192], coins: [1000, 4000, 12000, 30000]}
   team-size: {enabled: true, values: [4, 6, 8, 12], coins: [1500, 5000, 15000]}

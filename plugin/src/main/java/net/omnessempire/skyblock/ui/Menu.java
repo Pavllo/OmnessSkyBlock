@@ -18,6 +18,8 @@ public final class Menu implements InventoryHolder {
     final Map<Integer, Consumer<ClickType>> actions = new HashMap<>();
     /** Set by a confirmation until its answer arrives. */
     boolean busy;
+    /** Chosen slot of the player's own inventory, used by windows that work on an item. */
+    java.util.function.IntConsumer own;
     private final Inventory inventory;
     final Player player;
 

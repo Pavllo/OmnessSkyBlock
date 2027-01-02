@@ -17,7 +17,7 @@ import net.omnessempire.skyblock.schem.Schematic;
 import net.omnessempire.skyblock.schem.SpongeV3;
 import org.yaml.snakeyaml.Yaml;
 
-/** Writes 30 production templates, 2 assembled previews and manifest.json. Same input gives the same bytes. */
+/** Writes 38 production templates, 2 assembled previews and manifest.json. Same input gives the same bytes. */
 public final class GenerateMain {
     static final List<String> ISLANDS = List.of("default", "sand", "ice", "bedrock", "nether");
     private static final int REVISION = 1;
@@ -61,6 +61,8 @@ public final class GenerateMain {
         for (String id : crops.keySet())
             save(out, "schematics/farms/" + id + ".schem", "farm", id, 0, Garden.farm(id, false),
                     Map.of("rowAxis", "z", "clearHeight", FarmLayout.of(id).maxY, "plants", FarmLayout.of(id).roots().size()), manifest);
+        for (String id : Arenas.IDS)
+            save(out, "schematics/arenas/" + id + ".schem", "arena", id, 900 + Arenas.IDS.indexOf(id), Arenas.arena(id), Map.of("entry", id.equals("water") ? List.of(0.5, 7, 18.5) : List.of(0.5, 1, 14.5), "entryYaw", 180), manifest);
         save(out, "previews/garden-start.schem", "preview", "garden-start", 606, Garden.assemble(base, classic, Map.of("B1", "wheat")), Map.of("farms", Map.of("B1", "wheat")), manifest);
         save(out, "previews/garden-developed.schem", "preview", "garden-developed", 606, Garden.assemble(base, classic, Garden.DEVELOPED), Map.of("farms", new java.util.TreeMap<>(Garden.DEVELOPED)), manifest);
 
